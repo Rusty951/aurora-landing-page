@@ -23,19 +23,28 @@ for (const path of ['index.html', 'work/index.html', ...catalog.map(work => `wor
   assert(links[0].includes('data-cta-location="floating"'));
   assert(links[0].includes('data-primary-cta="false"'));
   assert(links[0].includes('rel="noopener noreferrer"'));
-  assert.equal((html.match(/src="\/rebrand\/contact\.js\?v=8"/g) || []).length, 1);
+  const contactScriptVersion = path === 'index.html' ? 9 : 8;
+  assert.equal((html.match(/src="\/rebrand\/contact\.js\?v=\d+"/g) || []).length, 1);
+  assert(html.includes(`src="/rebrand/contact.js?v=${contactScriptVersion}"`));
 }
+const home = read('index.html');
+const pair = home.match(/<div[^>]*id="final-cta-group"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+assert(pair?.includes('id="final-cta-btn"') && pair?.includes('https://open.kakao.com/o/sMBNyzpi'));
+assert.match(pair, /id="final-email-btn"\s+data-track="email"\s+data-cta-location="final"\s+href="mailto:contact@aurorasound.kr"/);
+assert(home.indexOf('업종과 지금 운영 중인 채널, 맡기고 싶은 일을 간단히 알려주세요.') > home.indexOf('id="final-email-btn"'));
+
 const source = read('rebrand/contact.js');
-function browser({hero = true, primary = true, workPrimary = false, gallery = false, photoGallery = false, journal = false, reading = false, studio = false, faq = false, width = 1280, observers = true} = {}) {
+function browser({hero = true, primary = true, pairVisible = false, workPrimary = false, gallery = false, photoGallery = false, journal = false, reading = false, studio = false, faq = false, width = 1280, observers = true} = {}) {
   const handlers = {}, frames = [], mutations = [], intersections = [];
   const state = {heroBottom: 844, primaryTop: 2400, primaryBottom: 2464, galleryTop:250, galleryBottom:2200, modal: false};
   const link = {hidden: true, addEventListener: (name, callback) => {handlers['link:' + name] = callback;}};
   const heroNode = {getBoundingClientRect: () => ({bottom: state.heroBottom})};
   const primaryNode = {getBoundingClientRect: () => ({top: state.primaryTop, bottom: state.primaryBottom})};
+  const pairNode = {getBoundingClientRect: () => ({top: state.pairTop ?? 2300, bottom: state.pairBottom ?? 2450})};
   const galleryNode = {getBoundingClientRect: () => ({top:state.galleryTop, bottom:state.galleryBottom})};
   const document = {
     activeElement: null,
-    getElementById: id => id === 'floating-cta-btn' ? link : id === 'final-cta-btn' && primary ? primaryNode : null,
+    getElementById: id => id === 'floating-cta-btn' ? link : id === 'final-cta-group' && pairVisible ? pairNode : id === 'final-cta-btn' && primary ? primaryNode : null,
     querySelector: selector => selector === '.home-faq' ? faq ? galleryNode : null : selector === '.work-gallery, .photography-gallery, .journal-home' ? gallery || photoGallery || journal ? galleryNode : null : selector === '.work-cta-link' ? workPrimary ? primaryNode : null : selector === '.experience' ? hero ? heroNode : null : selector === '.header' ? {getBoundingClientRect: () => ({bottom: 96})} : selector === 'dialog[open]' ? state.modal ? {} : null : null,
     querySelectorAll: selector => selector.includes('.work-detail-intro') ? reading || (studio && selector.includes('.studio-services')) ? [galleryNode] : [] : [{}],
   };
@@ -66,6 +75,12 @@ b.state.modal = true; b.mutations[0](); b.flush();
 assert.equal(b.link.hidden, true, 'Modal hides floating CTA');
 b.state.modal = false; b.mutations[0](); b.flush();
 assert.equal(b.link.hidden, false, 'Modal close restores inquiry');
+b = browser({hero: false, pairVisible: true, width: 320});
+b.state.primaryTop = 0; b.state.primaryBottom = 60;
+b.state.pairTop = 0; b.state.pairBottom = 155; b.event('scroll');
+assert.equal(b.link.hidden, true, 'Visible email half of inquiry group suppresses the floating Kakao CTA');
+b.state.pairBottom = 92; b.event('scroll');
+assert.equal(b.link.hidden, false, 'Floating inquiry returns after both choices have passed');
 b = browser({hero: false, primary: false});
 assert.equal(b.link.hidden, false, 'Portfolio detail has inquiry without homepage hero');
 b = browser({hero: false, primary: false, workPrimary: true});

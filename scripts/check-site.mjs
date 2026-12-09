@@ -53,8 +53,9 @@ assert(html.includes('제품 이미지 / 자체 시안') && html.includes('브�
   '외부 마케팅팀',
   '리브랜딩 실행 프로젝트',
   '월간 브랜드 마케팅',
-  '첫 상담 문의',
-  '업종과 현재 상황'
+  '카카오톡으로 문의',
+  '이메일로 문의',
+  '업종과 지금 운영 중인 채널'
 ].forEach((requiredCopy) => {
   assert(html.includes(requiredCopy), `Missing approved site copy: ${requiredCopy}`);
 });
@@ -78,7 +79,7 @@ assert(html.includes(`<meta property="og:title" content="${approvedTitle}"`) && 
 assert(/<meta name="description" content="무엇부터 바꿀지 정하고 필요한 마케팅을 실행합니다\./.test(html), 'Metadata and first-screen role must align.');
 assert(!html.includes('필요한 콘텐츠를 정하고 제작까지 맡습니다'), 'Old V2 positioning remains in metadata or body.');
 assert(!html.includes('콘텐츠 마케팅"'), 'Old V2 Open Graph alt or metadata remains.');
-assert(/href=["']\/rebrand\/style\.css\?v=57["']/.test(html), 'Homepage must load the current stylesheet.');
+assert(/href=["']\/rebrand\/style\.css\?v=59["']/.test(html), 'Homepage must load the current stylesheet.');
 assert(/prefers-reduced-motion/.test(styles), 'Reduced-motion handling is required.');
 assert(/resonance\.webp/.test(html) && /resonance\.webp/.test(styles), 'Hero must keep a static silk fallback.');
 assert(ogCard.includes('리브랜딩 실행 파트너') && ogCard.includes('브랜드가 기억되도록.') && ogCard.includes('/rebrand/assets/resonance.webp'), 'OG render source must match the current silk homepage.');

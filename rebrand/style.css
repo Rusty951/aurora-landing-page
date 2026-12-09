@@ -3810,3 +3810,41 @@ html:has(.floating-cta) { scroll-padding-bottom: 96px; }
   .contact-compact .contact-invitation > p { margin-top: 12px; line-height: 1.5; }
   .contact-compact .contact-bottom { margin-top: 16px; gap: 12px; }
 }
+
+/* Keep both inquiry routes usable on the smallest supported viewport. */
+html:not(.ad-mode) .contact-compact .contact-action-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: min(100%, 504px);
+}
+html:not(.ad-mode) .contact-compact .contact-action-pair .cta {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+}
+html:not(.ad-mode) .contact-compact .contact-action-pair .contact-email-cta {
+  color: #f3eafb;
+  background: #20142e;
+  border-color: #bea5d8;
+  box-shadow: none;
+}
+html:not(.ad-mode) .contact-compact .contact-action-pair .contact-email-cta::before,
+html:not(.ad-mode) .contact-compact .contact-action-pair .contact-email-cta::after {
+  content: none;
+}
+@media (max-width: 550px) {
+  html:not(.ad-mode) .contact-compact .contact-action-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  html:not(.ad-mode) .contact-compact .contact-action-pair .cta {
+    min-height: 52px;
+    padding: 12px 6px;
+    font-size: 15px;
+    word-break: keep-all;
+  }
+}
+
+html:not(.ad-mode) .contact-compact .contact-paid-only,
+html.ad-mode .contact-compact .contact-main-only { display: none; }

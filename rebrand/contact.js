@@ -3,7 +3,7 @@
   const link = document.getElementById('floating-cta-btn');
   if (!link) return;
   const hero = document.querySelector('.experience');
-  const primary = document.getElementById('final-cta-btn') || document.querySelector('.work-cta-link');
+  const primary = document.getElementById('final-cta-group') || document.getElementById('final-cta-btn') || document.querySelector('.work-cta-link');
   const header = document.querySelector('.header');
   const gallery = document.querySelector('.work-gallery, .photography-gallery, .journal-home');
   const readingAreas = [...document.querySelectorAll('.work-detail-intro, .work-detail-body, .journal-work-reading, .studio-services')];

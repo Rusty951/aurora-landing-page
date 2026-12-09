@@ -10,7 +10,11 @@ const links = [...html.matchAll(/<a\b[^>]*data-track=[^>]*>/g)].map(match => {
   return { id: attributes.id, getAttribute: name => attributes[name] || null };
 });
 assert.equal(links.filter(link => link.getAttribute('data-track') === 'contact_guide').length, 2);
-assert.equal(links.length, 7);
+assert.equal(links.length, 8);
+const emailCta = links.find(link => link.id === 'final-email-btn');
+assert.equal(emailCta?.getAttribute('data-track'), 'email');
+assert.equal(emailCta?.getAttribute('data-cta-location'), 'final');
+assert.equal(emailCta?.getAttribute('href'), 'mailto:contact@aurorasound.kr');
 const ctas = links.filter(link => link.getAttribute('data-track') === 'kakao');
 assert.equal(ctas.length, 2);
 
@@ -64,6 +68,13 @@ for (const [hostname, pathname, expectedType] of [
     const event = window.dataLayer.at(-1);
     assert.equal(event[1], 'click_contact_guide');
     assert.equal(event[2].cta_location, link.getAttribute('data-cta-location'));
+  }
+  if (expectedType === 'organic_root') {
+    handlers.click({ target: { closest: () => emailCta } });
+    const emailEvent = window.dataLayer.at(-1);
+    assert.equal(emailEvent[1], 'click_email');
+    assert.equal(emailEvent[2].cta_location, 'final');
+    assert.equal(emailEvent[2].is_primary_cta, false);
   }
   if (expectedType === 'paid_interview') {
     const meta = window.fbq.queue;

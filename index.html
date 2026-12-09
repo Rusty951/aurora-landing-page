@@ -43,7 +43,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/rebrand/fonts.css?v=2" />
-    <link rel="stylesheet" href="/rebrand/style.css?v=57" />
+    <link rel="stylesheet" href="/rebrand/style.css?v=59" />
     <script type="module" src="/rebrand/app.js?v=11"></script>
   <script type="application/ld+json">
   {
@@ -89,7 +89,7 @@
     document.documentElement.classList.add('ad-mode');
   }
   </script>
-  <script src="/rebrand/contact.js?v=8" defer></script>
+  <script src="/rebrand/contact.js?v=9" defer></script>
 <link rel="stylesheet" href="/journal/journal.css?v=8">
 </head>
   <body class="silk-mode journal-connected">
@@ -352,22 +352,35 @@
           <p>홈페이지 제작이나 콘텐츠 운영을 고민하고 계신다면, 현재 상황부터 말씀해 주세요. 필요한 작업과 먼저 시작할 일을 함께 정합니다.</p>
         </div>
         <div class="contact-bottom">
-          <p class="contact-guidance">
+          <p class="contact-guidance contact-paid-only">
             <strong>첫 상담은 한 시간 이내로 진행합니다.</strong><br /><span>업종과 현재 상황, 희망 시작 시점을 알려주시면 됩니다.</span>
           </p>
-          <div class="contact-action">
-          <a
-            class="cta magnetic"
-            id="final-cta-btn"
-            data-track="kakao"
-            data-cta-location="final"
-            data-primary-cta="true"
-            href="https://open.kakao.com/o/sMBNyzpi"
-            target="_blank"
-            rel="noopener noreferrer"
-            >첫 상담 문의</a
-          >
+          <div class="contact-action contact-action-pair" id="final-cta-group">
+            <a
+              class="cta magnetic"
+              id="final-cta-btn"
+              data-track="kakao"
+              data-cta-location="final"
+              data-primary-cta="true"
+              href="https://open.kakao.com/o/sMBNyzpi"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><span class="contact-main-only">카카오톡으로 문의</span><span class="contact-paid-only">첫 상담 문의</span></a
+            >
+            <a
+              class="cta contact-email-cta contact-main-only"
+              id="final-email-btn"
+              data-track="email"
+              data-cta-location="final"
+              href="mailto:contact@aurorasound.kr"
+              >이메일로 문의</a
+            >
           </div>
+          <p class="contact-guidance contact-main-only">
+            <span>업종과 지금 운영 중인 채널, 맡기고 싶은 일을 간단히 알려주세요.</span><br />
+            <span>contact@aurorasound.kr</span><br />
+            <strong>첫 상담은 한 시간 이내로 진행합니다.</strong>
+          </p>
         </div>
       </section>
     </main>
