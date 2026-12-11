@@ -102,8 +102,8 @@ media.forEach((item) => {
     (event) => {
       if (!motionOn() || event.pointerType === "touch") return;
       const b = item.getBoundingClientRect();
-      item.style.setProperty("--image-x", `${((event.clientX - b.left) / b.width - 0.5) * -10}px`);
-      item.style.setProperty("--image-y", `${((event.clientY - b.top) / b.height - 0.5) * -10}px`);
+      item.style.setProperty("--image-x", `${((event.clientX - b.left) / b.width - 0.5) * -6}px`);
+      item.style.setProperty("--image-y", `${((event.clientY - b.top) / b.height - 0.5) * -6}px`);
     },
     { passive: true },
   );
@@ -173,7 +173,7 @@ const services = [...document.querySelectorAll(".v2-service")];
 
 // 모바일에서 작업과 띠를 보는 동안 하단 문의 버튼이 이미지를 가리지 않게 한다.
 // 떠 있는 문의 버튼은 작업 이미지와 문의 띠를 가리지 않는다. 이 구간들은 끝에 자기 문의 띠가 있다.
-const guarded = [".v2-works", ".v2-cases", ".v2-sites", ".v2-recent"].map((selector) => document.querySelector(selector)).filter(Boolean);
+const guarded = [".v2-works", ".v2-sites", ".v2-recent"].map((selector) => document.querySelector(selector)).filter(Boolean);
 const guardState = new Map();
 const guardObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => guardState.set(entry.target, entry.isIntersecting));
@@ -340,15 +340,16 @@ function frame(now) {
     }
   });
 
+  const narrow = !wide();
   marquees.forEach((m) => {
     if (!on) return;
     m.hover = m.hovering ? 0 : m.hover + (1 - m.hover) * (1 - Math.exp(-dt * 5));
     if (!m.visible) return;
-    const speed = Math.min(120, 28 + Math.abs(velocity) * 0.12) * Math.sign(velocity || 1);
+    const speed = Math.min(narrow ? 90 : 120, 28 + Math.abs(velocity) * 0.12) * Math.sign(velocity || 1);
     m.x -= m.dir * speed * m.hover * dt;
     if (m.x <= -m.half) m.x += m.half;
     if (m.x > 0) m.x -= m.half;
-    const skew = m.hovering ? 0 : clamp(velocity * -0.003, -2, 2) * m.dir;
+    const skew = m.hovering ? 0 : clamp(velocity * -0.003, narrow ? -1 : -2, narrow ? 1 : 2) * m.dir;
     m.track.style.setProperty("--x", `${m.x.toFixed(2)}px`);
     m.track.style.setProperty("--skew", `${skew.toFixed(2)}deg`);
   });

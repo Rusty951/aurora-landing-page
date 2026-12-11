@@ -67,9 +67,7 @@ console.log(`Journal checks passed: ${articles.length} articles and bidirectiona
 
 const homeProjects = [...read('index.html').matchAll(/<article class="v2-panel[^\"]*">([\s\S]*?)<\/article>/g)];
 assert.equal(homeProjects.length,3,'Three selected works');
-for (const [index,url] of ['/work/demos/16-seam-hotel/','/work/feed-pupil','/work/feed-dusk'].entries()) {
-  assert(homeProjects[index][1].includes(`href="${url}"`),'Selected work order and destination');
+for (const [index,slug] of ['dusk','nape','pupil'].entries()) {
+  assert(homeProjects[index][1].includes(`href="/work/case-${slug}"`),'Selected work opens the brand cases in order');
+  assert(homeProjects[index][1].includes(`/work/assets/case/${slug}-package-`),'Selected work shows the case package');
 }
-assert(homeProjects[0][1].includes('target="_blank" rel="noopener noreferrer"'), 'Sample opens in a protected new tab');
-assert(!homeProjects[0][1].includes('aria-haspopup'),'Website sample opens directly without a modal');
-assert(homeProjects[0][1].includes('web-seam.webp?v=60'),'Existing website screenshot is reused');
