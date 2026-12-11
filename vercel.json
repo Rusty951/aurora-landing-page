@@ -171,6 +171,30 @@
       "destination": "/work/feed-pupil/index.html"
     },
     {
+      "source": "/work/case-dusk",
+      "destination": "/work/case-dusk/index.html"
+    },
+    {
+      "source": "/work/case-dusk/site",
+      "destination": "/work/case-dusk/site/index.html"
+    },
+    {
+      "source": "/work/case-nape",
+      "destination": "/work/case-nape/index.html"
+    },
+    {
+      "source": "/work/case-nape/site",
+      "destination": "/work/case-nape/site/index.html"
+    },
+    {
+      "source": "/work/case-pupil",
+      "destination": "/work/case-pupil/index.html"
+    },
+    {
+      "source": "/work/case-pupil/site",
+      "destination": "/work/case-pupil/site/index.html"
+    },
+    {
       "source": "/work/feed-dusk",
       "destination": "/work/feed-dusk/index.html"
     },
