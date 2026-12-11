@@ -65,7 +65,7 @@ for (const path of ['index.html','work/index.html',...catalog.map(p=>`work/${p.s
 }
 console.log(`Journal checks passed: ${articles.length} articles and bidirectional portfolio links.`);
 
-const homeProjects = [...read('index.html').matchAll(/<article class="project[^\"]*">([\s\S]*?)<\/article>/g)];
+const homeProjects = [...read('index.html').matchAll(/<article class="v2-panel[^\"]*">([\s\S]*?)<\/article>/g)];
 assert.equal(homeProjects.length,3,'Three selected works');
 for (const [index,url] of ['/work/demos/16-seam-hotel/','/work/feed-pupil','/work/feed-dusk'].entries()) {
   assert(homeProjects[index][1].includes(`href="${url}"`),'Selected work order and destination');

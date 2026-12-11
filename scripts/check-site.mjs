@@ -48,7 +48,9 @@ assert(html.includes('함께 일하는 방식') && html.includes('목표와 예�
 assert(!html.includes('대표가 직접') && !html.includes('대표는 초기 상담'), 'Do not reintroduce representative-led sales copy');
 assert(count(html, /<details\b/gi) >= 1, 'FAQ must use native <details>.');
 assert(count(html, /브랜드 사진 \/ 자체 시안/g) === 2, 'Generated studies must keep own-concept labels; detailed provenance is checked on work pages.');
-assert(count(html, /<a href="\/work\/feed-[a-z-]+"><img src="\/work\/assets\/feed\/feed-[a-z-]+-1-thumb\.webp"/g) === 6, 'Recent work strip shows six recent feed covers');
+assert(count(html, /<a class="v2-tile" href="\/work\/feed-[a-z-]+"[^>]*><img src="\/work\/assets\/feed\/feed-[a-z-]+-1-thumb\.webp"/g) === 17, 'Recent work strip shows the seventeen published feed covers, each linked to its page');
+assert(!html.includes('/redesign-v2/') && !html.includes('/rebrand/strip/'), 'Home must not use unpublished strip drafts');
+assert(count(html, /<li class="v2-site v2-site-(?:wide|narrow)"><a href="\/work\/demos\/[0-9a-z-]+\/" target="_blank" rel="noopener noreferrer"/g) === 8, 'Websites wall opens all eight samples in new tabs');
 
 [
   '브랜드 마케팅 스튜디오, 오로라의소리입니다.',

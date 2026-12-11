@@ -65,7 +65,8 @@ for (const article of articles) {
   mkdirSync(resolve(root,'journal',article.slug),{recursive:true});
   write(`journal/${article.slug}/index.html`,page(title(article),article.summary,main,consult(article)+`<section class="journal-related" aria-labelledby="journal-related-title"><h2 id="journal-related-title">함께 읽으면 좋은 글</h2><div class="journal-grid">${related.map(a=>card(a,'h3')).join('')}</div></section>`, '편집 안내: 이 글에 등장하는 업체는 설명을 위해 오로라가 만든 시안 속 업체입니다. 오로라의 자체 제작 디자인을 참고했으며 실제 고객의 성과 사례를 뜻하지 않습니다.', '/journal/'+article.slug, article.hero));
 }
-const homeBlock = `<section class="journal-home" id="journal" aria-labelledby="journal-home-title"><p class="journal-kicker">02 / BRAND NOTES</p><div class="journal-masthead"><h2 id="journal-home-title" lang="en">Brand <em>notes.</em></h2><a class="section-view-button" href="/journal">브랜드 노트 전체 보기</a></div><div class="journal-grid">${articles.map(a=>card(a,'h3')).join('')}</div></section>`;
+const homeKicker = (read('index.html').match(/<p class="journal-kicker">([^<]+)<\/p>/)||[])[1] || '02 / BRAND NOTES';
+const homeBlock = `<section class="journal-home" id="journal" aria-labelledby="journal-home-title"><p class="journal-kicker">${homeKicker}</p><div class="journal-masthead"><h2 id="journal-home-title" lang="en">Brand <em>notes.</em></h2><a class="section-view-button" href="/journal">브랜드 노트 전체 보기</a></div><div class="journal-grid">${articles.map(a=>card(a,'h3')).join('')}</div></section>`;
 const homeStart = '<!-- JOURNAL HOME START -->';
 const homeEnd = '<!-- JOURNAL HOME END -->';
 let home = connectPage(read('index.html'),'home');

@@ -172,7 +172,7 @@ if (facts) factsObserver.observe(facts);
 const services = [...document.querySelectorAll(".v2-service")];
 
 // 모바일에서 작업과 띠를 보는 동안 하단 문의 버튼이 이미지를 가리지 않게 한다.
-const guarded = [document.querySelector(".v2-works"), document.querySelector(".v2-recent")].filter(Boolean);
+const guarded = [document.querySelector(".v2-works"), document.querySelector(".v2-sites"), document.querySelector(".v2-recent")].filter(Boolean);
 const guardState = new Map();
 const guardObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => guardState.set(entry.target, entry.isIntersecting));
@@ -385,3 +385,19 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+// 웹사이트 시안 칸이 화면에 들어오면 아래에서 올라온다.
+const siteItems = [...document.querySelectorAll(".v2-sites-grid > li")];
+const siteObserver = new IntersectionObserver(
+  (entries) => entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add("in");
+    siteObserver.unobserve(entry.target);
+  }),
+  { rootMargin: "0px 0px -8% 0px" },
+);
+siteItems.forEach((item) => {
+  if (item.getBoundingClientRect().top < innerHeight) item.classList.add("in");
+  else siteObserver.observe(item);
+});
+document.querySelector(".v2-sites-grid")?.classList.add("reveal-ready");

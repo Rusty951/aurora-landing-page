@@ -346,6 +346,16 @@
       "source": "/work/daybreak",
       "destination": "/work?category=images",
       "permanent": true
+    },
+    {
+      "source": "/redesign-v2",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/redesign-v2/:path*",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "headers": [
