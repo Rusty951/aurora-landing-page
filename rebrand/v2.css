@@ -1501,3 +1501,76 @@
 @media (max-width: 900px) {
   .v2-media-photo { align-self: flex-start; margin: 0; }
 }
+
+/* 9점 다듬기 2: 제목이 먼저 읽히도록 밝은 시안의 밝기를 다른 카드에 맞춘다. */
+.v2-site-light .v2-site-desk {
+  filter: saturate(0.85) brightness(0.74);
+}
+.v2-site-light a:hover .v2-site-desk,
+.v2-site-light a:focus-visible .v2-site-desk {
+  filter: saturate(1) brightness(1);
+}
+
+/* 9점 다듬기 3: 8차 검수 값. 제목이 화면을 잡고, 선언 사진은 글이 차오르며 함께 밝아진다. */
+[data-split] .sl {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+.v2-mm-a {
+  transform: translate3d(0, calc((0.5 - var(--mp, 0.5)) * 28vh - 6vh), 0);
+}
+.v2-sites-grid.reveal-ready > li {
+  transform: translateY(32px);
+}
+@media (min-width: 901px) {
+  .v2-sites-head .v2-title {
+    font-size: clamp(96px, 13.6vw, 204px);
+  }
+  .v2-services-head {
+    row-gap: 32px;
+    margin-bottom: 56px;
+  }
+  .v2-services-head h2 {
+    font-size: clamp(44px, 5.56vw, 80px);
+  }
+}
+@media (max-width: 900px) {
+  .v2-sites-head .v2-title {
+    font-size: 17.7vw;
+  }
+  .v2-services-head h2 + .v2-services-note {
+    margin-top: 14px;
+  }
+  .v2-mm img {
+    filter: saturate(calc(0.48 + 0.3 * var(--mp, 1))) brightness(calc(0.56 + 0.32 * var(--mp, 1)));
+  }
+  .motion-paused .v2-mm img {
+    filter: saturate(0.78) brightness(0.88);
+  }
+}
+
+/* 9점 다듬기 4: 9차 검수 값. 두 번째 거대 제목과 선언 사진의 시작 위치. */
+.v2-nowrap {
+  white-space: nowrap;
+}
+@media (min-width: 901px) {
+  .v2-sites-head .v2-title {
+    font-size: clamp(96px, 18.1vw, 272px);
+    margin-left: -0.07em;
+  }
+  .v2-sites-head .v2-head-sub {
+    margin-top: 52px;
+  }
+  .v2-sites-head {
+    padding-bottom: 44px;
+  }
+  .v2-mm-a {
+    transform: translate3d(0, calc((0.5 - var(--mp, 0.5)) * 36vh - 2vh), 0);
+  }
+}
+@media (max-width: 900px) {
+  .v2-sites-head .v2-title {
+    font-size: 18.2vw;
+    margin-left: -8px;
+  }
+}

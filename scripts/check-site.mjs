@@ -50,7 +50,7 @@ assert(count(html, /<details\b/gi) >= 1, 'FAQ must use native <details>.');
 assert(count(html, /브랜드 사례 \/ 자체 콘셉트 시안/g) === 3, 'Brand cases must keep own-concept labels; detailed provenance is checked on work pages.');
 assert(count(html, /<a class="v2-tile" href="\/work\/feed-[a-z-]+"[^>]*><img src="\/work\/assets\/feed\/feed-[a-z-]+-1-thumb\.webp"/g) === 26, 'Recent work strip shows the twenty-six published feed covers, each linked to its page');
 assert(!html.includes('/redesign-v2/') && !html.includes('/rebrand/strip/'), 'Home must not use unpublished strip drafts');
-assert(count(html, /<li class="v2-site v2-site-(?:wide|narrow)"><a href="\/work\/demos\/[0-9a-z-]+\/" target="_blank" rel="noopener noreferrer"/g) === 8, 'Websites wall opens all eight samples in new tabs');
+assert(count(html, /<li class="v2-site v2-site-(?:wide|narrow)(?: v2-site-light)?"><a href="\/work\/demos\/[0-9a-z-]+\/" target="_blank" rel="noopener noreferrer"/g) === 8, 'Websites wall opens all eight samples in new tabs');
 
 [
   '브랜드 마케팅 스튜디오, 오로라의소리입니다.',

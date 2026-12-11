@@ -397,7 +397,7 @@ const siteObserver = new IntersectionObserver(
     entry.target.classList.add("in");
     siteObserver.unobserve(entry.target);
   }),
-  { rootMargin: "0px 0px -8% 0px" },
+  { rootMargin: "0px 0px 4% 0px" },
 );
 siteItems.forEach((item) => {
   if (item.getBoundingClientRect().top < innerHeight) item.classList.add("in");
