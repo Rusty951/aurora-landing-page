@@ -3848,3 +3848,294 @@ html:not(.ad-mode) .contact-compact .contact-action-pair .contact-email-cta::aft
 
 html:not(.ad-mode) .contact-compact .contact-paid-only,
 html.ad-mode .contact-compact .contact-main-only { display: none; }
+
+/* Inquiry form: the form is the main route, Kakao and email stay as small links. */
+.contact-compact .contact-bottom-form {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(32px, 6vw, 96px);
+}
+.contact-side {
+  display: grid;
+  gap: 28px;
+}
+.contact-alt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #a99cb6;
+  letter-spacing: -0.02em;
+}
+.contact-alt span {
+  flex-basis: 100%;
+}
+.contact-alt a {
+  color: #e1d8e9;
+  text-decoration: underline;
+  text-decoration-color: #ffffff40;
+  text-underline-offset: 4px;
+}
+.contact-alt a:hover {
+  text-decoration-color: currentColor;
+}
+.inquiry-form {
+  display: grid;
+  gap: 22px;
+  width: 100%;
+  font-family: "Asta Sans", var(--sans);
+}
+.inquiry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 18px;
+}
+.inquiry-field {
+  display: grid;
+  gap: 8px;
+}
+.inquiry-wide {
+  grid-column: 1 / -1;
+}
+.inquiry-field > span,
+.inquiry-choices legend {
+  font-size: 15px;
+  color: #e1d8e9;
+  letter-spacing: -0.02em;
+}
+.inquiry-field em,
+.inquiry-choices legend em {
+  font-style: normal;
+  font-size: 13px;
+  color: #8f839c;
+  margin-left: 6px;
+}
+.inquiry-field input,
+.inquiry-field textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  color: var(--white);
+  background: #ffffff0a;
+  border: 1px solid #ffffff26;
+  border-radius: 14px;
+  padding: 14px 16px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.inquiry-field textarea {
+  resize: vertical;
+  min-height: 96px;
+  line-height: 1.6;
+}
+.inquiry-field input::placeholder,
+.inquiry-field textarea::placeholder {
+  color: #81768d;
+}
+.inquiry-field input:focus,
+.inquiry-field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #ffffff12;
+}
+.inquiry-form [aria-invalid="true"] {
+  border-color: #f0a3b5;
+}
+.inquiry-choices {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.inquiry-choices legend {
+  padding: 0;
+  margin-bottom: 10px;
+}
+.inquiry-choices label {
+  position: relative;
+  cursor: pointer;
+}
+.inquiry-choices input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.inquiry-choices label span {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1px solid #ffffff2e;
+  border-radius: 40px;
+  font-size: 15px;
+  color: #d4cadf;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.inquiry-choices input:checked + span {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
+}
+.inquiry-choices input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.inquiry-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.inquiry-consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #b6a9c2;
+  cursor: pointer;
+}
+.inquiry-consent input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  flex: none;
+  accent-color: var(--accent);
+}
+.inquiry-consent[aria-invalid="true"],
+.inquiry-consent input[aria-invalid="true"] {
+  outline: 1px solid #f0a3b5;
+  outline-offset: 3px;
+}
+.inquiry-consent a {
+  color: #e1d8e9;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Same lavender glass as the header and hero "프로젝트 문의" buttons. */
+.inquiry-action {
+  justify-self: start;
+}
+.contact-compact .inquiry-action .inquiry-submit {
+  min-width: 0;
+  min-height: 52px;
+  margin: 0;
+  padding: 13px 26px;
+  border-radius: 32px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.inquiry-submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.inquiry-status {
+  min-height: 1.6em;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #c8bdd5;
+}
+.inquiry-status[data-tone="error"] {
+  color: #f6b9c7;
+}
+.inquiry-status[data-tone="success"] {
+  color: #e8f0d8;
+}
+@media (max-width: 900px) {
+  .contact-compact .contact-bottom-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+@media (max-width: 550px) {
+  .inquiry-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .inquiry-choices label span {
+    padding: 9px 14px;
+    font-size: 14px;
+  }
+}
+.contact-compact .contact-bottom-form,
+.contact-compact .contact-bottom-form p,
+.contact-compact .contact-bottom-form label,
+.contact-compact .contact-bottom-form legend {
+  text-align: left;
+}
+.contact-compact .contact-bottom-form .contact-guidance {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.contact-compact .contact-bottom-form .contact-guidance strong {
+  display: inline-block;
+  margin-bottom: 4px;
+  font-size: 18px;
+}
+.contact-compact .contact-bottom-form .contact-alt {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.contact-compact .contact-bottom.contact-bottom-form {
+  max-width: min(1080px, 100%);
+  width: 100%;
+}
+
+/* 2026-12-11 시안: 첫 화면부터 문의까지 어두운 톤 하나로 잇는다. */
+.showcase,
+#journal.journal-home { background:#0b0c11; color:var(--white); color-scheme:dark; border-top:1px solid #ffffff12; }
+.showcase-heading .eyebrow,
+#journal.journal-home .journal-kicker { color:#9a93a6; font:400 11px/1.6 var(--sans); letter-spacing:.12em; }
+.showcase .section-view-button,
+#journal.journal-home .section-view-button,
+#journal.journal-home .journal-read-link { border-color:#ffffff3d; background:#ffffff08; color:#ece7f4; }
+.showcase .section-view-button:hover,
+#journal.journal-home .section-view-button:hover,
+#journal.journal-home .journal-read-link:hover { border-color:#ffffff73; background:#ffffff12; }
+.home-project-grid .project-visual,
+.home-project-grid .project-preserve { background:#15161c; }
+.home-project-grid .project-caption p { color:#9a93a6; }
+.home-project-grid .project-caption > span { color:#9a93a6; }
+.home-project-grid .project-reason { color:#bdb6c8; border-top-color:#ffffff1a; }
+.showcase-note.showcase-message { color:#e7e1f0; }
+.showcase a:focus-visible,
+#journal.journal-home a:focus-visible { outline-color:var(--accent); }
+
+/* Recent work strip: the newest feed covers, so the page reads as active. */
+.home-recent { margin-top:88px; padding-top:28px; border-top:1px solid #ffffff1a; }
+.home-recent-heading { display:flex; align-items:center; gap:24px; margin-bottom:28px; }
+.home-recent-heading h3 { font:600 20px/1.5 var(--ko-heading); letter-spacing:-.02em; color:var(--white); }
+.home-recent-heading p { flex:1; font:400 15px/1.7 var(--ko-reading); color:#a9a2b4; word-break:keep-all; }
+.home-recent-heading .section-view-button { min-height:44px; padding:9px 18px; font-size:14px; }
+.home-recent-list { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:14px; margin:0; padding:0; list-style:none; }
+.home-recent-list a { display:block; color:#cfc8da; text-decoration:none; }
+.home-recent-list img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; background:#15161c; transition:opacity .3s; }
+.home-recent-list a:hover img { opacity:.82; }
+.home-recent-list span { display:block; margin-top:10px; font:500 12px/1.4 var(--sans); letter-spacing:.08em; }
+@media (max-width:900px) {
+  .home-recent-heading { flex-wrap:wrap; }
+  .home-recent-heading p { flex-basis:100%; order:3; }
+  .home-recent-list { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:700px) {
+  .home-recent { margin-top:56px; }
+  .home-recent-list { gap:10px; }
+}
+
+/* Brand notes on the home page now share the English display headings. */
+#journal.journal-home .journal-masthead h2 { font:400 clamp(50px,5.5vw,88px)/1.08 var(--sans); letter-spacing:-.055em; color:var(--white); }
+#journal.journal-home .journal-masthead h2 em { font-family:var(--serif); font-style:italic; font-size:1.15em; letter-spacing:-.035em; }
+#journal.journal-home .journal-card-image { background:#15161c; }
+#journal.journal-home .journal-meta { color:#9a93a6; }
+#journal.journal-home .journal-card h3,
+#journal.journal-home .journal-card h3 a { color:var(--white); }
+#journal.journal-home .journal-card p { color:#bdb6c8; }

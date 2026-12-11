@@ -1,4 +1,25 @@
 // Shared by the homepage and portfolio; the HTML link remains the destination source.
+// Remember where a visitor first arrived for 30 days so the inquiry email can name it.
+(() => {
+  try {
+    const key = 'aurora_first_touch_v1';
+    const stored = JSON.parse(window.localStorage.getItem(key) || 'null');
+    if (stored && Date.now() - Date.parse(stored.first_seen_at) < 30 * 24 * 60 * 60 * 1000) return;
+    const search = new URLSearchParams(window.location.search);
+    let referrer = document.referrer || '';
+    try { if (referrer && new URL(referrer).hostname === window.location.hostname) referrer = ''; } catch { referrer = ''; }
+    window.localStorage.setItem(key, JSON.stringify({
+      first_utm_source: search.get('utm_source') || '',
+      first_utm_medium: search.get('utm_medium') || '',
+      first_utm_campaign: search.get('utm_campaign') || '',
+      first_referrer: referrer,
+      first_landing_path: window.location.pathname,
+      first_seen_at: new Date().toISOString(),
+    }));
+  } catch {
+    /* Storage can be unavailable; the inquiry still works without it. */
+  }
+})();
 (() => {
   const link = document.getElementById('floating-cta-btn');
   if (!link) return;

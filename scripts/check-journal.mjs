@@ -45,7 +45,7 @@ for (const article of articles) {
   const articleBody = detail.match(/<div class="journal-body">[\s\S]*?(?=<section id="related-work")/)?.[0];
   assert(articleBody&&!/가상|샘플|실제 고객|시연 기능/.test(articleBody),'No fictional-business disclosure or production notes in article body');
   const editorialFooter = detail.match(/<footer[\s\S]*?<\/footer>/)?.[0];
-  assert(editorialFooter?.includes('설명을 위한 가상 사례입니다.'),'Separate editorial notice in footer');
+  assert(editorialFooter?.includes('설명을 위해 오로라가 만든 시안 속 업체입니다.'),'Separate editorial notice in footer');
   const project = read(`work/${article.project}/index.html`);
   assert(detail.includes(`href="/work/${article.project}"`),'Article links to portfolio');
   assert(project.includes(`href="/journal/${article.slug}"`),'Portfolio links back to article');
@@ -67,9 +67,9 @@ console.log(`Journal checks passed: ${articles.length} articles and bidirectiona
 
 const homeProjects = [...read('index.html').matchAll(/<article class="project[^\"]*">([\s\S]*?)<\/article>/g)];
 assert.equal(homeProjects.length,3,'Three selected works');
-for (const [index,url] of ['/work/demos/16-seam-hotel/','/work/veil','/work/aurora-in-print'].entries()) {
+for (const [index,url] of ['/work/demos/16-seam-hotel/','/work/feed-pupil','/work/feed-dusk'].entries()) {
   assert(homeProjects[index][1].includes(`href="${url}"`),'Selected work order and destination');
 }
 assert(homeProjects[0][1].includes('target="_blank" rel="noopener noreferrer"'), 'Sample opens in a protected new tab');
 assert(!homeProjects[0][1].includes('aria-haspopup'),'Website sample opens directly without a modal');
-assert(homeProjects[0][1].includes('web-seam.webp?v=48'),'Existing website screenshot is reused');
+assert(homeProjects[0][1].includes('web-seam.webp?v=49'),'Existing website screenshot is reused');

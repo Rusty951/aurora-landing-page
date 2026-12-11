@@ -4,7 +4,7 @@
   "rewrites": [
     {
       "source": "/assets/aurora-og.png",
-      "destination": "/assets/aurora-og-20261015.png"
+      "destination": "/assets/aurora-og-20261211.png"
     },
     {
       "source": "/interview",
@@ -15,24 +15,12 @@
       "destination": "/work/index.html"
     },
     {
-      "source": "/work/veil",
-      "destination": "/work/veil/index.html"
-    },
-    {
       "source": "/work/food-moon",
       "destination": "/work/food-moon/index.html"
     },
     {
-      "source": "/work/still",
-      "destination": "/work/still/index.html"
-    },
-    {
       "source": "/work/food-mango",
       "destination": "/work/food-mango/index.html"
-    },
-    {
-      "source": "/work/daybreak",
-      "destination": "/work/daybreak/index.html"
     },
     {
       "source": "/work/food-sumook",
@@ -75,78 +63,6 @@
       "destination": "/work/food-watermelon/index.html"
     },
     {
-      "source": "/work/bb-p-0001",
-      "destination": "/work/bb-p-0001/index.html"
-    },
-    {
-      "source": "/work/bb-p-0003",
-      "destination": "/work/bb-p-0003/index.html"
-    },
-    {
-      "source": "/work/bb-p-0010",
-      "destination": "/work/bb-p-0010/index.html"
-    },
-    {
-      "source": "/work/bb-p-0013",
-      "destination": "/work/bb-p-0013/index.html"
-    },
-    {
-      "source": "/work/bb-p-0023",
-      "destination": "/work/bb-p-0023/index.html"
-    },
-    {
-      "source": "/work/bb-p-0053",
-      "destination": "/work/bb-p-0053/index.html"
-    },
-    {
-      "source": "/work/bb-p-0060",
-      "destination": "/work/bb-p-0060/index.html"
-    },
-    {
-      "source": "/work/bb-p-0061",
-      "destination": "/work/bb-p-0061/index.html"
-    },
-    {
-      "source": "/work/bb-p-0011",
-      "destination": "/work/bb-p-0011/index.html"
-    },
-    {
-      "source": "/work/bb-p-0015",
-      "destination": "/work/bb-p-0015/index.html"
-    },
-    {
-      "source": "/work/bb-p-0048",
-      "destination": "/work/bb-p-0048/index.html"
-    },
-    {
-      "source": "/work/bb-p-0058",
-      "destination": "/work/bb-p-0058/index.html"
-    },
-    {
-      "source": "/work/bb-f-0150",
-      "destination": "/work/bb-f-0150/index.html"
-    },
-    {
-      "source": "/work/bb-f-0168",
-      "destination": "/work/bb-f-0168/index.html"
-    },
-    {
-      "source": "/work/bb-f-0189",
-      "destination": "/work/bb-f-0189/index.html"
-    },
-    {
-      "source": "/work/bb-f-0223",
-      "destination": "/work/bb-f-0223/index.html"
-    },
-    {
-      "source": "/work/bb-f-0283",
-      "destination": "/work/bb-f-0283/index.html"
-    },
-    {
-      "source": "/work/bb-f-0331",
-      "destination": "/work/bb-f-0331/index.html"
-    },
-    {
       "source": "/work/aurora-in-print",
       "destination": "/work/aurora-in-print/index.html"
     },
@@ -185,6 +101,74 @@
     {
       "source": "/work/aurora-carousel-ai",
       "destination": "/work/aurora-carousel-ai/index.html"
+    },
+    {
+      "source": "/work/feed-moue",
+      "destination": "/work/feed-moue/index.html"
+    },
+    {
+      "source": "/work/feed-lunetta",
+      "destination": "/work/feed-lunetta/index.html"
+    },
+    {
+      "source": "/work/feed-plinth",
+      "destination": "/work/feed-plinth/index.html"
+    },
+    {
+      "source": "/work/feed-stamen",
+      "destination": "/work/feed-stamen/index.html"
+    },
+    {
+      "source": "/work/feed-murmur",
+      "destination": "/work/feed-murmur/index.html"
+    },
+    {
+      "source": "/work/feed-pave",
+      "destination": "/work/feed-pave/index.html"
+    },
+    {
+      "source": "/work/feed-nape",
+      "destination": "/work/feed-nape/index.html"
+    },
+    {
+      "source": "/work/feed-pupil",
+      "destination": "/work/feed-pupil/index.html"
+    },
+    {
+      "source": "/work/feed-dusk",
+      "destination": "/work/feed-dusk/index.html"
+    },
+    {
+      "source": "/work/feed-dune",
+      "destination": "/work/feed-dune/index.html"
+    },
+    {
+      "source": "/work/feed-silt",
+      "destination": "/work/feed-silt/index.html"
+    },
+    {
+      "source": "/work/feed-halm",
+      "destination": "/work/feed-halm/index.html"
+    },
+    {
+      "source": "/work/feed-wolha",
+      "destination": "/work/feed-wolha/index.html"
+    },
+    {
+      "source": "/work/feed-slow-morning",
+      "destination": "/work/feed-slow-morning/index.html"
+    },
+    {
+      "source": "/work/feed-fizz-lab",
+      "destination": "/work/feed-fizz-lab/index.html"
+    },
+    {
+      "source": "/work/feed-obscur",
+      "destination": "/work/feed-obscur/index.html"
+    },
+    {
+      "source": "/work/feed-morning",
+      "destination": "/work/feed-morning/index.html"
     },
     {
       "source": "/work/aurora-character-01",
@@ -256,6 +240,111 @@
     {
       "source": "/rebrand/index.html",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/work/bb-p-0001",
+      "destination": "/work?category=images",
+      "permanent": true
+    },
+    {
+      "source": "/work/bb-p-0003",
+      "destination": "/work?category=images",
+      "permanent": true
+    },
+    {
+      "source": "/work/bb-p-0010",
+      "destination": "/work?category=images",
+      "permanent": true
+    },
+    {
+      "source": "/work/bb-p-0013",
+      "destination": "/work?category=images",
+      "permanent": true
+    },
+    {
+      "source": "/work/bb-p-0023",
+      "destination": "/work?category=images",
+      "permanent": true
+    },
+    {
+      "source": "/work/bb-p-0053",
+      "destination": "/work?category=images",
+      "permanent": true
+    },
+    {
+      "source": "/work/bb-p-0060",
+      "destination": "/work?category=images",
+      "permanent": true
+    },
+    {
+      "source": "/work/bb-p-0061",
+      "destination": "/work?category=images",
+      "permanent": true
+    },
+    {
+      "source": "/work/bb-p-0011",
+      "destination": "/work?category=images",
+      "permanent": true
+    },
+    {
+      "source": "/work/bb-p-0015",
+      "destination": "/work?category=images",
+      "permanent": true
+    },
+    {
+      "source": "/work/bb-p-0048",
+      "destination": "/work?category=images",
+      "permanent": true
+    },
+    {
+      "source": "/work/bb-p-0058",
+      "destination": "/work?category=images",
+      "permanent": true
+    },
+    {
+      "source": "/work/bb-f-0150",
+      "destination": "/work?category=images",
+      "permanent": true
+    },
+    {
+      "source": "/work/bb-f-0168",
+      "destination": "/work?category=images",
+      "permanent": true
+    },
+    {
+      "source": "/work/bb-f-0189",
+      "destination": "/work?category=images",
+      "permanent": true
+    },
+    {
+      "source": "/work/bb-f-0223",
+      "destination": "/work?category=images",
+      "permanent": true
+    },
+    {
+      "source": "/work/bb-f-0283",
+      "destination": "/work?category=images",
+      "permanent": true
+    },
+    {
+      "source": "/work/bb-f-0331",
+      "destination": "/work?category=images",
+      "permanent": true
+    },
+    {
+      "source": "/work/veil",
+      "destination": "/work?category=images",
+      "permanent": true
+    },
+    {
+      "source": "/work/still",
+      "destination": "/work?category=images",
+      "permanent": true
+    },
+    {
+      "source": "/work/daybreak",
+      "destination": "/work?category=images",
       "permanent": true
     }
   ],

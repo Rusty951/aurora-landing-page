@@ -32,6 +32,8 @@
 .journal-grid-heading { display:flex; justify-content:space-between; align-items:center; border-top:1px solid #10101630; padding:28px 0; font:500 16px/1.5 "Asta Sans",sans-serif; }
 .journal-grid-heading span { color:#5a565f; font-size:12px; font-weight:400; }
 .journal-card-image { aspect-ratio:16/9; margin-bottom:22px; }
+/* 하늘이 넓은 3:2 사진은 아래 건물이 잘리지 않게 아래쪽을 기준으로 자른다. */
+.journal-card-image img[src*="hero-sky"] { object-position:50% 100%; }
 .journal-card h2,.journal-card h3 { font:600 clamp(23px,2.2vw,31px)/1.5 "Arita Buri","Asta Sans",serif; word-break:keep-all; letter-spacing:-.025em; margin:12px 0; }
 .journal-card p { font-size:16px; }
 .journal-card .journal-link { margin-top:14px; }

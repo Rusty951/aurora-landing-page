@@ -10,7 +10,7 @@ index.html은 홈과 /interview의 공통 문서다. vercel.json이 광고 경�
 
 ## 서체와 실크
 
-홈페이지와 /interview의 문서 제목, OG 및 Twitter 제목은 대표가 승인한 "오로라의소리 | 브랜드의 방향을 정하고, 실행까지 함께합니다"로 맞춘다. OG 및 Twitter 이미지는 https://www.aurorasound.kr/assets/aurora-og-20261015.png 하나를 사용한다. PNG 1200×630, MIME 유형과 대체 설명을 HTML head에서 제공한다. 이전 /assets/aurora-og.png 요청은 같은 새 파일로 rewrite해 기존 주소의 접근을 유지한다. 브랜드 노트 목록의 기본 공유 이미지는 홈페이지 OG에서 가져오며 글별 대표 이미지는 유지한다. HTML 변경과 이미지 주소 변경만으로 외부 플랫폼의 기존 캐시 갱신 완료를 주장하지 않으며 실제 작성 화면에서 확인한다.
+홈페이지와 /interview의 문서 제목, OG 및 Twitter 제목은 대표가 승인한 "오로라의소리 | 브랜드의 방향을 정하고, 실행까지 함께합니다"로 맞춘다. OG 및 Twitter 이미지는 https://www.aurorasound.kr/assets/aurora-og-20261211.png 하나를 사용한다. PNG 1200×630, MIME 유형과 대체 설명을 HTML head에서 제공한다. 이전 /assets/aurora-og.png 요청은 같은 새 파일로 rewrite해 기존 주소의 접근을 유지한다. 브랜드 노트 목록의 기본 공유 이미지는 홈페이지 OG에서 가져오며 글별 대표 이미지는 유지한다. HTML 변경과 이미지 주소 변경만으로 외부 플랫폼의 기존 캐시 갱신 완료를 주장하지 않으며 실제 작성 화면에서 확인한다.
 
 공통 --sans와 --serif 및 기존 직접 서체 선언을 보존한다. --ko-heading은 Arita Buri와 Asta Sans 대체 경로다. 선택한 한글 큰 제목과 FAQ 질문에 부리 600, FAQ 본문에 돋움 Medium 400을 적용한다. 공식 원본 WOFF 총 2,858,088바이트를 그대로 배포하며 변환, 서브셋 및 글자 수정은 하지 않는다. 원본과 출처 고지는 rebrand/assets/fonts에 있다. 기존 hero의 y 보정 파일과 unicode-range를 유지한다.
 
@@ -26,9 +26,13 @@ index.html은 홈과 /interview의 공통 문서다. vercel.json이 광고 경�
 
 고정 문의는 IntersectionObserver와 dialog 및 스크롤 상태에 따라 표시한다. 초점이 있는 링크는 초점 이탈까지 보존한다. observer가 없어도 기본 스크롤 및 resize 대체를 제공한다. FAQ의 네이티브 details와 답변 펼침 이후 문서 높이 갱신을 유지한다.
 
+## 문의 폼
+
+`api/inquiry.mjs`는 Vercel Node 함수이며 홈페이지 문의 폼의 JSON을 받아 Resend REST API로 메일을 보낸다. 운영 환경 변수는 `RESEND_API_KEY`, `INQUIRY_TO_EMAIL`(쉼표로 여러 곳), `INQUIRY_FROM_EMAIL`이다. 값이 없으면 저장하지 않고 500과 카카오톡 및 이메일 안내를 돌려준다. 로컬 `npm run dev`는 키가 없으면 `INQUIRY_DRY_RUN=1`로 메일 내용을 터미널에만 출력한다. 필수 칸 검사, 보이지 않는 자동 입력 칸, IP당 1분 5회 제한과 HTML escape를 적용한다. 메일 첫 줄들에 이번 방문 경로와 처음 들어온 경로를 사람이 읽는 말로 적는다. 처음 경로는 `rebrand/contact.js`가 모든 홈과 포트폴리오 문서에서 브라우저에 30일 기억하는 `aurora_first_touch_v1` 값이다. `rebrand/inquiry.js`는 서버 성공 뒤에만 GA4 `submit_inquiry`를 보낸다. 클라이언트 Meta Lead는 기존 계약대로 보내지 않는다.
+
 ## 분석 경계
 
-GA4와 Meta는 운영 호스트에서만 실행한다. localhost, Tailscale와 Vercel Preview는 수집 대상이 아니다. Meta PageView는 운영 /interview에서 한 번만 전송된다. 카카오 외부 클릭 Contact는 실제 문의 Lead와 구분한다. HTML data-track, CTA ID와 위치 및 primary 속성, UTM과 최초 유입 맥락을 유지한다. 운영 포트폴리오와 브랜드 노트의 목록 및 상세는 공통 analytics.js로 페이지 조회를 측정한다. 샘플 데모는 별도다. 상담 안내 링크는 click_contact_guide, 카카오 외부 이동은 click_kakao_openchat으로 기록한다. GA4의 페이지 경로로 클릭 위치를 구분한다.
+GA4와 Meta는 운영 호스트에서만 실행한다. localhost, Tailscale와 Vercel Preview는 수집 대상이 아니다. Meta PageView는 운영 /interview에서 한 번만 전송된다. 카카오 외부 클릭 Contact는 실제 문의 Lead와 구분한다. HTML data-track, CTA ID와 위치 및 primary 속성, UTM과 최초 유입 맥락을 유지한다. 운영 포트폴리오와 브랜드 노트의 목록 및 상세는 공통 analytics.js로 페이지 조회를 측정한다. 샘플 데모는 별도다. 상담 안내 링크와 고정 문의 버튼은 click_contact_guide, 폼 옆 카카오 외부 이동은 click_kakao_openchat, 폼 접수는 submit_inquiry로 기록한다. GA4의 페이지 경로로 클릭 위치를 구분한다.
 
 ## 포트폴리오와 검사
 

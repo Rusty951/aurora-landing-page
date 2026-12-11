@@ -19,19 +19,34 @@ for (const path of ['index.html', 'work/index.html', ...catalog.map(work => `wor
   assert.equal((html.match(/id="footer-email-link"/g) || []).length, 1);
   const links = html.match(/<a\b[^>]*id="floating-cta-btn"[^>]*>/g) || [];
   assert.equal(links.length, 1, `${path}: exactly one floating inquiry link`);
-  assert(links[0].includes('href="https://open.kakao.com/o/sMBNyzpi"'));
+  assert(links[0].includes(path === 'index.html' ? 'href="#contact"' : 'href="/#contact"'), `${path}: floating inquiry opens the form`);
+  assert(links[0].includes('data-track="contact_guide"'));
   assert(links[0].includes('data-cta-location="floating"'));
-  assert(links[0].includes('data-primary-cta="false"'));
-  assert(links[0].includes('rel="noopener noreferrer"'));
-  const contactScriptVersion = path === 'index.html' ? 9 : 8;
+  assert(!links[0].includes('target="_blank"'));
+  assert(html.includes('<span>문의하기</span></a>'), `${path}: floating inquiry label`);
   assert.equal((html.match(/src="\/rebrand\/contact\.js\?v=\d+"/g) || []).length, 1);
-  assert(html.includes(`src="/rebrand/contact.js?v=${contactScriptVersion}"`));
+  assert(html.includes('src="/rebrand/contact.js?v=10"'), `${path}: contact.js v10`);
 }
 const home = read('index.html');
-const pair = home.match(/<div[^>]*id="final-cta-group"[^>]*>([\s\S]*?)<\/div>/)?.[1];
-assert(pair?.includes('id="final-cta-btn"') && pair?.includes('https://open.kakao.com/o/sMBNyzpi'));
-assert.match(pair, /id="final-email-btn"\s+data-track="email"\s+data-cta-location="final"\s+href="mailto:contact@aurorasound.kr"/);
-assert(home.indexOf('업종과 지금 운영 중인 채널, 맡기고 싶은 일을 간단히 알려주세요.') > home.indexOf('id="final-email-btn"'));
+const form = home.match(/<form class="inquiry-form" id="final-cta-group"[\s\S]*?<\/form>/)?.[0];
+assert(form?.includes('id="final-cta-btn" type="submit"'), 'Form submit is the final CTA');
+const alt = home.match(/<p class="contact-alt">([\s\S]*?)<\/p>/)?.[1];
+assert(alt?.includes('id="final-kakao-link"') && alt.includes('https://open.kakao.com/o/sMBNyzpi'), 'Kakao stays as a small link');
+assert.match(alt, /id="final-email-btn"\s+data-track="email"\s+data-cta-location="final"\s+href="mailto:contact@aurorasound.kr"/);
+
+const inquirySource = read('rebrand/inquiry.js');
+assert(inquirySource.includes("fetch('/api/inquiry'"), 'Form posts to the inquiry function');
+const api = await import(new URL('../api/inquiry.mjs', import.meta.url));
+const valid = api.normalizeInquiry({name: '테스트', contact: '010-1234-5678', industry: '카페', inquiryType: '마케팅 운영', url: 'instagram.com/cafe', privacyConsent: true, landing_path: '/', first_landing_path: '/work', first_referrer: 'https://www.threads.net/', referrer: ''});
+assert.deepEqual(api.validateInquiry(valid), {});
+assert.equal(valid.inquiryType, '마케팅 운영');
+assert.equal(api.normalizeInquiry({inquiryType: '없는 값'}).inquiryType, '', 'Only offered inquiry types pass through');
+assert.equal(valid.first_visit_source.startsWith('스레드에서 링크로 들어옴, 첫 페이지 /work'), true);
+assert.deepEqual(Object.keys(api.validateInquiry(api.normalizeInquiry({name: 'a', contact: '12', industry: '', privacyConsent: false}))).sort(), ['contact', 'industry', 'name', 'privacyConsent']);
+assert.equal(api.validateInquiry(api.normalizeInquiry({name: '가나', contact: 'a@b.co', industry: '병원', privacyConsent: true})).contact, undefined, 'Email contact is accepted');
+const mail = api.buildEmail(valid);
+assert(mail.subject === '[오로라 문의] 마케팅 운영 / 테스트 / 카페' && mail.text.includes('처음 들어온 경로: 스레드') && mail.text.includes('홈페이지나 SNS 주소: instagram.com/cafe'));
+assert(!api.buildEmail({...valid, message: '<script>'}).html.includes('<script>'), 'Email HTML escapes visitor text');
 
 const source = read('rebrand/contact.js');
 function browser({hero = true, primary = true, pairVisible = false, workPrimary = false, gallery = false, photoGallery = false, journal = false, reading = false, studio = false, faq = false, width = 1280, observers = true} = {}) {

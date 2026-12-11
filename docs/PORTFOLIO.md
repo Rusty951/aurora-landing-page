@@ -1,6 +1,6 @@
 # 홈페이지 V1 포트폴리오
 
-현재 목록의 원본은 work/catalog.json이다. 공개 47개 카드에는 Photo의 다섯 모음, Concepts 34개와 Website 8개가 포함된다. 이미지 및 샘플 소스는 이 저장소의 work/assets 및 work/demos에 보관한다.
+현재 목록의 원본은 work/catalog.json이다. 공개 64개 카드에는 Photo의 다섯 모음, Concepts 51개와 Website 8개가 포함된다. 이미지 및 샘플 소스는 이 저장소의 work/assets 및 work/demos에 보관한다.
 
 ## Photo
 
@@ -8,13 +8,13 @@
 
 ## Concepts
 
-자체 제작과 AI 시안 34개다. AI 푸드 및 제품 비주얼, 브랜드 장면, 8장 인스타 캐러셀과 찰리, 페니 및 버디의 시리즈를 포함한다. 출처와 생성 정보는 docs/PORTFOLIO-SOURCES.json 및 docs/PORTFOLIO-PROMPTS.json을 보존한다. 시안과 촬영, 가상 사례를 구별하고 고객 납품이나 성과를 추정하지 않는다.
+자체 제작과 AI 시안 51개다. AI 푸드 및 제품 비주얼, 브랜드 장면, 8장 인스타 캐러셀과 찰리, 페니 및 버디의 시리즈를 포함한다. 출처와 생성 정보는 docs/PORTFOLIO-SOURCES.json 및 docs/PORTFOLIO-PROMPTS.json을 보존한다. 시안과 촬영을 구별하고 고객 납품이나 성과를 추정하지 않는다.
 
 ## Website
 
 현재 샘플은 Formkey, NOCTE, SEAM, Banana Black, 서래커튼, 수집노트, 스위치조명과 법률사무소 서안이다. 샘플 원본은 Rusty951/aurora-website-portfolio에서 가져온 독립 디자인이며 현재 홈페이지에서 쓰는 사본은 work/demos 안에 있다. 원본 저장소의 별도 리뉴얼은 이 홈페이지의 과거 버전이 아니다. 이후 대표가 요청하면 선정한 변경을 반영한다.
 
-분류는 Website, Concepts, Photo 순이고 첫 진입은 Website다. Website는 Signature와 Essential 구분을 합쳐 여덟 작업을 한 목록으로 제공한다. 순서는 Formkey, NOCTE, SEAM HOTEL, 스위치조명, 서래커튼, 법률사무소 서안, 수집노트와 Banana Black이다. 분야와 가상 샘플 또는 보관본 여부를 카드에 표시한다. PC 두 열과 모바일 한 열, 1440×810 대표 이미지 및 높낮이와 스크롤 모션을 사용한다. 공개된 데모는 가상 사업체의 시연이며 예약과 문의가 외부로 전송되지 않는다. 각 데모의 SOURCES.md와 README.md는 출처 기록으로 보관하되 운영 배포에서 제외한다.
+분류는 Website, Concepts, Photo 순이고 첫 진입은 Website다. Website는 Signature와 Essential 구분을 합쳐 여덟 작업을 한 목록으로 제공한다. 순서는 Formkey, NOCTE, SEAM HOTEL, 스위치조명, 서래커튼, 법률사무소 서안, 수집노트와 Banana Black이다. 분야와 웹사이트 시안 또는 보관본 여부를 카드에 표시한다. PC 두 열과 모바일 한 열, 1440×810 대표 이미지 및 높낮이와 스크롤 모션을 사용한다. 공개된 데모는 가상 사업체의 시연이며 예약과 문의가 외부로 전송되지 않는다. 각 데모의 SOURCES.md와 README.md는 출처 기록으로 보관하되 운영 배포에서 제외한다.
 
 ## 이용 조건과 화면
 
@@ -43,3 +43,9 @@
 ## 2026-10-08 작업 설명 보완
 
 웹사이트8개 상세의 작업 설명을 각각 세 문단으로 확장했다. 방문자가 확인할 내용, 실제 화면에서 택한 이미지와 글의 역할, 다음 행동으로 이어지는 구성을 각 작업의 소재에 맞춰 설명한다. Formkey는 기능 체험, NOCTE는 향을 상상하는 장면, SEAM은 공간의 이동과 객실 확인, 조명과 커튼은 선택 정보, 서안은 첫 상담 준비, 수집노트는 읽는 리듬, Banana Black은 촬영물 탐색과 보관본의 성격을 다룬다. 가상 브랜드를 실제 고객 사례로 표현하거나 조사, 성과와 방문자 반응을 추가하지 않는다.
+
+## 2026-12-11 인스타그램 피드 브랜드 사진
+
+대표가 「인스타그램에 이미지 많이 업데이트되었으니까 이것도 포트폴리오에 업데이트 하자」고 해 aurorasound_branding에 게시된 브랜드 사진 17편을 Concepts의 Instagram 분류 맨 앞에 최신 게시 순으로 넣었다. 12월 9일 첫 격자 8편과 12월 10일 두 번째 격자 9편이다. AI 뉴스 편과 아직 게시하지 않은 세 번째 격자는 넣지 않았다. 세 번째 격자는 게시한 뒤 같은 방식으로 추가한다.
+
+원본은 Google Drive ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram의 날짜별 게시본이며, 콘텐츠 허브에 기록된 게시 이미지 51장의 SHA-256과 모두 일치함을 확인했다. 각 편은 표지, 가까이 본 장면, 시점을 바꾼 장면 3장이다. 상세 설명은 게시한 캡션의 콘셉트와 촬영 이유 문단만 쓰고 DM 유도 문장과 해시태그는 뺐다. 카드 표기는 「자체 콘셉트 시안 / AI 제작」이고 상세에는 고객 작업이 아니라는 안내를 둔다. 출처는 docs/PORTFOLIO-SOURCES.json에 게시 주소와 함께 남겼다.

@@ -9,14 +9,17 @@ const links = [...html.matchAll(/<a\b[^>]*data-track=[^>]*>/g)].map(match => {
   const attributes = Object.fromEntries([...match[0].matchAll(/([\w-]+)="([^"]*)"/g)].map(match => [match[1], match[2]]));
   return { id: attributes.id, getAttribute: name => attributes[name] || null };
 });
-assert.equal(links.filter(link => link.getAttribute('data-track') === 'contact_guide').length, 2);
+assert.equal(links.filter(link => link.getAttribute('data-track') === 'contact_guide').length, 3);
 assert.equal(links.length, 8);
 const emailCta = links.find(link => link.id === 'final-email-btn');
 assert.equal(emailCta?.getAttribute('data-track'), 'email');
 assert.equal(emailCta?.getAttribute('data-cta-location'), 'final');
 assert.equal(emailCta?.getAttribute('href'), 'mailto:contact@aurorasound.kr');
 const ctas = links.filter(link => link.getAttribute('data-track') === 'kakao');
-assert.equal(ctas.length, 2);
+assert.equal(ctas.length, 1);
+assert.equal(ctas[0].id, 'final-kakao-link');
+assert.equal(ctas[0].getAttribute('data-primary-cta'), 'false');
+assert.equal(links.find(link => link.id === 'floating-cta-btn')?.getAttribute('data-track'), 'contact_guide');
 
 for (const [hostname, pathname, expectedType] of [
   ['localhost', '/', 'organic_root'],
@@ -54,14 +57,14 @@ for (const [hostname, pathname, expectedType] of [
     continue;
   }
   const events = window.dataLayer.filter(event => event[0] === 'event');
-  assert.deepEqual(Array.from(events, event => event[1]), cta.id === 'final-cta-btn' ? ['click_cta_primary', 'click_kakao_openchat'] : ['click_kakao_openchat']);
+  assert.deepEqual(Array.from(events, event => event[1]), ['click_kakao_openchat']);
   for (const event of events) {
     assert.equal(event[2].landing_type, expectedType);
     assert.equal(event[2].landing_path, pathname);
     assert.equal(event[2].button_id, cta.id);
     assert.equal(event[2].utm_source, 'release-check');
-    assert.equal(event[2].cta_location, cta.id === 'final-cta-btn' ? 'final' : 'floating');
-    assert.equal(event[2].is_primary_cta, cta.id === 'final-cta-btn');
+    assert.equal(event[2].cta_location, 'final');
+    assert.equal(event[2].is_primary_cta, false);
   }
   for (const link of links.filter(link => link.getAttribute('data-track') === 'contact_guide')) {
     handlers.click({ target: { closest: () => link } });

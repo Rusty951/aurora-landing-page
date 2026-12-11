@@ -9,13 +9,13 @@ const read=p=>readFileSync(resolve(root,p),'utf8');
 const allCatalog=JSON.parse(read('work/catalog.json'));
 const photoCollections=allCatalog.filter(p=>p.collection==='photography');
 const catalog=allCatalog.filter(p=>p.collection!=='photography');
-assert.equal(allCatalog.length,47);
+assert.equal(allCatalog.length,43);
 assert.equal(photoCollections.length,5);
 assert.equal(photoCollections.reduce((n,p)=>n+p.slides.length,0),41);
 for(const p of photoCollections) assert(read('sitemap.xml').includes(`<loc>https://www.aurorasound.kr/work/${p.slug}</loc>`),'Photo collection in sitemap');
-assert.equal(catalog.length,42);
-assert.equal(new Set(catalog.map(p=>p.slug)).size,42);
-for(const [category,n] of Object.entries({website:8,food:12,product:15,brand:3,carousel:1,character:3})) assert.equal(catalog.filter(p=>p.category===category).length,n,category+' agreed count');
+assert.equal(catalog.length,38);
+assert.equal(new Set(catalog.map(p=>p.slug)).size,38);
+for(const [category,n] of Object.entries({website:8,food:6,product:0,brand:3,carousel:18,character:3})) assert.equal(catalog.filter(p=>p.category===category).length,n,category+' agreed count');
 const config=JSON.parse(read('vercel.json'));
 const pages=['work/index.html',...allCatalog.map(p=>`work/${p.slug}/index.html`)];
 for(const p of pages) {
@@ -30,7 +30,7 @@ for(const p of pages) {
  const route=p==='work/index.html'?'/work':'/work/'+p.split('/')[1];
  assert(config.rewrites.some(r=>r.source===route&&r.destination==='/'+p),'Production route: '+route);
 }
-assert.equal((read('work/index.html').match(/class="work-card"/g)||[]).length,47);
+assert.equal((read('work/index.html').match(/class="work-card"/g)||[]).length,43);
 assert(!existsSync(resolve(root,'work/demos/client-previews')),'Private client files never copied');
 for(const p of allCatalog) {
  assert(p.width>0&&p.width<20000&&p.height>0&&p.height<30000,'Valid image dimensions');
@@ -41,18 +41,18 @@ for(const p of allCatalog) {
   assert.match(html,/직접 촬영한/);
   assert(!/바나나블랙|BANANA BLACK|Banana Black/.test(html),'No production-brand attribution on photographs');
  }
- else if(p.category==='website')assert.match(html,p.slug==='website-bananablack'?/포트폴리오 보관본/:/가상 사업체/);
+ else if(p.category==='website')assert.match(html,p.slug==='website-bananablack'?/포트폴리오 보관본/:/고객 작업이 아닌 오로라의 자체 기획 시안/);
  else if(p.slides) assert.match(html,/오로라 자체/);
  else assert.match(html,/AI/);
  if(p.slug.startsWith('bb-'))assert.match(html,/콘셉트 스케치/);
 }
 const sourceFiles=JSON.parse(read('docs/PORTFOLIO-SOURCES.json'));
-assert.equal(sourceFiles.length,47);
+assert.equal(sourceFiles.length,43);
 assert(!sourceFiles.some(p=>/01_original|client-previews/.test(p.source||p.source_directory||'')));
 assert(config.headers.some(r=>r.source==='/work/demos/:path*'&&r.headers.some(h=>h.value==='noindex, nofollow')));
 // Verify the real catalog through both browsing modes and enlargement interactions.
 const gallery = read('work/index.html');
-assert.equal((gallery.match(/data-full-image=/g)||[]).length,39);
+assert.equal((gallery.match(/data-full-image=/g)||[]).length,35);
 assert.equal((gallery.match(/target="_blank" rel="noopener"/g)||[]).length,9,'Eight website links plus original image');
 assert.match(gallery,/<dialog class="work-lightbox" aria-labelledby="work-lightbox-title">/);
 for (const p of catalog.filter(p=>p.category==='website')) {
@@ -60,7 +60,7 @@ for (const p of catalog.filter(p=>p.category==='website')) {
  assert(card && /href="\/work\/demos\//.test(card),'Website opens live demo and offers description');
 }
 function browser(start='http://localhost/work?category=images',nativeDialog=true,withObserver=false) {
- const subButtons=['images','product','food','brand','carousel','character'].map(filter=>({dataset:{filter},attrs:{},setAttribute(k,v){this.attrs[k]=v;}}));
+ const subButtons=['images','food','brand','carousel','character'].map(filter=>({dataset:{filter},attrs:{},setAttribute(k,v){this.attrs[k]=v;}}));
  const photoButtons=['photography','photo-product','photo-food','photo-dessert','photo-space','photo-portrait'].map(filter=>({dataset:{filter},attrs:{},setAttribute(k,v){this.attrs[k]=v;}}));
  const members=[...catalog,...photoCollections];
  const kinds=['website','images','photography'].map(filter=>({dataset:{filter},attrs:{},setAttribute(k,v){this.attrs[k]=v;}}));
@@ -84,11 +84,11 @@ function browser(start='http://localhost/work?category=images',nativeDialog=true
  const expand=()=>{nodes['work-sketches'].open=true;nodes['work-sketches'].events.toggle();};
  return {links,cards,filters,photoFilters,photoButtons,kinds,subButtons,nodes,dialog,dialogEvents,classNames,callbacks,context,pop,controls,visible,expand,styles,header,observed,observerCallback};
 }
-const b=browser();assert.equal(b.controls.hidden,false);assert.equal(b.visible().length,16);assert.equal(b.nodes['work-count'].textContent,'이미지 34개, 16개 표시, 스케치 18개 접힘');
+const b=browser();assert.equal(b.controls.hidden,false);assert.equal(b.visible().length,30);assert.equal(b.nodes['work-count'].textContent,'이미지 30개');
 assert.equal(b.styles['--work-header-height'],'88px');assert.equal(b.styles['--work-controls-height'],'104px');
 b.header.height=96;b.pop.resize();assert.equal(b.styles['--work-header-height'],'96px','Resize fallback updates sticky offset');
 const observed=browser(undefined,true,true);assert.equal(observed.observed.length,2);observed.header.height=102;observed.observerCallback();assert.equal(observed.styles['--work-header-height'],'102px','Header resizing updates sticky offset');
-for(const [category,total,initial,sketches] of [['website',8,8,0],['food',12,6,6],['product',15,3,12],['brand',3,3,0],['carousel',1,1,0],['character',3,3,0],['images',34,16,18]]) {
+for(const [category,total,initial,sketches] of [['website',8,8,0],['food',6,6,0],['brand',3,3,0],['carousel',18,18,0],['character',3,3,0],['images',30,30,0]]) {
  const button=[...b.kinds,...b.subButtons].find(x=>x.dataset.filter===category);b.callbacks.click({target:{closest:()=>button}});
  assert.equal(b.cards.filter(c=>!c.hidden).length,total);assert.equal(b.visible().length,initial);assert.equal(button.attrs['aria-pressed'],'true');
  assert.equal(b.filters.hidden,category==='website');assert.equal(b.nodes['work-sketches'].hidden,sketches===0);
@@ -103,11 +103,11 @@ for(const [category,total,initial,sketches] of [['website',8,8,0],['food',12,6,6
  assert.equal(b.callbacks.scroll.top,144,'New filter returns to gallery below measured header');
 }
 assert(b.context.location.href.includes('category=images'));
-for(const [category,n] of Object.entries({website:8,'website-signature':8,'website-essential':8,food:6,carousel:1,character:3,unknown:8,all:8,photography:5,'photo-product':1,'photo-food':1,'photo-dessert':1,'photo-space':1,'photo-portrait':1})) {
+for(const [category,n] of Object.entries({website:8,'website-signature':8,'website-essential':8,food:6,carousel:18,character:3,unknown:8,all:8,photography:5,'photo-product':1,'photo-food':1,'photo-dessert':1,'photo-space':1,'photo-portrait':1})) {
  const state=browser('http://localhost/work?category='+category);assert.equal(state.visible().length,n,'URL state '+category);
 }
 b.context.location.href='http://localhost/work?category=website';b.pop.popstate();assert.equal(b.visible().length,8);
-b.context.location.href='http://localhost/work?category=images';b.pop.popstate();assert.equal(b.visible().length,16,'History restores collapsed selection');
+b.context.location.href='http://localhost/work?category=images';b.pop.popstate();assert.equal(b.visible().length,30,'History restores the concept selection');
 // One website list, including shared links saved before the groups were merged.
 const defaultPlaces=browser('http://localhost/work');
 assert.equal(defaultPlaces.visible().length,8,'Opening the portfolio without a category shows websites first');
@@ -140,24 +140,22 @@ assert(!gallery.includes('work-website-filters'),'No second website navigation')
 assert(!/data-filter="website-(?:signature|essential)"/.test(gallery));
 assert.deepEqual(catalog.filter(p=>p.category==='website').map(p=>p.slug),['website-formkey','website-nocte','website-seam','website-haebit','website-bitgyeol','website-chaon','website-neurin','website-bananablack'],'Impactful graphics and spaces lead the approved website order');
 
-const link=b.links.find(Boolean);
-const secondConcept=catalog.filter(p=>p.category!=='website')[1];
+// Instagram feed carousels lead the concepts; the single-image viewer is checked from the first single image.
+const conceptList=catalog.filter(p=>p.category!=='website');const firstSingle=conceptList.findIndex(p=>!p.slides);
+const link=b.links[catalog.indexOf(conceptList[firstSingle])];
+const secondConcept=conceptList[firstSingle+1];
 const secondConceptLink=b.links[catalog.indexOf(secondConcept)];
 function imageClick(link,extra={}) {let prevented=false;const event={target:{closest:()=>link},button:0,preventDefault(){prevented=true;},...extra};b.callbacks.gridClick(event);return prevented;}
 assert.equal(imageClick(link,{metaKey:true}),false);assert.equal(b.dialog.open,false,'Modified click retains native link');
-const hiddenSketch=b.links[catalog.findIndex(p=>p.slug.startsWith('bb-'))];assert.equal(imageClick(hiddenSketch),false,'Closed sketches cannot open or leak into viewer');
 assert.equal(imageClick(link),true);assert.equal(b.dialog.open,true);assert.equal(b.nodes['work-lightbox-image'].src,link.dataset.fullImage);assert.equal(b.nodes['work-lightbox-image'].alt,link.querySelector('img').alt);assert.equal(b.nodes['work-lightbox-detail'].href,link.href);assert(b.classNames.has('work-image-open'));
 assert.equal(b.nodes['work-lightbox-original'].href,link.dataset.fullImage);assert.equal(b.nodes['work-lightbox-transcript'].hidden,true);
-assert.equal(b.nodes['work-lightbox-position'].textContent,'1 / 16');
+assert.equal(b.nodes['work-lightbox-position'].textContent,`${firstSingle+1} / 30`);
 b.nodes['work-lightbox-next'].events.click();
-assert.equal(b.nodes['work-lightbox-position'].textContent,'2 / 16');assert.equal(b.nodes['work-lightbox-title'].textContent,secondConcept.subtitle);
+assert.equal(b.nodes['work-lightbox-position'].textContent,`${firstSingle+2} / 30`);assert.equal(b.nodes['work-lightbox-title'].textContent,secondConcept.subtitle);
 assert.equal(b.nodes['work-lightbox-original'].href,secondConcept.image);assert.equal(b.nodes['work-lightbox-detail'].href,secondConceptLink.href);
 b.nodes['work-lightbox-prev'].events.click();assert.equal(b.nodes['work-lightbox-image'].src,link.dataset.fullImage);
 b.dialogEvents.click({target:b.dialog,clientX:50,clientY:50});assert.equal(b.dialog.open,true,'Interior does not close image');
 b.dialogEvents.click({target:b.dialog,clientX:150,clientY:150});assert.equal(b.dialog.open,false);assert(link.focused);assert(!b.classNames.has('work-image-open'));assert.equal(b.nodes['work-lightbox-image'].src,undefined);assert.equal(b.nodes['work-lightbox-original'].href,undefined);
-// Expanded sketches become navigable; closing them removes them from the next session.
-b.expand();assert(imageClick(hiddenSketch));assert.equal(b.nodes['work-lightbox-position'].textContent,'17 / 34');b.dialog.close();
-b.nodes['work-sketches'].open=false;b.nodes['work-sketches'].events.toggle();assert(imageClick(link));assert.equal(b.nodes['work-lightbox-position'].textContent,'1 / 16');b.dialog.close();
 // The viewer must stay within the selected category and its expanded sections.
 b.context.location.href='http://localhost/work?category=food';b.pop.popstate();
 const food=catalog.map((p,i)=>p.category==='food'&&!p.slug.startsWith('bb-')?b.links[i]:null).filter(Boolean);
@@ -168,9 +166,10 @@ b.dialogEvents.keydown({key:'ArrowLeft',metaKey:true,preventDefault(){assert.fai
 b.dialogEvents.keydown({key:'ArrowLeft',preventDefault(){}});assert.equal(b.nodes['work-lightbox-detail'].href,food.at(-1).href);
 b.nodes['work-lightbox-next'].events.click();assert.equal(b.nodes['work-lightbox-detail'].href,food[0].href);
 b.dialog.close();assert(food[0].focused,'Focus returns to opening card after navigation');
-b.expand();assert(imageClick(food[0]));assert.equal(b.nodes['work-lightbox-position'].textContent,'1 / 12');b.dialog.close();
 const fallback=browser('http://localhost/work',false);assert.equal(fallback.callbacks.gridClick,undefined,'Unsupported dialog keeps existing detail links');
-assert.match(gallery,/<details class="work-sketches" id="work-sketches"><summary>/,'Native disclosure works without JavaScript');
+assert.match(gallery,/<details class="work-sketches" id="work-sketches" hidden><summary>/,'Empty sketch group stays hidden without JavaScript');
+assert(!allCatalog.some(p=>p.slug.startsWith('bb-')||['veil','still','daybreak'].includes(p.slug)),'Retired concept studies stay out of the portfolio');
+assert(['bb-p-0001','veil','still','daybreak'].every(s=>config.redirects?.some(r=>r.source==='/work/'+s&&r.destination==='/work?category=images')),'Retired concept pages redirect to the concepts list');
 assert.match(gallery,/<a id="work-lightbox-original"[^>]*target="_blank"[^>]*rel="noopener"/);
 const cardMarkup=[...gallery.matchAll(/<article class="work-card".*?<\/article>/gs)].map(m=>m[0]);
 const markupOrder=cardMarkup.map(c=>c.match(/href="\/work\/(?!demos\/)([^"/]+)"/)[1]);
@@ -178,17 +177,18 @@ assert.deepEqual(markupOrder,allCatalog.map(p=>p.slug),'Catalog and visible orde
 assert(allCatalog.slice(0,8).every(p=>p.category==='website'),'Eight websites first');
 assert(allCatalog.slice(-5).every(p=>p.collection==='photography'),'Five photo collections last');
 const concepts=catalog.filter(p=>p.category!=='website');
-assert(concepts.slice(0,12).every(p=>!p.slug.startsWith('bb-')),'12 finished concepts first');
-assert(concepts.slice(16).every(p=>p.slug.startsWith('bb-')),'18 sketches follow');
+assert(concepts.slice(0,17).every(p=>p.slug.startsWith('feed-')&&p.category==='carousel'),'17 recent Instagram feed concepts lead, newest first');
+assert(concepts.slice(17,26).every(p=>!p.slug.startsWith('bb-')&&!p.slides),'9 finished concepts follow');
+assert.equal(concepts.length,30);
 
-console.log('Portfolio passed: 47 collections and works, filters, 8 direct demos, 8-slide carousel, 3 character series, previous/next, keyboard, touch gestures, focus and fallback.');
+console.log('Portfolio passed: 43 collections and works, filters, 8 direct demos, 8-slide carousel, 17 Instagram feed concepts, 3 character series, previous/next, keyboard, touch gestures, focus and fallback.');
 
 // Real series metadata must match the clickable HTML and static fallback pages.
 const decodeAttr=s=>s.replace(/&quot;/g,'"').replace(/&#x27;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
 assert(!JSON.stringify(catalog).includes('/Users/'),'No private source paths in public catalog');
-assert(concepts.slice(12,16).every(p=>['carousel','character'].includes(p.category)),'Own series follow the 12 finished images');
+assert(concepts.slice(26,30).every(p=>['carousel','character'].includes(p.category)),'Own series follow the 9 finished images');
 for (const p of catalog.filter(p=>p.slides)) {
- assert.equal(p.slides.length,p.category==='carousel'?8:3);
+ assert.equal(p.slides.length,p.slug==='aurora-carousel-ai'?8:3);
  const card=cardMarkup.find(c=>c.includes('href="/work/'+p.slug+'"'));
  const slides=JSON.parse(decodeAttr(card.match(/data-slides="([^"]+)"/)[1]));
  assert.deepEqual(slides,p.slides.map(({image,alt,caption,text})=>({image,alt,caption,...(text?{text}:{})})));
@@ -203,7 +203,7 @@ for (const p of catalog.filter(p=>p.slides)) {
 }
 function select(category) {b.context.location.href='http://localhost/work?category='+category;b.pop.popstate();}
 select('carousel');
-const carouselIndex=catalog.findIndex(p=>p.category==='carousel');
+const carouselIndex=catalog.findIndex(p=>p.slug==='aurora-carousel-ai');
 const carousel=catalog[carouselIndex], carouselLink=b.links[carouselIndex];
 assert(imageClick(carouselLink));assert.equal(b.nodes['work-lightbox-position'].textContent,'1 / 8');
 assert.equal(b.nodes['work-lightbox-text'].textContent,carousel.slides[0].text);assert.equal(b.nodes['work-lightbox-transcript'].hidden,false);b.nodes['work-lightbox-transcript'].open=true;
@@ -220,6 +220,13 @@ swipe([100,100],[110,220]);assert.equal(b.nodes['work-lightbox-position'].textCo
 imageNode.events.touchstart({touches:[{clientX:160,clientY:100},{clientX:180,clientY:100}]});
 imageNode.events.touchend({changedTouches:[{clientX:40,clientY:100}]});assert.equal(b.nodes['work-lightbox-position'].textContent,'2 / 8','Pinch does not advance');
 b.dialog.close();assert(carouselLink.focused);assert(!b.classNames.has('work-image-open'));assert.equal(b.nodes['work-lightbox-text'].textContent,'');assert.equal(b.nodes['work-lightbox-transcript'].hidden,true);assert.equal(b.nodes['work-lightbox-transcript'].open,false);
+select('carousel');
+for(const [i,p] of catalog.entries()) if(p.slug.startsWith('feed-')) {
+ const link=b.links[i];assert(imageClick(link));
+ assert.equal(b.nodes['work-lightbox-position'].textContent,'1 / 3');assert.equal(b.nodes['work-lightbox-transcript'].hidden,true,'Feed concepts carry no editorial transcript');
+ for(let j=0;j<3;j++) {assert.equal(b.nodes['work-lightbox-image'].src,p.slides[j].image);assert.equal(b.nodes['work-lightbox-title'].textContent,p.subtitle+' / '+p.slides[j].caption);b.nodes['work-lightbox-next'].events.click();}
+ assert.equal(b.nodes['work-lightbox-position'].textContent,'1 / 3');b.dialog.close();assert(link.focused);
+}
 select('character');
 for(const [i,p] of catalog.entries()) if(p.category==='character') {
  const link=b.links[i];assert(imageClick(link));
@@ -234,7 +241,7 @@ for(const [i,p] of catalog.entries()) if(p.category==='character') {
  assert.equal(b.nodes['work-lightbox-position'].textContent,'1 / 3');assert.equal(b.nodes['work-lightbox-transcript'].hidden,true,'Character series has no stale editorial text');b.dialog.close();assert(link.focused);
 }
 select('carousel');carouselLink.dataset.slides='malformed';assert(imageClick(carouselLink));
-assert.equal(b.nodes['work-lightbox-position'].textContent,'1 / 1');assert(b.nodes['work-lightbox-next'].disabled);assert.equal(b.nodes['work-lightbox-transcript'].hidden,true,'Invalid metadata retains safe image fallback');
+assert.equal(b.nodes['work-lightbox-position'].textContent,'18 / 18','Malformed series falls back to one image among the 18 Instagram cards');assert.equal(b.nodes['work-lightbox-transcript'].hidden,true,'Invalid metadata retains safe image fallback');
 b.dialog.close();
 console.log('Series passed: all 17 source images connected, no private paths, static fallback and malformed metadata fallback.');
 
@@ -306,6 +313,6 @@ for(const card of cardMarkup.filter(c=>c.includes('data-category="website"'))){
  assert(!card.includes('data-website-tier='),'Cards have no retired tier assignment');
  assert(card.includes('<span class="work-badge">'+item.badge+'</span>'),'Card describes its field and sample or archive status');
  assert(card.includes('href="/work/demos/'+demoRoutes[slug]+'/"'),'Card opens its own sample');
- const captureVersion=sourceFiles.find(source=>source.slug===slug)?.sample_version||(['website-bananablack','website-seam'].includes(slug)?'48':'47');
+ const captureVersion=sourceFiles.find(source=>source.slug===slug)?.sample_version||(slug==='website-seam'?'49':slug==='website-bananablack'?'48':'47');
  assert(card.includes('src="'+item.thumb+'?v='+captureVersion+'"'),'Card uses its own capture and recorded cache revision');
 }

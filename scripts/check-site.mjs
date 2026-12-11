@@ -37,7 +37,7 @@ assert(count(html, /<main\b/gi) === 1, 'index.html must contain exactly one <mai
 assert(count(html, /<h1\b/gi) === 1, 'index.html must contain exactly one <h1>.');
 assert(/<h1 class="hero-title">/.test(html) && html.includes('<span>Beyond</span><span>the <em>ordinary.</em></span>'), 'Restore the original English hero and its type structure');
 assert(!html.includes('class="hero-message"'), 'Do not reintroduce the rejected Korean hero');
-assert(html.includes('<span class="hero-role">리브랜딩 실행 파트너</span>') && html.includes('눈길이 머물고,<br />브랜드가 기억되도록.'), 'Keep the large original hero with the updated service introduction');
+assert(html.includes('<span class="hero-role">브랜드 마케팅 스튜디오</span>') && html.includes('눈길이 머물고,<br />브랜드가 기억되도록.'), 'Keep the large original hero with the updated service introduction');
 assert(html.includes('웹사이트, 콘텐츠, 사진 및 영상'), 'Keep the user-approved service order');
 assert(/id="hero-cta-btn" href="#contact">프로젝트 문의/.test(html), 'Primary hero inquiry leads to consultation guidance');
 assert(/class="hero-portfolio" href="\/work"/.test(html), 'Secondary hero link opens the portfolio');
@@ -47,15 +47,17 @@ assert(!html.includes('무료 진단'), 'Do not invent an unconfirmed free diagn
 assert(html.includes('함께 일하는 방식') && html.includes('목표와 예산, 일정에 맞춰 작업 범위를 정하고'), 'Describe the collaboration process');
 assert(!html.includes('대표가 직접') && !html.includes('대표는 초기 상담'), 'Do not reintroduce representative-led sales copy');
 assert(count(html, /<details\b/gi) >= 1, 'FAQ must use native <details>.');
-assert(html.includes('제품 이미지 / 자체 시안') && html.includes('브랜드 / 자체 시안'), 'Generated studies must keep own-concept labels; detailed provenance is checked on work pages.');
+assert(count(html, /브랜드 사진 \/ 자체 시안/g) === 2, 'Generated studies must keep own-concept labels; detailed provenance is checked on work pages.');
+assert(count(html, /<a href="\/work\/feed-[a-z-]+"><img src="\/work\/assets\/feed\/feed-[a-z-]+-1-thumb\.webp"/g) === 6, 'Recent work strip shows six recent feed covers');
 
 [
-  '외부 마케팅팀',
+  '브랜드 마케팅 스튜디오, 오로라의소리입니다.',
   '리브랜딩 실행 프로젝트',
   '월간 브랜드 마케팅',
-  '카카오톡으로 문의',
-  '이메일로 문의',
-  '업종과 지금 운영 중인 채널'
+  '문의 보내기',
+  '카카오톡 문의',
+  '카카오톡이나 이메일로도 문의할 수 있습니다.',
+  '업종과 맡기고 싶은 일'
 ].forEach((requiredCopy) => {
   assert(html.includes(requiredCopy), `Missing approved site copy: ${requiredCopy}`);
 });
@@ -79,10 +81,10 @@ assert(html.includes(`<meta property="og:title" content="${approvedTitle}"`) && 
 assert(/<meta name="description" content="무엇부터 바꿀지 정하고 필요한 마케팅을 실행합니다\./.test(html), 'Metadata and first-screen role must align.');
 assert(!html.includes('필요한 콘텐츠를 정하고 제작까지 맡습니다'), 'Old V2 positioning remains in metadata or body.');
 assert(!html.includes('콘텐츠 마케팅"'), 'Old V2 Open Graph alt or metadata remains.');
-assert(/href=["']\/rebrand\/style\.css\?v=59["']/.test(html), 'Homepage must load the current stylesheet.');
+assert(/href=["']\/rebrand\/style\.css\?v=62["']/.test(html), 'Homepage must load the current stylesheet.');
 assert(/prefers-reduced-motion/.test(styles), 'Reduced-motion handling is required.');
 assert(/resonance\.webp/.test(html) && /resonance\.webp/.test(styles), 'Hero must keep a static silk fallback.');
-assert(ogCard.includes('리브랜딩 실행 파트너') && ogCard.includes('브랜드가 기억되도록.') && ogCard.includes('/rebrand/assets/resonance.webp'), 'OG render source must match the current silk homepage.');
+assert(ogCard.includes('브랜드 마케팅 스튜디오') && ogCard.includes('브랜드가 기억되도록.') && ogCard.includes('/rebrand/assets/resonance.webp'), 'OG render source must match the current silk homepage.');
 
 ['README.md', 'AGENTS.md', 'CLAUDE.md', 'docs/', 'prd.md', 'dev-server.mjs', 'scripts/', 'design-qa.md'].forEach((privatePath) => {
   assert(vercelIgnore.split(/\r?\n/).includes(privatePath), `Internal path must be excluded from Vercel: ${privatePath}`);
@@ -108,9 +110,7 @@ for (const tag of trackedElements) {
     assert(/\bdata-cta-location=["'][^"']+["']/i.test(tag), `Kakao link ${id} needs data-cta-location.`);
     assert(tag.includes(`href="${approvedKakaoUrl}"`), `Kakao link ${id} must use the approved Open Chat URL.`);
   }
-  if (/\bdata-primary-cta=["']true["']/i.test(tag)) {
-    assert(trackType === 'kakao', `Primary CTA ${id} must be a Kakao link.`);
-  }
+  assert(!/\bdata-primary-cta=["']true["']/i.test(tag), `The inquiry form is the primary route; link ${id} must not claim it.`);
 }
 
 ['final-cta-btn', 'footer-email-link', 'footer-insta-link'].forEach((id) => {
@@ -118,8 +118,13 @@ for (const tag of trackedElements) {
 });
 
 const allKakaoLinks = allAnchors.filter((tag) => /href=["']https:\/\/open\.kakao\.com\//i.test(tag));
-assert(allKakaoLinks.length === 2, 'Final and floating Kakao links must both be present.');
-assert(allKakaoLinks.filter(tag => /data-primary-cta="true"/.test(tag)).length === 1, 'Final CTA remains the single primary analytics placement.');
+assert(allKakaoLinks.length === 1, 'Kakao stays as one small link beside the inquiry form.');
+const inquiryForm = html.match(/<form class="inquiry-form" id="final-cta-group"[\s\S]*?<\/form>/)?.[0];
+assert(inquiryForm, 'The inquiry form is the primary contact route.');
+['name="name"', 'name="contact"', 'name="industry"', 'name="inquiryType"', 'value="브랜딩 디자인"', 'value="마케팅 운영"', 'value="기타 문의"', 'name="url"', 'name="message"', 'name="privacyConsent"', 'name="website"', 'id="final-cta-btn" type="submit"', 'href="/privacy.html"'].forEach((part) => {
+  assert(inquiryForm.includes(part), `Inquiry form is missing ${part}`);
+});
+assert(/src="\/rebrand\/inquiry\.js\?v=\d+" defer/.test(html), 'The inquiry form script must load.');
 assert(allKakaoLinks.every((tag) => tag.includes(approvedKakaoUrl)), 'All Kakao entry points must use the same approved URL.');
 
 assert(/href=["']\/terms\.html["']/.test(html), 'Terms link must be root-relative.');
@@ -160,3 +165,6 @@ for (const match of html.matchAll(/(?:src|href)="(\/[^"]+)"/g)) {
 assert(!vercelIgnore.split(/\r?\n/).includes('rebrand/'), 'Production modules cannot be excluded.');
 assert(styles.includes('.ad-mode footer [data-track="instagram"]'), 'Paid landing must hide secondary social links.');
 console.log(`Site contract check passed (${trackedElements.length} tracked links, ${ids.length} unique ids).`);
+for (const banned of ['외부 마케팅팀', '리브랜딩 실행 파트너', '가상']) {
+  assert(!html.includes(banned), `Homepage must not use the retired wording: ${banned}`);
+}

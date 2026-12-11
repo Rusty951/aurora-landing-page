@@ -5,7 +5,7 @@ const studies = {
     title: "VEIL",
     kind: "PRODUCT IMAGE / 자체 시안",
     alt: "아이보리 세럼 용기와 진주빛 패브릭으로 구성한 VEIL 자체 광고 시안",
-    description: "가상의 스킨케어 제품을 위한 자체 광고 시안입니다. 아이보리 용기와 부드러운 실크, 빛의 질감으로 제품의 인상을 표현했습니다.",
+    description: "스킨케어 제품을 위한 자체 광고 시안입니다. 아이보리 용기와 부드러운 실크, 빛의 질감으로 제품의 인상을 표현했습니다.",
   },
   foodMoon: {
     image: "/work/assets/food-moon.webp",
@@ -28,7 +28,7 @@ const studies = {
     kind: "02 / DIGITAL EXPERIENCE / 콘셉트 시안",
     alt: "빛과 소재를 아카이브하는 AURA 디지털 화면의 콘셉트 이미지",
     description:
-      "빛과 소재를 수집하는 가상의 디지털 아카이브입니다. 넓은 여백과 큰 타이포, 한 장의 강한 이미지가 함께 작동하는 화면을 탐구했습니다.",
+      "빛과 소재를 수집하는 디지털 아카이브 시안입니다. 넓은 여백과 큰 타이포, 한 장의 강한 이미지가 함께 작동하는 화면을 탐구했습니다.",
   },
   material: {
     image: "/rebrand/assets/showcase-material.webp",

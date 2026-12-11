@@ -111,6 +111,14 @@ function createServer(port) {
         return;
       }
 
+      if (pathname === '/api/inquiry') {
+        // 로컬에서는 메일 키가 없으면 실제로 보내지 않고 터미널에만 출력한다.
+        const env = process.env.RESEND_API_KEY ? process.env : { ...process.env, INQUIRY_DRY_RUN: '1' };
+        const { default: inquiryHandler } = await import('./api/inquiry.mjs');
+        await inquiryHandler(req, res, env);
+        return;
+      }
+
       let filePath = resolveRequestPath(req.url || '/', port);
 
       if (!filePath) {

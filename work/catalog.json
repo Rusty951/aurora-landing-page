@@ -7,7 +7,7 @@
     "label": "WEBSITE / DESIGN SAMPLE",
     "image": "/work/assets/web-formkey.webp",
     "thumb": "/work/assets/web-formkey-thumb.webp",
-    "badge": "업무용 생산성 도구 / 가상 샘플",
+    "badge": "업무용 생산성 도구 / 웹사이트 시안",
     "width": 1440,
     "height": 810,
     "thumbnail_fit": "contain"
@@ -20,7 +20,7 @@
     "label": "WEBSITE / DESIGN SAMPLE",
     "image": "/work/assets/web-nocte.webp",
     "thumb": "/work/assets/web-nocte-thumb.webp",
-    "badge": "향수 브랜드 / 가상 샘플",
+    "badge": "향수 브랜드 / 웹사이트 시안",
     "width": 1440,
     "height": 810,
     "thumbnail_fit": "contain"
@@ -33,7 +33,7 @@
     "label": "WEBSITE / DESIGN SAMPLE",
     "image": "/work/assets/web-seam.webp",
     "thumb": "/work/assets/web-seam-thumb.webp",
-    "badge": "호텔 / 가상 샘플",
+    "badge": "호텔 / 웹사이트 시안",
     "width": 1440,
     "height": 810,
     "thumbnail_fit": "contain"
@@ -46,7 +46,7 @@
     "label": "WEBSITE / DESIGN SAMPLE",
     "image": "/work/assets/web-haebit.webp",
     "thumb": "/work/assets/web-haebit-thumb.webp",
-    "badge": "조명 브랜드 / 가상 샘플",
+    "badge": "조명 브랜드 / 웹사이트 시안",
     "width": 1440,
     "height": 810,
     "thumbnail_fit": "contain"
@@ -59,7 +59,7 @@
     "label": "WEBSITE / DESIGN SAMPLE",
     "image": "/work/assets/web-bitgyeol.webp",
     "thumb": "/work/assets/web-bitgyeol-thumb.webp",
-    "badge": "커튼 브랜드 / 가상 샘플",
+    "badge": "커튼 브랜드 / 웹사이트 시안",
     "width": 1440,
     "height": 810,
     "thumbnail_fit": "contain"
@@ -72,7 +72,7 @@
     "label": "WEBSITE / DESIGN SAMPLE",
     "image": "/work/assets/web-chaon.webp",
     "thumb": "/work/assets/web-chaon-thumb.webp",
-    "badge": "법률사무소 / 가상 샘플",
+    "badge": "법률사무소 / 웹사이트 시안",
     "width": 1440,
     "height": 810,
     "thumbnail_fit": "contain"
@@ -85,7 +85,7 @@
     "label": "WEBSITE / DESIGN SAMPLE",
     "image": "/work/assets/web-neurin.webp",
     "thumb": "/work/assets/web-neurin-thumb.webp",
-    "badge": "문화 매거진 / 가상 샘플",
+    "badge": "문화 매거진 / 웹사이트 시안",
     "width": 1440,
     "height": 810,
     "thumbnail_fit": "contain"
@@ -104,17 +104,650 @@
     "thumbnail_fit": "contain"
   },
   {
-    "slug": "veil",
-    "title": "VEIL",
-    "subtitle": "부드러움을 빛으로",
-    "category": "product",
-    "label": "SKINCARE / PRODUCT VISUAL",
-    "image": "/work/assets/veil.webp",
-    "thumb": "/work/assets/veil.webp",
+    "slug": "feed-moue",
+    "title": "MOUE",
+    "subtitle": "립스틱 브랜드 사진",
+    "category": "carousel",
+    "label": "LIPSTICK / INSTAGRAM",
     "badge": "자체 콘셉트 시안 / AI 제작",
-    "width": 1536,
-    "height": 1024,
-    "thumbnail_focus": "85% 50%"
+    "image": "/work/assets/feed/feed-moue-1.webp",
+    "thumb": "/work/assets/feed/feed-moue-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-moue-1.webp",
+        "thumb": "/work/assets/feed/feed-moue-1-thumb.webp",
+        "caption": "표지",
+        "alt": "MOUE 립스틱 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-moue-2.webp",
+        "thumb": "/work/assets/feed/feed-moue-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "MOUE 립스틱 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-moue-3.webp",
+        "thumb": "/work/assets/feed/feed-moue-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "MOUE 립스틱 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "slug": "feed-lunetta",
+    "title": "LUNETTA",
+    "subtitle": "젤라토 브랜드 사진",
+    "category": "carousel",
+    "label": "GELATO / INSTAGRAM",
+    "badge": "자체 콘셉트 시안 / AI 제작",
+    "image": "/work/assets/feed/feed-lunetta-1.webp",
+    "thumb": "/work/assets/feed/feed-lunetta-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-lunetta-1.webp",
+        "thumb": "/work/assets/feed/feed-lunetta-1-thumb.webp",
+        "caption": "표지",
+        "alt": "LUNETTA 젤라토 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-lunetta-2.webp",
+        "thumb": "/work/assets/feed/feed-lunetta-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "LUNETTA 젤라토 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-lunetta-3.webp",
+        "thumb": "/work/assets/feed/feed-lunetta-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "LUNETTA 젤라토 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "slug": "feed-plinth",
+    "title": "PLINTH",
+    "subtitle": "도자기 브랜드 사진",
+    "category": "carousel",
+    "label": "CERAMICS / INSTAGRAM",
+    "badge": "자체 콘셉트 시안 / AI 제작",
+    "image": "/work/assets/feed/feed-plinth-1.webp",
+    "thumb": "/work/assets/feed/feed-plinth-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-plinth-1.webp",
+        "thumb": "/work/assets/feed/feed-plinth-1-thumb.webp",
+        "caption": "표지",
+        "alt": "PLINTH 도자기 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-plinth-2.webp",
+        "thumb": "/work/assets/feed/feed-plinth-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "PLINTH 도자기 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-plinth-3.webp",
+        "thumb": "/work/assets/feed/feed-plinth-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "PLINTH 도자기 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "slug": "feed-stamen",
+    "title": "STAMEN",
+    "subtitle": "꽃집 브랜드 사진",
+    "category": "carousel",
+    "label": "FLORIST / INSTAGRAM",
+    "badge": "자체 콘셉트 시안 / AI 제작",
+    "image": "/work/assets/feed/feed-stamen-1.webp",
+    "thumb": "/work/assets/feed/feed-stamen-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-stamen-1.webp",
+        "thumb": "/work/assets/feed/feed-stamen-1-thumb.webp",
+        "caption": "표지",
+        "alt": "STAMEN 꽃집 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-stamen-2.webp",
+        "thumb": "/work/assets/feed/feed-stamen-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "STAMEN 꽃집 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-stamen-3.webp",
+        "thumb": "/work/assets/feed/feed-stamen-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "STAMEN 꽃집 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "slug": "feed-murmur",
+    "title": "MURMUR",
+    "subtitle": "티 브랜드 사진",
+    "category": "carousel",
+    "label": "TEA / INSTAGRAM",
+    "badge": "자체 콘셉트 시안 / AI 제작",
+    "image": "/work/assets/feed/feed-murmur-1.webp",
+    "thumb": "/work/assets/feed/feed-murmur-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-murmur-1.webp",
+        "thumb": "/work/assets/feed/feed-murmur-1-thumb.webp",
+        "caption": "표지",
+        "alt": "MURMUR 티 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-murmur-2.webp",
+        "thumb": "/work/assets/feed/feed-murmur-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "MURMUR 티 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-murmur-3.webp",
+        "thumb": "/work/assets/feed/feed-murmur-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "MURMUR 티 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "slug": "feed-pave",
+    "title": "PAVE",
+    "subtitle": "스니커즈 브랜드 사진",
+    "category": "carousel",
+    "label": "SNEAKERS / INSTAGRAM",
+    "badge": "자체 콘셉트 시안 / AI 제작",
+    "image": "/work/assets/feed/feed-pave-1.webp",
+    "thumb": "/work/assets/feed/feed-pave-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-pave-1.webp",
+        "thumb": "/work/assets/feed/feed-pave-1-thumb.webp",
+        "caption": "표지",
+        "alt": "PAVE 스니커즈 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-pave-2.webp",
+        "thumb": "/work/assets/feed/feed-pave-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "PAVE 스니커즈 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-pave-3.webp",
+        "thumb": "/work/assets/feed/feed-pave-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "PAVE 스니커즈 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "slug": "feed-nape",
+    "title": "NAPE",
+    "subtitle": "헤어케어 브랜드 사진",
+    "category": "carousel",
+    "label": "HAIR CARE / INSTAGRAM",
+    "badge": "자체 콘셉트 시안 / AI 제작",
+    "image": "/work/assets/feed/feed-nape-1.webp",
+    "thumb": "/work/assets/feed/feed-nape-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-nape-1.webp",
+        "thumb": "/work/assets/feed/feed-nape-1-thumb.webp",
+        "caption": "표지",
+        "alt": "NAPE 헤어케어 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-nape-2.webp",
+        "thumb": "/work/assets/feed/feed-nape-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "NAPE 헤어케어 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-nape-3.webp",
+        "thumb": "/work/assets/feed/feed-nape-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "NAPE 헤어케어 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "slug": "feed-pupil",
+    "title": "PUPIL",
+    "subtitle": "아이웨어 브랜드 사진",
+    "category": "carousel",
+    "label": "EYEWEAR / INSTAGRAM",
+    "badge": "자체 콘셉트 시안 / AI 제작",
+    "image": "/work/assets/feed/feed-pupil-1.webp",
+    "thumb": "/work/assets/feed/feed-pupil-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-pupil-1.webp",
+        "thumb": "/work/assets/feed/feed-pupil-1-thumb.webp",
+        "caption": "표지",
+        "alt": "PUPIL 아이웨어 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-pupil-2.webp",
+        "thumb": "/work/assets/feed/feed-pupil-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "PUPIL 아이웨어 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-pupil-3.webp",
+        "thumb": "/work/assets/feed/feed-pupil-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "PUPIL 아이웨어 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "slug": "feed-dusk",
+    "title": "DUSK",
+    "subtitle": "초콜릿 브랜드 사진",
+    "category": "carousel",
+    "label": "CHOCOLATE / INSTAGRAM",
+    "badge": "자체 콘셉트 시안 / AI 제작",
+    "image": "/work/assets/feed/feed-dusk-1.webp",
+    "thumb": "/work/assets/feed/feed-dusk-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-dusk-1.webp",
+        "thumb": "/work/assets/feed/feed-dusk-1-thumb.webp",
+        "caption": "표지",
+        "alt": "DUSK 초콜릿 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-dusk-2.webp",
+        "thumb": "/work/assets/feed/feed-dusk-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "DUSK 초콜릿 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-dusk-3.webp",
+        "thumb": "/work/assets/feed/feed-dusk-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "DUSK 초콜릿 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "slug": "feed-dune",
+    "title": "DUNE",
+    "subtitle": "커피 브랜드 사진",
+    "category": "carousel",
+    "label": "COFFEE / INSTAGRAM",
+    "badge": "자체 콘셉트 시안 / AI 제작",
+    "image": "/work/assets/feed/feed-dune-1.webp",
+    "thumb": "/work/assets/feed/feed-dune-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-dune-1.webp",
+        "thumb": "/work/assets/feed/feed-dune-1-thumb.webp",
+        "caption": "표지",
+        "alt": "DUNE 커피 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-dune-2.webp",
+        "thumb": "/work/assets/feed/feed-dune-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "DUNE 커피 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-dune-3.webp",
+        "thumb": "/work/assets/feed/feed-dune-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "DUNE 커피 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "slug": "feed-silt",
+    "title": "SILT",
+    "subtitle": "주얼리 브랜드 사진",
+    "category": "carousel",
+    "label": "JEWELRY / INSTAGRAM",
+    "badge": "자체 콘셉트 시안 / AI 제작",
+    "image": "/work/assets/feed/feed-silt-1.webp",
+    "thumb": "/work/assets/feed/feed-silt-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-silt-1.webp",
+        "thumb": "/work/assets/feed/feed-silt-1-thumb.webp",
+        "caption": "표지",
+        "alt": "SILT 주얼리 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-silt-2.webp",
+        "thumb": "/work/assets/feed/feed-silt-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "SILT 주얼리 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-silt-3.webp",
+        "thumb": "/work/assets/feed/feed-silt-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "SILT 주얼리 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "slug": "feed-halm",
+    "title": "HALM",
+    "subtitle": "가방 브랜드 사진",
+    "category": "carousel",
+    "label": "BAG / INSTAGRAM",
+    "badge": "자체 콘셉트 시안 / AI 제작",
+    "image": "/work/assets/feed/feed-halm-1.webp",
+    "thumb": "/work/assets/feed/feed-halm-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-halm-1.webp",
+        "thumb": "/work/assets/feed/feed-halm-1-thumb.webp",
+        "caption": "표지",
+        "alt": "HALM 가방 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-halm-2.webp",
+        "thumb": "/work/assets/feed/feed-halm-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "HALM 가방 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-halm-3.webp",
+        "thumb": "/work/assets/feed/feed-halm-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "HALM 가방 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "slug": "feed-wolha",
+    "title": "WOLHA",
+    "subtitle": "전통주 브랜드 사진",
+    "category": "carousel",
+    "label": "TRADITIONAL LIQUOR / INSTAGRAM",
+    "badge": "자체 콘셉트 시안 / AI 제작",
+    "image": "/work/assets/feed/feed-wolha-1.webp",
+    "thumb": "/work/assets/feed/feed-wolha-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-wolha-1.webp",
+        "thumb": "/work/assets/feed/feed-wolha-1-thumb.webp",
+        "caption": "표지",
+        "alt": "WOLHA 전통주 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-wolha-2.webp",
+        "thumb": "/work/assets/feed/feed-wolha-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "WOLHA 전통주 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-wolha-3.webp",
+        "thumb": "/work/assets/feed/feed-wolha-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "WOLHA 전통주 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "slug": "feed-slow-morning",
+    "title": "SLOW MORNING",
+    "subtitle": "매거진 브랜드 사진",
+    "category": "carousel",
+    "label": "MAGAZINE / INSTAGRAM",
+    "badge": "자체 콘셉트 시안 / AI 제작",
+    "image": "/work/assets/feed/feed-slow-morning-1.webp",
+    "thumb": "/work/assets/feed/feed-slow-morning-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-slow-morning-1.webp",
+        "thumb": "/work/assets/feed/feed-slow-morning-1-thumb.webp",
+        "caption": "표지",
+        "alt": "SLOW MORNING 매거진 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-slow-morning-2.webp",
+        "thumb": "/work/assets/feed/feed-slow-morning-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "SLOW MORNING 매거진 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-slow-morning-3.webp",
+        "thumb": "/work/assets/feed/feed-slow-morning-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "SLOW MORNING 매거진 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "slug": "feed-fizz-lab",
+    "title": "FIZZ LAB",
+    "subtitle": "음료 브랜드 사진",
+    "category": "carousel",
+    "label": "BEVERAGE / INSTAGRAM",
+    "badge": "자체 콘셉트 시안 / AI 제작",
+    "image": "/work/assets/feed/feed-fizz-lab-1.webp",
+    "thumb": "/work/assets/feed/feed-fizz-lab-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-fizz-lab-1.webp",
+        "thumb": "/work/assets/feed/feed-fizz-lab-1-thumb.webp",
+        "caption": "표지",
+        "alt": "FIZZ LAB 음료 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-fizz-lab-2.webp",
+        "thumb": "/work/assets/feed/feed-fizz-lab-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "FIZZ LAB 음료 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-fizz-lab-3.webp",
+        "thumb": "/work/assets/feed/feed-fizz-lab-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "FIZZ LAB 음료 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "slug": "feed-obscur",
+    "title": "OBSCUR",
+    "subtitle": "스킨케어 브랜드 사진",
+    "category": "carousel",
+    "label": "SKINCARE / INSTAGRAM",
+    "badge": "자체 콘셉트 시안 / AI 제작",
+    "image": "/work/assets/feed/feed-obscur-1.webp",
+    "thumb": "/work/assets/feed/feed-obscur-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-obscur-1.webp",
+        "thumb": "/work/assets/feed/feed-obscur-1-thumb.webp",
+        "caption": "표지",
+        "alt": "OBSCUR 스킨케어 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-obscur-2.webp",
+        "thumb": "/work/assets/feed/feed-obscur-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "OBSCUR 스킨케어 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-obscur-3.webp",
+        "thumb": "/work/assets/feed/feed-obscur-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "OBSCUR 스킨케어 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "slug": "feed-morning",
+    "title": "MORNING",
+    "subtitle": "베이커리 브랜드 사진",
+    "category": "carousel",
+    "label": "BAKERY / INSTAGRAM",
+    "badge": "자체 콘셉트 시안 / AI 제작",
+    "image": "/work/assets/feed/feed-morning-1.webp",
+    "thumb": "/work/assets/feed/feed-morning-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-morning-1.webp",
+        "thumb": "/work/assets/feed/feed-morning-1-thumb.webp",
+        "caption": "표지",
+        "alt": "MORNING 베이커리 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-morning-2.webp",
+        "thumb": "/work/assets/feed/feed-morning-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "MORNING 베이커리 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-morning-3.webp",
+        "thumb": "/work/assets/feed/feed-morning-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "MORNING 베이커리 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
   },
   {
     "slug": "food-moon",
@@ -129,18 +762,6 @@
     "height": 1350
   },
   {
-    "slug": "still",
-    "title": "STILL",
-    "subtitle": "숲의 깊이를 담은 장면",
-    "category": "product",
-    "label": "FRAGRANCE / PRODUCT VISUAL",
-    "image": "/work/assets/still.webp",
-    "thumb": "/work/assets/still.webp",
-    "badge": "자체 콘셉트 시안 / AI 제작",
-    "width": 1536,
-    "height": 1024
-  },
-  {
     "slug": "food-mango",
     "title": "Mango dessert.",
     "subtitle": "망고의 색과 질감",
@@ -151,18 +772,6 @@
     "badge": "AI 제작 이미지",
     "width": 1122,
     "height": 1402
-  },
-  {
-    "slug": "daybreak",
-    "title": "DAYBREAK",
-    "subtitle": "한 모금의 여름",
-    "category": "product",
-    "label": "BEVERAGE / PRODUCT VISUAL",
-    "image": "/work/assets/daybreak.webp",
-    "thumb": "/work/assets/daybreak.webp",
-    "badge": "자체 콘셉트 시안 / AI 제작",
-    "width": 1536,
-    "height": 1024
   },
   {
     "slug": "food-sumook",
@@ -453,236 +1062,6 @@
         "height": 1920
       }
     ],
-    "thumbnail_fit": "contain"
-  },
-  {
-    "slug": "bb-p-0001",
-    "title": "Prism serum.",
-    "subtitle": "투명한 유리와 굴절",
-    "category": "product",
-    "label": "PRODUCT / CONCEPT STUDY",
-    "image": "/work/assets/bb-p-0001.webp",
-    "thumb": "/work/assets/bb-p-0001-thumb.webp",
-    "badge": "자체 콘셉트 스터디 / AI 제작",
-    "width": 1402,
-    "height": 1122
-  },
-  {
-    "slug": "bb-p-0003",
-    "title": "Water cream.",
-    "subtitle": "물빛으로 드러낸 제품",
-    "category": "product",
-    "label": "PRODUCT / CONCEPT STUDY",
-    "image": "/work/assets/bb-p-0003.webp",
-    "thumb": "/work/assets/bb-p-0003-thumb.webp",
-    "badge": "자체 콘셉트 스터디 / AI 제작",
-    "width": 1402,
-    "height": 1122
-  },
-  {
-    "slug": "bb-p-0010",
-    "title": "Morning ritual.",
-    "subtitle": "빛이 닿는 화장대",
-    "category": "product",
-    "label": "PRODUCT / CONCEPT STUDY",
-    "image": "/work/assets/bb-p-0010.webp",
-    "thumb": "/work/assets/bb-p-0010-thumb.webp",
-    "badge": "자체 콘셉트 스터디 / AI 제작",
-    "width": 1402,
-    "height": 1122,
-    "thumbnail_focus": "10% 50%"
-  },
-  {
-    "slug": "bb-p-0013",
-    "title": "Blue packaging.",
-    "subtitle": "색과 높이로 정리한 패키지",
-    "category": "product",
-    "label": "PRODUCT / CONCEPT STUDY",
-    "image": "/work/assets/bb-p-0013.webp",
-    "thumb": "/work/assets/bb-p-0013-thumb.webp",
-    "badge": "자체 콘셉트 스터디 / AI 제작",
-    "width": 1402,
-    "height": 1122
-  },
-  {
-    "slug": "bb-p-0023",
-    "title": "Coral skincare.",
-    "subtitle": "따뜻한 색의 제품 구성",
-    "category": "product",
-    "label": "PRODUCT / CONCEPT STUDY",
-    "image": "/work/assets/bb-p-0023.webp",
-    "thumb": "/work/assets/bb-p-0023-thumb.webp",
-    "badge": "자체 콘셉트 스터디 / AI 제작",
-    "width": 1402,
-    "height": 1122,
-    "thumbnail_focus": "22% 50%"
-  },
-  {
-    "slug": "bb-p-0053",
-    "title": "Light & layers.",
-    "subtitle": "빛과 단차로 만든 장면",
-    "category": "product",
-    "label": "PRODUCT / CONCEPT STUDY",
-    "image": "/work/assets/bb-p-0053.webp",
-    "thumb": "/work/assets/bb-p-0053-thumb.webp",
-    "badge": "자체 콘셉트 스터디 / AI 제작",
-    "width": 1402,
-    "height": 1122,
-    "thumbnail_fit": "contain"
-  },
-  {
-    "slug": "bb-p-0060",
-    "title": "Quiet tube.",
-    "subtitle": "단순한 형태와 넓은 여백",
-    "category": "product",
-    "label": "PRODUCT / CONCEPT STUDY",
-    "image": "/work/assets/bb-p-0060.webp",
-    "thumb": "/work/assets/bb-p-0060-thumb.webp",
-    "badge": "자체 콘셉트 스터디 / AI 제작",
-    "width": 1402,
-    "height": 1122,
-    "thumbnail_focus": "80% 50%"
-  },
-  {
-    "slug": "bb-p-0061",
-    "title": "Golden texture.",
-    "subtitle": "질감과 소재의 온도",
-    "category": "product",
-    "label": "PRODUCT / CONCEPT STUDY",
-    "image": "/work/assets/bb-p-0061.webp",
-    "thumb": "/work/assets/bb-p-0061-thumb.webp",
-    "badge": "자체 콘셉트 스터디 / AI 제작",
-    "width": 1402,
-    "height": 1122,
-    "thumbnail_fit": "contain"
-  },
-  {
-    "slug": "bb-p-0011",
-    "title": "Sunlit bottle.",
-    "subtitle": "자연광과 투명한 용기",
-    "category": "product",
-    "label": "PRODUCT / CONCEPT STUDY",
-    "image": "/work/assets/bb-p-0011.webp",
-    "thumb": "/work/assets/bb-p-0011-thumb.webp",
-    "badge": "자체 콘셉트 스터디 / AI 제작",
-    "width": 1402,
-    "height": 1122,
-    "thumbnail_focus": "18% 50%"
-  },
-  {
-    "slug": "bb-p-0015",
-    "title": "Citrus ritual.",
-    "subtitle": "밝은 테이블 위의 제품",
-    "category": "product",
-    "label": "PRODUCT / CONCEPT STUDY",
-    "image": "/work/assets/bb-p-0015.webp",
-    "thumb": "/work/assets/bb-p-0015-thumb.webp",
-    "badge": "자체 콘셉트 스터디 / AI 제작",
-    "width": 1402,
-    "height": 1122,
-    "thumbnail_focus": "25% 50%"
-  },
-  {
-    "slug": "bb-p-0048",
-    "title": "Blue arch.",
-    "subtitle": "곡선 안에 놓인 패키지",
-    "category": "product",
-    "label": "PRODUCT / CONCEPT STUDY",
-    "image": "/work/assets/bb-p-0048.webp",
-    "thumb": "/work/assets/bb-p-0048-thumb.webp",
-    "badge": "자체 콘셉트 스터디 / AI 제작",
-    "width": 1402,
-    "height": 1122,
-    "thumbnail_fit": "contain"
-  },
-  {
-    "slug": "bb-p-0058",
-    "title": "Amber drops.",
-    "subtitle": "갈색 용기와 부드러운 그림자",
-    "category": "product",
-    "label": "PRODUCT / CONCEPT STUDY",
-    "image": "/work/assets/bb-p-0058.webp",
-    "thumb": "/work/assets/bb-p-0058-thumb.webp",
-    "badge": "자체 콘셉트 스터디 / AI 제작",
-    "width": 1402,
-    "height": 1122,
-    "thumbnail_focus": "75% 50%"
-  },
-  {
-    "slug": "bb-f-0150",
-    "title": "Fruit palette.",
-    "subtitle": "과일의 색을 모은 장면",
-    "category": "food",
-    "label": "FOOD / CONCEPT STUDY",
-    "image": "/work/assets/bb-f-0150.webp",
-    "thumb": "/work/assets/bb-f-0150-thumb.webp",
-    "badge": "자체 콘셉트 스터디 / AI 제작",
-    "width": 1402,
-    "height": 1122
-  },
-  {
-    "slug": "bb-f-0168",
-    "title": "Texture study.",
-    "subtitle": "음식의 질감을 가까이",
-    "category": "food",
-    "label": "FOOD / CONCEPT STUDY",
-    "image": "/work/assets/bb-f-0168.webp",
-    "thumb": "/work/assets/bb-f-0168-thumb.webp",
-    "badge": "자체 콘셉트 스터디 / AI 제작",
-    "width": 1402,
-    "height": 1122,
-    "thumbnail_fit": "contain"
-  },
-  {
-    "slug": "bb-f-0189",
-    "title": "Apple table.",
-    "subtitle": "사과와 주스의 테이블",
-    "category": "food",
-    "label": "FOOD / CONCEPT STUDY",
-    "image": "/work/assets/bb-f-0189.webp",
-    "thumb": "/work/assets/bb-f-0189-thumb.webp",
-    "badge": "자체 콘셉트 스터디 / AI 제작",
-    "width": 1402,
-    "height": 1122,
-    "thumbnail_fit": "contain"
-  },
-  {
-    "slug": "bb-f-0223",
-    "title": "Green refresh.",
-    "subtitle": "녹색으로 표현한 상쾌함",
-    "category": "food",
-    "label": "FOOD / CONCEPT STUDY",
-    "image": "/work/assets/bb-f-0223.webp",
-    "thumb": "/work/assets/bb-f-0223-thumb.webp",
-    "badge": "자체 콘셉트 스터디 / AI 제작",
-    "width": 1402,
-    "height": 1122,
-    "thumbnail_fit": "contain"
-  },
-  {
-    "slug": "bb-f-0283",
-    "title": "Tea moment.",
-    "subtitle": "따뜻한 차 한 잔",
-    "category": "food",
-    "label": "FOOD / CONCEPT STUDY",
-    "image": "/work/assets/bb-f-0283.webp",
-    "thumb": "/work/assets/bb-f-0283-thumb.webp",
-    "badge": "자체 콘셉트 스터디 / AI 제작",
-    "width": 1402,
-    "height": 1122,
-    "thumbnail_focus": "5% 50%"
-  },
-  {
-    "slug": "bb-f-0331",
-    "title": "Coffee & cookies.",
-    "subtitle": "커피와 쿠키의 한 장면",
-    "category": "food",
-    "label": "FOOD / CONCEPT STUDY",
-    "image": "/work/assets/bb-f-0331.webp",
-    "thumb": "/work/assets/bb-f-0331-thumb.webp",
-    "badge": "자체 콘셉트 스터디 / AI 제작",
-    "width": 1402,
-    "height": 1122,
     "thumbnail_fit": "contain"
   },
   {
