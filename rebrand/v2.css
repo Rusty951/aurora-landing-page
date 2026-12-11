@@ -72,9 +72,9 @@
 .v2-manifesto-line .ch {
   display: inline-block;
   --p: 1;
-  opacity: calc(0.3 + 0.7 * var(--p));
-  transform: translate3d(0, calc((1 - var(--p)) * 0.16em), 0);
-  filter: blur(calc((1 - var(--p)) * 3px));
+  opacity: calc(0.68 + 0.32 * var(--p));
+  transform: translate3d(0, calc((1 - var(--p)) * 0.06em), 0);
+  filter: blur(calc((1 - var(--p)) * 0.6px));
   background-image: var(--v2-silk), var(--v2-pearl);
   background-blend-mode: lighten;
   background-size: var(--bw, 100%) auto, var(--bw, 100%) var(--bh, 100%);
@@ -1310,10 +1310,8 @@
   justify-content: space-between;
   gap: 32px;
   margin: 56px var(--gutter) 0;
-  padding: 28px 32px;
-  border: 1px solid #ffffff1f;
-  border-radius: 18px;
-  background: linear-gradient(100deg, #ffffff0a, #b9b0d414 60%, #ffffff06);
+  padding: 28px 0 0;
+  border-top: 1px solid #ffffff17;
 }
 .v2-cta-band p {
   margin: 0;
@@ -1337,18 +1335,21 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-height: 52px;
-  padding: 0 26px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid #ffffff3d;
   border-radius: 999px;
-  background: linear-gradient(100deg, #cfc6ea, #f3eefa 55%, #c9c0e4);
-  color: #14121c;
+  background: transparent;
+  color: var(--v2-ink);
   font: 600 15px/1 var(--sans);
   text-decoration: none;
   white-space: nowrap;
-  transition: transform 0.4s var(--v2-ease), box-shadow 0.4s;
+  transition: background 0.4s var(--v2-ease), color 0.4s, border-color 0.4s;
 }
 .v2-cta-btn:hover {
-  box-shadow: 0 10px 30px -10px #c9c0e4aa;
+  background: linear-gradient(100deg, #cfc6ea, #f3eefa 55%, #c9c0e4);
+  border-color: transparent;
+  color: #14121c;
 }
 .v2-cta-btn:focus-visible,
 .v2-service-cta:focus-visible {
@@ -1376,15 +1377,75 @@
 @media (max-width: 900px) {
   .v2-cta-band {
     flex-direction: column;
-    align-items: stretch;
-    gap: 20px;
+    align-items: flex-start;
+    gap: 18px;
     margin: 40px 24px 0;
-    padding: 22px 20px;
+    padding: 24px 0 0;
   }
   .v2-cta-band p span {
     font-size: 19px;
   }
-  .v2-cta-btn {
-    justify-content: center;
+}
+
+/* 검수 4차 반영: 작업은 온전하게, 서비스는 한 축으로, 띠는 읽을 수 있는 속도로. */
+.v2-tile::after {
+  inset: 50% 0 0;
+  background: linear-gradient(180deg, #0b0c1100, #0b0c11b3 55%, #0b0c11eb);
+}
+.v2-tile-label small {
+  color: #e4ddf0;
+}
+.v2-services-head .v2-services-note {
+  grid-column: 2;
+}
+.v2 .v2-service {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 4.4fr) minmax(0, 3.5fr) minmax(0, 3.4fr);
+  gap: 32px;
+}
+.v2-service-media.v2-service-feed {
+  aspect-ratio: auto;
+  align-self: start;
+}
+.v2-service-feed img {
+  aspect-ratio: 4 / 5;
+  height: auto;
+}
+.inquiry-field em,
+.inquiry-choices legend em {
+  color: #a99cb6;
+}
+@media (max-width: 900px) {
+  .v2-site-wide .v2-site-shot {
+    aspect-ratio: 16 / 9;
+  }
+  .v2 .v2-service {
+    grid-template-columns: 1fr;
+  }
+  .v2-services-head .v2-services-note {
+    grid-column: auto;
+  }
+  .v2-service-media.v2-service-feed {
+    aspect-ratio: auto;
+  }
+}
+
+/* 검수 5차 반영: 라벨 막은 아래쪽만, 서비스 번호는 한 줄, 문의 띠는 설명 옆에 버튼. */
+.v2-tile::after {
+  inset: 56% 0 0;
+  background: linear-gradient(180deg, #0b0c1100, #0b0c1166 40%, #0b0c11c7 72%, #0b0c11eb);
+}
+.v2-service-no {
+  white-space: nowrap;
+}
+@media (min-width: 901px) {
+  .v2 .v2-service {
+    grid-template-columns: minmax(128px, 1.2fr) minmax(0, 4.4fr) minmax(0, 3.5fr) minmax(0, 3.4fr);
+  }
+  .v2-service-media.v2-service-feed {
+    align-self: center;
+  }
+  .v2-cta-band {
+    justify-content: flex-start;
+    gap: 48px;
   }
 }
