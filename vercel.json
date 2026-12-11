@@ -103,6 +103,42 @@
       "destination": "/work/aurora-carousel-ai/index.html"
     },
     {
+      "source": "/work/feed-veille",
+      "destination": "/work/feed-veille/index.html"
+    },
+    {
+      "source": "/work/feed-slurp",
+      "destination": "/work/feed-slurp/index.html"
+    },
+    {
+      "source": "/work/feed-lees",
+      "destination": "/work/feed-lees/index.html"
+    },
+    {
+      "source": "/work/feed-nectary",
+      "destination": "/work/feed-nectary/index.html"
+    },
+    {
+      "source": "/work/feed-quarter",
+      "destination": "/work/feed-quarter/index.html"
+    },
+    {
+      "source": "/work/feed-pit",
+      "destination": "/work/feed-pit/index.html"
+    },
+    {
+      "source": "/work/feed-digit",
+      "destination": "/work/feed-digit/index.html"
+    },
+    {
+      "source": "/work/feed-stub",
+      "destination": "/work/feed-stub/index.html"
+    },
+    {
+      "source": "/work/feed-brine",
+      "destination": "/work/feed-brine/index.html"
+    },
+    {
       "source": "/work/feed-moue",
       "destination": "/work/feed-moue/index.html"
     },

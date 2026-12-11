@@ -172,7 +172,7 @@ if (facts) factsObserver.observe(facts);
 const services = [...document.querySelectorAll(".v2-service")];
 
 // 모바일에서 작업과 띠를 보는 동안 하단 문의 버튼이 이미지를 가리지 않게 한다.
-const guarded = [document.querySelector(".v2-works"), document.querySelector(".v2-sites"), document.querySelector(".v2-recent")].filter(Boolean);
+const guarded = [document.querySelector(".v2-works")].filter(Boolean);
 const guardState = new Map();
 const guardObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => guardState.set(entry.target, entry.isIntersecting));
@@ -319,6 +319,7 @@ function frame(now) {
       ch.style.setProperty("--drift", `${(p * 140).toFixed(1)}px`);
     });
     foot?.style.setProperty("--foot", on ? ease(clamp((p - 0.78) / 0.14)).toFixed(3) : "1");
+    manifesto.style.setProperty("--mp", on ? p.toFixed(3) : "0.5");
   }
 
   panels.forEach((panel, i) => {

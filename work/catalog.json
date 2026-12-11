@@ -104,6 +104,348 @@
     "thumbnail_fit": "contain"
   },
   {
+    "slug": "feed-veille",
+    "title": "VEILLE",
+    "subtitle": "향수 브랜드 사진",
+    "category": "carousel",
+    "label": "FRAGRANCE / INSTAGRAM",
+    "badge": "자체 콘셉트 시안 / AI 제작",
+    "image": "/work/assets/feed/feed-veille-1.webp",
+    "thumb": "/work/assets/feed/feed-veille-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-veille-1.webp",
+        "thumb": "/work/assets/feed/feed-veille-1-thumb.webp",
+        "caption": "표지",
+        "alt": "VEILLE 향수 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-veille-2.webp",
+        "thumb": "/work/assets/feed/feed-veille-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "VEILLE 향수 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-veille-3.webp",
+        "thumb": "/work/assets/feed/feed-veille-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "VEILLE 향수 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "slug": "feed-slurp",
+    "title": "SLURP",
+    "subtitle": "라면 브랜드 사진",
+    "category": "carousel",
+    "label": "RAMEN / INSTAGRAM",
+    "badge": "자체 콘셉트 시안 / AI 제작",
+    "image": "/work/assets/feed/feed-slurp-1.webp",
+    "thumb": "/work/assets/feed/feed-slurp-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-slurp-1.webp",
+        "thumb": "/work/assets/feed/feed-slurp-1-thumb.webp",
+        "caption": "표지",
+        "alt": "SLURP 라면 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-slurp-2.webp",
+        "thumb": "/work/assets/feed/feed-slurp-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "SLURP 라면 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-slurp-3.webp",
+        "thumb": "/work/assets/feed/feed-slurp-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "SLURP 라면 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "slug": "feed-lees",
+    "title": "LEES",
+    "subtitle": "내추럴 와인 브랜드 사진",
+    "category": "carousel",
+    "label": "NATURAL WINE / INSTAGRAM",
+    "badge": "자체 콘셉트 시안 / AI 제작",
+    "image": "/work/assets/feed/feed-lees-1.webp",
+    "thumb": "/work/assets/feed/feed-lees-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-lees-1.webp",
+        "thumb": "/work/assets/feed/feed-lees-1-thumb.webp",
+        "caption": "표지",
+        "alt": "LEES 내추럴 와인 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-lees-2.webp",
+        "thumb": "/work/assets/feed/feed-lees-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "LEES 내추럴 와인 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-lees-3.webp",
+        "thumb": "/work/assets/feed/feed-lees-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "LEES 내추럴 와인 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "slug": "feed-nectary",
+    "title": "NECTARY",
+    "subtitle": "꿀 브랜드 사진",
+    "category": "carousel",
+    "label": "HONEY / INSTAGRAM",
+    "badge": "자체 콘셉트 시안 / AI 제작",
+    "image": "/work/assets/feed/feed-nectary-1.webp",
+    "thumb": "/work/assets/feed/feed-nectary-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-nectary-1.webp",
+        "thumb": "/work/assets/feed/feed-nectary-1-thumb.webp",
+        "caption": "표지",
+        "alt": "NECTARY 꿀 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-nectary-2.webp",
+        "thumb": "/work/assets/feed/feed-nectary-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "NECTARY 꿀 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-nectary-3.webp",
+        "thumb": "/work/assets/feed/feed-nectary-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "NECTARY 꿀 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "slug": "feed-quarter",
+    "title": "QUARTER",
+    "subtitle": "시계 브랜드 사진",
+    "category": "carousel",
+    "label": "WATCH / INSTAGRAM",
+    "badge": "자체 콘셉트 시안 / AI 제작",
+    "image": "/work/assets/feed/feed-quarter-1.webp",
+    "thumb": "/work/assets/feed/feed-quarter-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-quarter-1.webp",
+        "thumb": "/work/assets/feed/feed-quarter-1-thumb.webp",
+        "caption": "표지",
+        "alt": "QUARTER 시계 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-quarter-2.webp",
+        "thumb": "/work/assets/feed/feed-quarter-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "QUARTER 시계 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-quarter-3.webp",
+        "thumb": "/work/assets/feed/feed-quarter-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "QUARTER 시계 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "slug": "feed-pit",
+    "title": "PIT",
+    "subtitle": "올리브오일 브랜드 사진",
+    "category": "carousel",
+    "label": "OLIVE OIL / INSTAGRAM",
+    "badge": "자체 콘셉트 시안 / AI 제작",
+    "image": "/work/assets/feed/feed-pit-1.webp",
+    "thumb": "/work/assets/feed/feed-pit-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-pit-1.webp",
+        "thumb": "/work/assets/feed/feed-pit-1-thumb.webp",
+        "caption": "표지",
+        "alt": "PIT 올리브오일 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-pit-2.webp",
+        "thumb": "/work/assets/feed/feed-pit-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "PIT 올리브오일 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-pit-3.webp",
+        "thumb": "/work/assets/feed/feed-pit-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "PIT 올리브오일 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "slug": "feed-digit",
+    "title": "DIGIT",
+    "subtitle": "가죽 장갑 브랜드 사진",
+    "category": "carousel",
+    "label": "GLOVES / INSTAGRAM",
+    "badge": "자체 콘셉트 시안 / AI 제작",
+    "image": "/work/assets/feed/feed-digit-1.webp",
+    "thumb": "/work/assets/feed/feed-digit-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-digit-1.webp",
+        "thumb": "/work/assets/feed/feed-digit-1-thumb.webp",
+        "caption": "표지",
+        "alt": "DIGIT 가죽 장갑 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-digit-2.webp",
+        "thumb": "/work/assets/feed/feed-digit-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "DIGIT 가죽 장갑 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-digit-3.webp",
+        "thumb": "/work/assets/feed/feed-digit-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "DIGIT 가죽 장갑 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "slug": "feed-stub",
+    "title": "STUB",
+    "subtitle": "캔들 브랜드 사진",
+    "category": "carousel",
+    "label": "CANDLE / INSTAGRAM",
+    "badge": "자체 콘셉트 시안 / AI 제작",
+    "image": "/work/assets/feed/feed-stub-1.webp",
+    "thumb": "/work/assets/feed/feed-stub-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-stub-1.webp",
+        "thumb": "/work/assets/feed/feed-stub-1-thumb.webp",
+        "caption": "표지",
+        "alt": "STUB 캔들 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-stub-2.webp",
+        "thumb": "/work/assets/feed/feed-stub-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "STUB 캔들 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-stub-3.webp",
+        "thumb": "/work/assets/feed/feed-stub-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "STUB 캔들 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
+    "slug": "feed-brine",
+    "title": "BRINE",
+    "subtitle": "비누 브랜드 사진",
+    "category": "carousel",
+    "label": "SOAP / INSTAGRAM",
+    "badge": "자체 콘셉트 시안 / AI 제작",
+    "image": "/work/assets/feed/feed-brine-1.webp",
+    "thumb": "/work/assets/feed/feed-brine-1-thumb.webp",
+    "width": 1122,
+    "height": 1402,
+    "slides": [
+      {
+        "image": "/work/assets/feed/feed-brine-1.webp",
+        "thumb": "/work/assets/feed/feed-brine-1-thumb.webp",
+        "caption": "표지",
+        "alt": "BRINE 비누 브랜드 사진, 표지",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-brine-2.webp",
+        "thumb": "/work/assets/feed/feed-brine-2-thumb.webp",
+        "caption": "가까이 본 장면",
+        "alt": "BRINE 비누 브랜드 사진, 가까이 본 장면",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "image": "/work/assets/feed/feed-brine-3.webp",
+        "thumb": "/work/assets/feed/feed-brine-3-thumb.webp",
+        "caption": "시점을 바꾼 장면",
+        "alt": "BRINE 비누 브랜드 사진, 시점을 바꾼 장면",
+        "width": 1122,
+        "height": 1402
+      }
+    ]
+  },
+  {
     "slug": "feed-moue",
     "title": "MOUE",
     "subtitle": "립스틱 브랜드 사진",

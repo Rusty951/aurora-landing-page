@@ -45,6 +45,14 @@
     return errors;
   };
 
+  // 구간별 문의 버튼은 그 일에 맞는 문의 유형을 미리 골라 둔다.
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest?.('[data-inquiry-type]');
+    if (!trigger) return;
+    const choice = [...form.querySelectorAll('input[name="inquiryType"]')].find(input => input.value === trigger.dataset.inquiryType);
+    if (choice) choice.checked = true;
+  });
+
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (form.dataset.sending === 'true') return;

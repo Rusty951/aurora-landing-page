@@ -9,8 +9,8 @@ const links = [...html.matchAll(/<a\b[^>]*data-track=[^>]*>/g)].map(match => {
   const attributes = Object.fromEntries([...match[0].matchAll(/([\w-]+)="([^"]*)"/g)].map(match => [match[1], match[2]]));
   return { id: attributes.id, getAttribute: name => attributes[name] || null };
 });
-assert.equal(links.filter(link => link.getAttribute('data-track') === 'contact_guide').length, 3);
-assert.equal(links.length, 8);
+assert.equal(links.filter(link => link.getAttribute('data-track') === 'contact_guide').length, 8);
+assert.equal(links.length, 13);
 const emailCta = links.find(link => link.id === 'final-email-btn');
 assert.equal(emailCta?.getAttribute('data-track'), 'email');
 assert.equal(emailCta?.getAttribute('data-cta-location'), 'final');

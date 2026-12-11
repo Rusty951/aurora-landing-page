@@ -1020,6 +1020,267 @@
     "capture_note": "v60 redesign. Local deployment-copy screenshots at 1440x810 and 390x844 (2x, downscaled); Banana Black captured with reduced motion so the shutter is open."
   },
   {
+    "slug": "feed-veille",
+    "kind": "owned_instagram_feed_concept",
+    "owner": "A01 오로라의소리",
+    "publication_status": "Instagram aurorasound_branding published 2026-12-11",
+    "instagram_permalink": "https://www.instagram.com/p/DgzRBW_owxW/",
+    "content_hub_id": "C-67551dc3-00875",
+    "rights": "오로라 자체 이미지 생성과 조판. 오로라가 지은 이름의 콘셉트 장면이며 고객 작업이나 실제 브랜드 증거가 아니다.",
+    "files": [
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/25_VEILLE_1.png",
+        "source_sha256": "f96000702eb6a5831bc8735303e6d7b147dc0cc7656e42821c22074df0af7b46",
+        "caption": "표지",
+        "public": "/work/assets/feed/feed-veille-1.webp"
+      },
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/26_VEILLE_2.png",
+        "source_sha256": "9c25ee971da32140e60131529cd286116a439bce769606fc140c08b4d0b2e37e",
+        "caption": "가까이 본 장면",
+        "public": "/work/assets/feed/feed-veille-2.webp"
+      },
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/27_VEILLE_3.png",
+        "source_sha256": "af8d936ccabe531debee6de4bbf46c58680ec807ec2c63db6c9f2dbf395c5834",
+        "caption": "시점을 바꾼 장면",
+        "public": "/work/assets/feed/feed-veille-3.webp"
+      }
+    ]
+  },
+  {
+    "slug": "feed-slurp",
+    "kind": "owned_instagram_feed_concept",
+    "owner": "A01 오로라의소리",
+    "publication_status": "Instagram aurorasound_branding published 2026-12-11",
+    "instagram_permalink": "https://www.instagram.com/p/DgzQyFoI7OU/",
+    "content_hub_id": "C-67551dc3-00881",
+    "rights": "오로라 자체 이미지 생성과 조판. 오로라가 지은 이름의 콘셉트 장면이며 고객 작업이나 실제 브랜드 증거가 아니다.",
+    "files": [
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/22_SLURP_1.png",
+        "source_sha256": "8c6e13ef0605db16a8c070d3b57b51d7f7c6a64ad9ac82d92a9a857ce7e3705d",
+        "caption": "표지",
+        "public": "/work/assets/feed/feed-slurp-1.webp"
+      },
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/23_SLURP_2.png",
+        "source_sha256": "b8ff33987d08232e943d4b82033307539feda4ce204ec49da1021201bb097df4",
+        "caption": "가까이 본 장면",
+        "public": "/work/assets/feed/feed-slurp-2.webp"
+      },
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/24_SLURP_3.png",
+        "source_sha256": "3f003fd0617628a4f4aca967a3ca7c8ef5fa7df9dc8fd098b846112851d0a484",
+        "caption": "시점을 바꾼 장면",
+        "public": "/work/assets/feed/feed-slurp-3.webp"
+      }
+    ]
+  },
+  {
+    "slug": "feed-lees",
+    "kind": "owned_instagram_feed_concept",
+    "owner": "A01 오로라의소리",
+    "publication_status": "Instagram aurorasound_branding published 2026-12-11",
+    "instagram_permalink": "https://www.instagram.com/p/DgzQkc7o2g2/",
+    "content_hub_id": "C-67551dc3-00887",
+    "rights": "오로라 자체 이미지 생성과 조판. 오로라가 지은 이름의 콘셉트 장면이며 고객 작업이나 실제 브랜드 증거가 아니다.",
+    "files": [
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/19_LEES_1.png",
+        "source_sha256": "5708ef4c329eac5d02e7b1c12027abd99d390c3b6b07484fbe3e842cde56ef5d",
+        "caption": "표지",
+        "public": "/work/assets/feed/feed-lees-1.webp"
+      },
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/20_LEES_2.png",
+        "source_sha256": "066dbbd14260bd4450bd8b6e927c20fcc9dd9f85f7d428297f8fe512dab6649c",
+        "caption": "가까이 본 장면",
+        "public": "/work/assets/feed/feed-lees-2.webp"
+      },
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/21_LEES_3.png",
+        "source_sha256": "8afd5894127b1ec39d79c92fa4c77f835c5a0a1d7e0f854fdacd78e9d8e273cc",
+        "caption": "시점을 바꾼 장면",
+        "public": "/work/assets/feed/feed-lees-3.webp"
+      }
+    ]
+  },
+  {
+    "slug": "feed-nectary",
+    "kind": "owned_instagram_feed_concept",
+    "owner": "A01 오로라의소리",
+    "publication_status": "Instagram aurorasound_branding published 2026-12-11",
+    "instagram_permalink": "https://www.instagram.com/p/DgzQWB-o0gR/",
+    "content_hub_id": "C-67551dc3-00893",
+    "rights": "오로라 자체 이미지 생성과 조판. 오로라가 지은 이름의 콘셉트 장면이며 고객 작업이나 실제 브랜드 증거가 아니다.",
+    "files": [
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/16_NECTARY_1.png",
+        "source_sha256": "3ac38fe187312ce278bc842ec84d832fec2a42ffad90a49a689e93c89e865f50",
+        "caption": "표지",
+        "public": "/work/assets/feed/feed-nectary-1.webp"
+      },
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/17_NECTARY_2.png",
+        "source_sha256": "e8cf1a1e2614b7fb9aad8a46cdd84a67b39ef7b0e19d8b31259ec3857266687f",
+        "caption": "가까이 본 장면",
+        "public": "/work/assets/feed/feed-nectary-2.webp"
+      },
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/18_NECTARY_3.png",
+        "source_sha256": "db9fd0deca13f461fc798b7e76bfecacc24aa2cb26450d6facdab1cc1d2d0570",
+        "caption": "시점을 바꾼 장면",
+        "public": "/work/assets/feed/feed-nectary-3.webp"
+      }
+    ]
+  },
+  {
+    "slug": "feed-quarter",
+    "kind": "owned_instagram_feed_concept",
+    "owner": "A01 오로라의소리",
+    "publication_status": "Instagram aurorasound_branding published 2026-12-11",
+    "instagram_permalink": "https://www.instagram.com/p/DgzQKNhoygS/",
+    "content_hub_id": "C-67551dc3-00899",
+    "rights": "오로라 자체 이미지 생성과 조판. 오로라가 지은 이름의 콘셉트 장면이며 고객 작업이나 실제 브랜드 증거가 아니다.",
+    "files": [
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/13_QUARTER_1.png",
+        "source_sha256": "a2ab12ec19f46270e0b8888b137e36e22f1ed5ec09384e2546503698e780d7da",
+        "caption": "표지",
+        "public": "/work/assets/feed/feed-quarter-1.webp"
+      },
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/14_QUARTER_2.png",
+        "source_sha256": "d7b6dace7f01e3dd926a3b581653e29618ff88144a038a3397cca11b693b8fa9",
+        "caption": "가까이 본 장면",
+        "public": "/work/assets/feed/feed-quarter-2.webp"
+      },
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/15_QUARTER_3.png",
+        "source_sha256": "77d89fb9471c4211ed0009af05ce4c0d29ba3f3cc96aa76ec300db25ccb147fb",
+        "caption": "시점을 바꾼 장면",
+        "public": "/work/assets/feed/feed-quarter-3.webp"
+      }
+    ]
+  },
+  {
+    "slug": "feed-pit",
+    "kind": "owned_instagram_feed_concept",
+    "owner": "A01 오로라의소리",
+    "publication_status": "Instagram aurorasound_branding published 2026-12-11",
+    "instagram_permalink": "https://www.instagram.com/p/DgzP7KwI6xn/",
+    "content_hub_id": "C-67551dc3-00905",
+    "rights": "오로라 자체 이미지 생성과 조판. 오로라가 지은 이름의 콘셉트 장면이며 고객 작업이나 실제 브랜드 증거가 아니다.",
+    "files": [
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/10_PIT_1.png",
+        "source_sha256": "316fc5ce4e236a75578fa6c434a703e5842f42d095ac1aab9e3545fc9736eb25",
+        "caption": "표지",
+        "public": "/work/assets/feed/feed-pit-1.webp"
+      },
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/11_PIT_2.png",
+        "source_sha256": "3e61ce30a7290a7554e0acc7e5ebb24ed5fb5501c8077a13f87913a7b67a6a2c",
+        "caption": "가까이 본 장면",
+        "public": "/work/assets/feed/feed-pit-2.webp"
+      },
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/12_PIT_3.png",
+        "source_sha256": "e2ebc8b3d68176802051471a345032ed7edfc6a91bf0b128ea29b6763bccb672",
+        "caption": "시점을 바꾼 장면",
+        "public": "/work/assets/feed/feed-pit-3.webp"
+      }
+    ]
+  },
+  {
+    "slug": "feed-digit",
+    "kind": "owned_instagram_feed_concept",
+    "owner": "A01 오로라의소리",
+    "publication_status": "Instagram aurorasound_branding published 2026-12-11",
+    "instagram_permalink": "https://www.instagram.com/p/DgzPtxEo2zx/",
+    "content_hub_id": "C-67551dc3-00911",
+    "rights": "오로라 자체 이미지 생성과 조판. 오로라가 지은 이름의 콘셉트 장면이며 고객 작업이나 실제 브랜드 증거가 아니다.",
+    "files": [
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/07_DIGIT_1.png",
+        "source_sha256": "608f49e148361dac5d57d7fc7f8b3e82fbc83aa376f526dc020002fba7111424",
+        "caption": "표지",
+        "public": "/work/assets/feed/feed-digit-1.webp"
+      },
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/08_DIGIT_2.png",
+        "source_sha256": "8d2b38575ca487c3de677d79d6639412ad1f077960189f9cc250e38178a566ce",
+        "caption": "가까이 본 장면",
+        "public": "/work/assets/feed/feed-digit-2.webp"
+      },
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/09_DIGIT_3.png",
+        "source_sha256": "2a2ea614236023d127e6154067045b6b576caa74c25cdd3692131b9458592b7b",
+        "caption": "시점을 바꾼 장면",
+        "public": "/work/assets/feed/feed-digit-3.webp"
+      }
+    ]
+  },
+  {
+    "slug": "feed-stub",
+    "kind": "owned_instagram_feed_concept",
+    "owner": "A01 오로라의소리",
+    "publication_status": "Instagram aurorasound_branding published 2026-12-11",
+    "instagram_permalink": "https://www.instagram.com/p/DgzPWWnI7fm/",
+    "content_hub_id": "C-67551dc3-00917",
+    "rights": "오로라 자체 이미지 생성과 조판. 오로라가 지은 이름의 콘셉트 장면이며 고객 작업이나 실제 브랜드 증거가 아니다.",
+    "files": [
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/04_STUB_1.png",
+        "source_sha256": "80b419e41f5a4116b7be4ed5452b791af0be684ceace65b8206c39a15a28a5df",
+        "caption": "표지",
+        "public": "/work/assets/feed/feed-stub-1.webp"
+      },
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/05_STUB_2.png",
+        "source_sha256": "7c1cb790d2b2c31ed81c11e4fc09f881557efaf4824c48d583d45dc71361332c",
+        "caption": "가까이 본 장면",
+        "public": "/work/assets/feed/feed-stub-2.webp"
+      },
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/06_STUB_3.png",
+        "source_sha256": "12d4e4c0de408fc79166e762ab02fe6299bdadd764f7f1746a6a775fcba2e7e9",
+        "caption": "시점을 바꾼 장면",
+        "public": "/work/assets/feed/feed-stub-3.webp"
+      }
+    ]
+  },
+  {
+    "slug": "feed-brine",
+    "kind": "owned_instagram_feed_concept",
+    "owner": "A01 오로라의소리",
+    "publication_status": "Instagram aurorasound_branding published 2026-12-11",
+    "instagram_permalink": "https://www.instagram.com/p/DgzNK9GI3tO/",
+    "content_hub_id": "C-67551dc3-00923",
+    "rights": "오로라 자체 이미지 생성과 조판. 오로라가 지은 이름의 콘셉트 장면이며 고객 작업이나 실제 브랜드 증거가 아니다.",
+    "files": [
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/01_BRINE_1.png",
+        "source_sha256": "ff6722cd05e781237ecb421f43ec45e712e6ea10c46b7895e35c7e6f94aad300",
+        "caption": "표지",
+        "public": "/work/assets/feed/feed-brine-1.webp"
+      },
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/02_BRINE_2.png",
+        "source_sha256": "e1c622f62b648048e09a7b3fffa6e33fd1a3293851aae926e6e5c4ccd7c84bb7",
+        "caption": "가까이 본 장면",
+        "public": "/work/assets/feed/feed-brine-2.webp"
+      },
+      {
+        "source": "~/Library/CloudStorage/GoogleDrive-selfsky21@gmail.com/내 드라이브/ASSETS/30_ENTITIES/A01_오로라의소리/30_CONTENT/instagram/2026-12-11_세번째격자_피드/게시본/03_BRINE_3.png",
+        "source_sha256": "ce01894ed67ee0b82cdc87146abdea8b35ef407039ea1c448b06272d3ad3469e",
+        "caption": "시점을 바꾼 장면",
+        "public": "/work/assets/feed/feed-brine-3.webp"
+      }
+    ]
+  },
+  {
     "slug": "feed-moue",
     "kind": "owned_instagram_feed_concept",
     "owner": "A01 오로라의소리",
