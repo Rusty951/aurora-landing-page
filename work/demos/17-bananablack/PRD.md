@@ -85,6 +85,12 @@ A white-based editorial portfolio site with sharp black contrast and a very rest
 - Base scope: up to 5 representative menu items and 10 final retouched images
 - Shooting area and delivery schedule are handled through ad targeting and consultation rather than public landing copy
 
+### Product Visual Studio
+- Landing route: `/product-visual`
+- Product photos are used to design advertising scenes across food, beauty, living, alcohol, and electronics categories
+- The first conversion action is a feasibility check through KakaoTalk; price and delivery scope are confirmed after reviewing the source image
+- Product shape, label, color, material, and enlarged retouching checks are presented as the production standard
+
 ---
 
 ## 4. Visual Direction

@@ -1,0 +1,23 @@
+/* SEAM v60 보강: 걷는 영상과 장면은 그대로 두고, 작은 글자를 읽히게 키우고 마지막 장면에 큰 제호를 둔다. */
+html body.journey-film .eyebrow { font-size: 12px; }
+html body.journey-film .caption { font-size: 17px; line-height: 1.8; }
+html body.journey-film .hero-line { font-size: 26px; }
+html body.journey-film .scene-aside { font-size: 22px; }
+html body.journey-film .continue-copy { font-size: 13px; }
+html body.journey-film .chapter-name { font-size: 12px; }
+html body.journey-film .chapter-index { font-size: 14px; }
+html body.journey-film .concept-note { font-size: 11px; }
+html body.journey-film .header-note { font-size: 14px; }
+html body.journey-film .mode-button, body .header .room-button { font-size: 13px; }
+html body.journey-film .korean-title { font-weight: 400; }
+.end-wordmark { position: absolute; left: 0; right: 0; bottom: 4vh; margin: 0; text-align: center; font-family: "Bodoni Moda", "Didot", Georgia, serif; font-size: 30vw; line-height: .8; letter-spacing: .02em; color: #fff9ed; opacity: 0; transform: translateY(6%); transition: opacity 1.4s ease, transform 1.6s cubic-bezier(.2,.7,.1,1); pointer-events: none; z-index: 1; }
+.stage:has(.scene-copy[data-scene="4"]:not([aria-hidden="true"])) .end-wordmark { opacity: .14; transform: none; }
+@media (max-width: 700px) {
+  html body.journey-film .eyebrow { font-size: 10px; }
+  html body.journey-film .caption { font-size: 15px; }
+  html body.journey-film .hero-line { font-size: 22px; }
+  html body.journey-film .chapter-name { font-size: 11px; }
+  html body.journey-film .continue-copy { font-size: 12px; }
+  .end-wordmark { bottom: 22vh; font-size: 34vw; }
+}
+@media (prefers-reduced-motion: reduce) { .end-wordmark { transition: none; } }

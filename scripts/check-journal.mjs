@@ -72,4 +72,4 @@ for (const [index,url] of ['/work/demos/16-seam-hotel/','/work/feed-pupil','/wor
 }
 assert(homeProjects[0][1].includes('target="_blank" rel="noopener noreferrer"'), 'Sample opens in a protected new tab');
 assert(!homeProjects[0][1].includes('aria-haspopup'),'Website sample opens directly without a modal');
-assert(homeProjects[0][1].includes('web-seam.webp?v=49'),'Existing website screenshot is reused');
+assert(homeProjects[0][1].includes('web-seam.webp?v=60'),'Existing website screenshot is reused');

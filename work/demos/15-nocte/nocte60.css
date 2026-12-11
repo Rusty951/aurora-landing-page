@@ -1,0 +1,25 @@
+/* NOCTE v60 보강: 장면과 움직임은 그대로 두고, 작은 글자를 읽히게 키우고 끝 장면에 큰 제호를 둔다. */
+body .scene .support { font-size: 17px; line-height: 1.85; }
+body .scene .eyebrow, body .scene--garden .eyebrow > span { font-size: 12px; letter-spacing: .16em; }
+body .text-link, body .scene--garden .text-link { font-size: 14px; }
+body .about-link, body .music-toggle { font-size: 13px; }
+body .wordmark span { font-size: 9px; }
+body .chapter-caption { font-size: 13px; }
+body .chapter-caption [data-current-name] { font-size: 12px; }
+body .chapter-nav a { font-size: 12px; opacity: .8; }
+body .motion-toggle { font-size: 11px; }
+body .concept-note { font-size: 12px; }
+body .scene--echo .end-wordmark { display: block; position: absolute; left: 3.4vw; right: auto; bottom: 92px; margin: 0; font: 500 27vw/.8 Cormorant, Georgia, serif; letter-spacing: .02em; color: #efe5d6; opacity: .16; z-index: 1; pointer-events: none; }
+body .story p:not(.eyebrow) { font-size: 15px; }
+@media (max-width: 700px) {
+  body .scene .support { font-size: 15px; }
+  body .scene .eyebrow, body .scene--garden .eyebrow > span { font-size: 10px; }
+  body .text-link, body .scene--garden .text-link { font-size: 13px; }
+  body .about-link, body .music-toggle { font-size: 12px; }
+  body .chapter-nav a { font-size: 11px; }
+  body .scene--echo .end-wordmark { left: 6vw; bottom: 15%; font-size: 31vw; opacity: .2; }
+}
+@media (max-height: 700px) and (max-width: 700px) {
+  body .scene .support { font-size: 14px; }
+  body .scene--echo .end-wordmark { display: none; }
+}

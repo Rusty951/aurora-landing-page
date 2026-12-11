@@ -1,72 +1,196 @@
 <!doctype html>
 <html lang="ko">
 <head><base href="/work/demos/18-formkey-productivity/">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Formkey — Everything within reach</title><meta name="description" content="검색, 메모와 집중을 한곳에 모은 업무용 생산성 도구의 포트폴리오 시연.">
-<link rel="icon" href="assets/icons/command.svg" type="image/svg+xml"><link rel="preload" href="assets/fonts/SpaceGroteskVariable.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="style.css?v=59.3"><script src="app.js?v=59.3" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Formkey | One shortcut away</title>
+<meta name="description" content="검색부터 실행까지, 흩어진 작업을 한곳에 모으는 데스크톱 런처 브랜드 시안입니다.">
+<link rel="stylesheet" href="fk60.css?v=60.0">
+<script src="fk60.js?v=60.0" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">본문 바로가기</a>
-<header class="site-header" id="site-header">
- <a class="brand" href="#top" aria-label="Formkey 첫 화면"><span class="brand-icon"><img src="assets/icons/command.svg" alt=""></span>Formkey</a>
- <nav class="desktop-nav" aria-label="주 메뉴"><a href="#features">Features</a><a href="#shortcuts">Shortcuts</a><a href="#extensions">Extensions</a><a href="#workflows">Workflows</a><a href="#teams">Teams</a><a href="#questions">FAQ</a></nav>
- <button class="button button-small header-action" data-launch><img src="assets/icons/command.svg" alt="">Try Formkey</button>
- <button class="menu-toggle icon-button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu"><img src="assets/icons/list.svg" alt=""></button>
- <nav class="mobile-menu" id="mobile-menu" aria-label="모바일 주 메뉴" hidden><a href="#features">Features</a><a href="#shortcuts">Shortcuts</a><a href="#extensions">Extensions</a><a href="#workflows">Workflows</a><a href="#teams">Teams</a><a href="#questions">FAQ</a><button class="button" data-launch>Try Formkey</button></nav>
+<a class="fk-skip" href="#main">본문 바로가기</a>
+
+<header class="fk-header" data-header>
+  <a class="fk-mark" href="#top" aria-label="Formkey 처음으로"><span class="fk-mark-key" aria-hidden="true">⌘</span>Formkey</a>
+  <nav class="fk-nav" id="fk-nav" aria-label="주요 메뉴" lang="en">
+    <a href="#search">Search</a>
+    <a href="#shortcuts">Shortcuts</a>
+    <a href="#tools">Tools</a>
+    <a href="#teams">Teams</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <button class="fk-cta" type="button" data-launch><kbd>⌘K</kbd>Try Formkey</button>
+  <button class="fk-menu" type="button" aria-expanded="false" aria-controls="fk-nav" data-menu><span></span><span></span><span class="fk-hide">메뉴</span></button>
 </header>
+
 <main id="main">
- <section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="hero-visual"><img class="hero-art" src="assets/hero-red.webp" alt="" width="1672" height="941" fetchpriority="high"></div>
-  <button class="hero-motion icon-button" data-motion-toggle aria-label="배경 모션 일시 정지" aria-pressed="false" title="배경 모션 일시 정지"><img src="assets/icons/pause.svg" alt=""></button>
-  <div class="hero-content"><h1 id="hero-title" lang="en"><span class="hero-title-line">Everything you need.</span><span class="hero-title-line">One shortcut away.</span></h1><p>검색부터 실행까지, 흩어진 작업을 한곳에.<br> 당신의 하루에 맞춘 새로운 데스크톱 런처.</p><button class="button hero-button" data-launch><img src="assets/icons/command.svg" alt="">Try Formkey <kbd>⌘ K</kbd></button><span class="hero-caption" lang="en">Interactive product preview</span><a class="hero-pill" href="#shortcuts">Find your rhythm<img src="assets/icons/arrow-right.svg" alt=""></a></div>
- </section>
- <section class="section launcher-section" id="features" aria-labelledby="launcher-title">
-  <div class="section-heading center"><h2 id="launcher-title" lang="en">Less switching. More doing.</h2><p>검색창 하나에서, 필요한 작업으로.</p></div>
-  <div class="desktop-frame reveal" id="feature-preview" role="tabpanel" aria-labelledby="demo-search">
-   <div class="desktop-toolbar"><span><img src="assets/icons/command.svg" alt="">Formkey</span><span>File <span class="toolbar-optional">Edit &nbsp; View &nbsp; Window</span></span><span class="desktop-status">Personal workspace</span><span>09:41</span></div>
-   <img class="desktop-wallpaper" src="assets/hero-red.webp" alt="" width="1672" height="941" loading="lazy">
-   <div class="launcher" id="inline-launcher">
-    <div class="launcher-search"><img src="assets/icons/magnifying-glass.svg" alt=""><label class="sr-only" for="inline-search">작업 검색</label><input id="inline-search" type="search" placeholder="Search apps, notes or commands…" autocomplete="off" spellcheck="false"><kbd>⌘ K</kbd></div>
-    <div class="launcher-body"><div class="command-list" id="inline-results" role="group" aria-label="검색 결과"></div><div class="command-preview" id="inline-preview" aria-live="polite"></div></div>
-    <div class="launcher-bottom"><span><span class="tiny-brand">Formkey</span> <span class="demo-caption">DEMO WORKSPACE</span></span><span><kbd>↑</kbd><kbd>↓</kbd> navigate <kbd>↵</kbd> open</span></div>
-   </div>
-  </div>
-  <div class="demo-tabs" role="tablist" aria-label="제품 시연 선택"><button role="tab" aria-selected="true" id="demo-search" aria-controls="feature-preview" data-demo="search"><img src="assets/icons/magnifying-glass.svg" alt="">Search</button><button role="tab" aria-selected="false" id="demo-notes" aria-controls="feature-preview" data-demo="notes"><img src="assets/icons/note-pencil.svg" alt="">Quick Notes</button><button role="tab" aria-selected="false" id="demo-focus" aria-controls="feature-preview" data-demo="focus"><img src="assets/icons/timer.svg" alt="">Focus</button></div>
-  <p class="demo-description" id="demo-description">파일과 작업을 검색하고, 목록에서 하나를 선택해 보세요.</p>
- </section>
- <section class="section shortcuts-section" id="shortcuts" aria-labelledby="shortcuts-title">
-  <div class="shortcut-intro"><h2 id="shortcuts-title" lang="en">Your keys. Your rhythm.</h2><p>작은 움직임으로,<br>하루의 흐름을 이어갑니다.</p><button class="text-link" data-launch>Explore commands<img src="assets/icons/arrow-right.svg" alt=""></button></div>
-  <div class="shortcut-board reveal" aria-label="단축키 시연">
-   <div class="shortcut-board-top"><span>FORMKEY / QUICK ACTIONS</span><span>01 — 04</span></div>
-   <div class="shortcut-grid"><button class="shortcut-key" data-command="search"><span class="key-top"><img src="assets/icons/command.svg" alt="Command">K</span><span class="key-caption">Find anything</span></button><button class="shortcut-key" data-command="notes"><span class="key-top"><img src="assets/icons/command.svg" alt="Command">J</span><span class="key-caption">Capture a thought</span></button><button class="shortcut-key" data-command="focus"><span class="key-top"><img src="assets/icons/command.svg" alt="Command">1</span><span class="key-caption">Make room to focus</span></button><button class="shortcut-key" data-command="clipboard"><span class="key-top"><img src="assets/icons/command.svg" alt="Command">2</span><span class="key-caption">Keep it within reach</span></button></div>
-   <p>하나를 눌러, 다음 작업을 바로 열어보세요.</p>
-  </div>
- </section>
- <section class="section extensions-section" id="extensions" aria-labelledby="extensions-title">
-  <div class="section-heading split"><div><h2 id="extensions-title" lang="en">A tool for every kind of day.</h2><p>지금 하는 일에 맞춰,<br>필요한 도구를 가까이 둡니다.</p></div><div class="category-tabs" role="tablist" aria-label="기능 분야"><button role="tab" aria-selected="true" id="category-work" aria-controls="extension-grid" data-category="work">Work</button><button role="tab" aria-selected="false" id="category-create" aria-controls="extension-grid" data-category="create">Create</button><button role="tab" aria-selected="false" id="category-develop" aria-controls="extension-grid" data-category="develop">Develop</button></div></div>
-  <div class="extension-grid" id="extension-grid" role="tabpanel" aria-labelledby="category-work"></div>
- </section>
- <section class="section workspace-section" aria-labelledby="workspace-title">
-  <div class="section-heading center"><h2 id="workspace-title" lang="en">A little space for your best work.</h2><p>떠오른 생각은 붙잡고, 필요한 순간에는 집중합니다.</p></div>
-  <div class="workspace-grid reveal">
-   <article class="workspace-card workspace-large"><div class="window-top"><span class="window-dots"><i></i><i></i><i></i></span><span>Quick Notes</span><button class="icon-button" data-command="notes" aria-label="메모 시연 열기"><img src="assets/icons/arrow-up-right.svg" alt=""></button></div><div class="note-document"><span class="document-kicker">TODAY / PERSONAL NOTE</span><h3>Make room for<br>what matters.</h3><p>작은 생각 하나가 다음 작업의 시작이 됩니다.</p><div class="check-line"><img src="assets/icons/check.svg" alt="완료">Keep one clear priority.</div><div class="check-line"><img src="assets/icons/check.svg" alt="완료">Leave a little space to think.</div><div class="check-line"><img src="assets/icons/plus.svg" alt="">Take the next small step.</div></div><div class="workspace-copy"><h3>Quick Notes</h3><p>흐름을 끊지 않고 생각을 남기는 작은 메모 공간.</p></div></article>
-   <article class="workspace-card"><img class="glass-art" src="assets/glass-blue.webp" alt="" width="1672" height="941" loading="lazy"><div class="focus-product"><span class="document-kicker">FOCUS SESSION</span><strong>25<span>:00</span></strong><button class="button" data-command="focus"><img src="assets/icons/play.svg" alt="">Find your focus</button></div><div class="workspace-copy"><h3>Focus</h3><p>하나의 작업에 머무르는 시간을 따로 만들어보세요.</p></div></article>
-  </div>
- </section>
- <section class="section workflows-section" id="workflows" aria-labelledby="workflows-title">
-  <div class="section-heading center"><h2 id="workflows-title" lang="en">Keep the good flow going.</h2><p>반복하는 일은 짧게, 생각하는 시간은 길게.</p></div>
-  <article class="snippet-card reveal"><img src="assets/glass-blue.webp" alt="" width="1672" height="941" loading="lazy"><div class="snippet-copy"><span class="feature-icon"><img src="assets/icons/code.svg" alt=""></span><h3>Snippets</h3><p>자주 쓰는 문장을 꺼내 쓰세요.<br>매번 처음부터 작성할 필요 없이.</p></div><div class="snippet-demo"><label for="snippet-select">Your everyday words</label><select id="snippet-select"><option value="greeting">프로젝트 안내</option><option value="meeting">회의 일정</option><option value="thanks">감사 인사</option></select><p id="snippet-text"></p><button class="button button-small" id="snippet-copy"><img src="assets/icons/clipboard-text.svg" alt="">Copy snippet</button><span id="snippet-status" role="status"></span></div></article>
-  <div class="workflow-grid"><article><span class="feature-icon"><img src="assets/icons/folder-open.svg" alt=""></span><h3>Quick access</h3><p>필요한 파일과 작업을 한 번에 찾는 시작점.</p><button class="text-link" data-command="search">Open search<img src="assets/icons/arrow-right.svg" alt=""></button></article><article><span class="feature-icon"><img src="assets/icons/keyboard.svg" alt=""></span><h3>Keyboard first</h3><p>손이 익숙한 자리에서, 다음 작업으로.</p><div class="inline-keycaps"><kbd><img src="assets/icons/command.svg" alt="Command"></kbd><kbd>K</kbd><button class="icon-button" data-launch aria-label="단축키로 검색 시연 열기"><img src="assets/icons/arrow-right.svg" alt=""></button></div></article></div>
- </section>
- <section class="section teams-section" id="teams" aria-labelledby="teams-title">
-  <div class="team-copy"><span class="eyebrow">BUILT AROUND YOUR WORK</span><h2 id="teams-title" lang="en">Individual rhythm.<br>Shared direction.</h2><p>각자의 방식은 그대로,<br>함께 하는 작업은 같은 방향으로.</p><button class="text-link" data-team>팀 이용 안내<img src="assets/icons/arrow-right.svg" alt=""></button></div>
-  <div class="team-panel reveal"><img src="assets/glass-blue.webp" alt="" width="1672" height="941" loading="lazy"><div class="team-window"><div class="team-window-title"><img src="assets/icons/users.svg" alt=""><strong>Studio workspace</strong><span>PREVIEW</span></div><div class="team-task"><img src="assets/icons/file-text.svg" alt=""><span>Project brief<small>공유 문서</small></span><span class="task-tag">Ready</span></div><div class="team-task"><img src="assets/icons/calendar-blank.svg" alt=""><span>Weekly planning<small>이번 주 일정</small></span><span class="task-tag">Today</span></div><div class="team-task"><img src="assets/icons/note-pencil.svg" alt=""><span>Ideas & notes<small>함께 남기는 메모</small></span><span class="task-tag">Open</span></div><div class="team-window-bottom"><span>Personal tools. A shared starting point.</span><img src="assets/icons/arrow-right.svg" alt=""></div></div></div>
- </section>
- <section class="section faq-section" id="questions" aria-labelledby="faq-title"><div class="section-heading"><h2 id="faq-title" lang="en">A few things to know.</h2></div><div class="faq-list"><details><summary>어떤 기능을 체험할 수 있나요?<img src="assets/icons/plus.svg" alt=""></summary><p>검색과 작업 선택, 짧은 메모 작성, 집중 타이머와 문장 복사를 체험할 수 있습니다. 모두 이 페이지 안에서 동작하는 포트폴리오 시연입니다.</p></details><details><summary>단축키로도 사용할 수 있나요?<img src="assets/icons/plus.svg" alt=""></summary><p>Command K 또는 Control K로 검색 시연을 열 수 있습니다. 방향키로 항목을 선택하고 Enter로 열어보세요. Escape로 닫을 수 있습니다.</p></details><details><summary>작성한 내용이나 문의가 전송되나요?<img src="assets/icons/plus.svg" alt=""></summary><p>메모와 문의는 서버로 전송되지 않습니다. 메모는 이 페이지를 열어둔 동안만 유지되고, 문의 양식은 입력과 완료 화면을 보여주는 시연입니다.</p></details></div></section>
- <section class="closing"><img src="assets/hero-red.webp" alt="" width="1672" height="941" loading="lazy"><div><h2 lang="en">Make your next move.</h2><p>필요한 작업을, 더 가까이.</p><button class="button" data-launch><img src="assets/icons/command.svg" alt="">Try Formkey</button><span>One shortcut. A clearer day.</span></div></section>
+  <section class="fk-hero" id="top">
+    <p class="fk-hero-kicker up">당신의 하루에 맞춘 새로운 데스크톱 런처</p>
+    <h1 class="fk-hero-title" lang="en"><span class="a">Everything you need.</span><span class="b">One shortcut <em>away.</em></span></h1>
+    <div class="fk-keys" aria-hidden="false">
+      <button class="fk-key" type="button" data-launch aria-label="Formkey 검색 시연 열기, Command K"><span>⌘</span><small>command</small></button>
+      <span class="fk-plus" aria-hidden="true">+</span>
+      <button class="fk-key red" type="button" data-launch aria-label="Formkey 검색 시연 열기, K"><span>K</span></button>
+    </div>
+    <div class="fk-hero-foot up">
+      <p>검색부터 실행까지,<br>흩어진 작업을 한곳에.</p>
+      <p class="fk-hint">키를 누르거나 <kbd>⌘</kbd> <kbd>K</kbd> 또는 <kbd>Ctrl</kbd> <kbd>K</kbd>를 눌러 보세요.</p>
+    </div>
+  </section>
+
+  <section class="fk-stage" id="search" aria-labelledby="search-title">
+    <div class="fk-stage-bg" aria-hidden="true"><img src="assets/hero-red.webp" width="1672" height="941" alt="" loading="lazy"></div>
+    <header class="fk-stage-head">
+      <p class="fk-label up" lang="en">01 / Less switching. More doing.</p>
+      <h2 id="search-title" class="fk-h2 up">검색창 하나에서,<br>필요한 작업으로.</h2>
+    </header>
+    <div class="fk-window up" data-palette="inline">
+      <div class="fk-window-bar"><span></span><span></span><span></span><b lang="en">Formkey</b><small lang="en">Personal workspace</small></div>
+      <div class="fk-palette">
+        <label class="fk-search"><span class="fk-hide">작업 검색</span><img src="assets/icons/magnifying-glass.svg" width="20" height="20" alt=""><input type="search" placeholder="작업 검색" autocomplete="off" data-input role="combobox" aria-expanded="true" aria-controls="fk-results-inline" aria-autocomplete="list"><kbd>⌘K</kbd></label>
+        <div class="fk-palette-body">
+          <div class="fk-results" id="fk-results-inline" role="listbox" aria-label="검색 결과" data-results></div>
+          <div class="fk-preview" data-preview aria-live="polite"></div>
+        </div>
+        <p class="fk-palette-foot" lang="en"><kbd>↑</kbd><kbd>↓</kbd> navigate <kbd>↵</kbd> open <span>DEMO WORKSPACE</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fk-shortcuts" id="shortcuts" aria-labelledby="shortcuts-title">
+    <header class="fk-sec-head">
+      <p class="fk-label up" lang="en">02 / Your keys. Your rhythm.</p>
+      <h2 id="shortcuts-title" class="fk-h2 up">작은 움직임으로,<br>하루의 흐름을 이어갑니다.</h2>
+    </header>
+    <ol class="fk-rows">
+      <li><button type="button" data-go="search"><span class="caps"><kbd>⌘</kbd><kbd>K</kbd></span><span class="t" lang="en">Find anything</span><span class="d">파일과 작업을 바로 찾기</span></button></li>
+      <li><button type="button" data-go="notes"><span class="caps"><kbd>⌘</kbd><kbd>J</kbd></span><span class="t" lang="en">Capture a thought</span><span class="d">떠오른 생각을 짧게 남기기</span></button></li>
+      <li><button type="button" data-go="focus"><span class="caps"><kbd>⌘</kbd><kbd>1</kbd></span><span class="t" lang="en">Make room to focus</span><span class="d">하나의 작업에 머무는 시간</span></button></li>
+      <li><button type="button" data-go="snippets"><span class="caps"><kbd>⌘</kbd><kbd>2</kbd></span><span class="t" lang="en">Keep it within reach</span><span class="d">자주 쓰는 문장을 꺼내 쓰기</span></button></li>
+    </ol>
+    <p class="fk-note">하나를 눌러, 다음 작업을 바로 열어보세요.</p>
+  </section>
+
+  <section class="fk-tools" id="tools" aria-labelledby="tools-title">
+    <header class="fk-sec-head">
+      <p class="fk-label up" lang="en">03 / A little space for your best work.</p>
+      <h2 id="tools-title" class="fk-h2 up">떠오른 생각은 붙잡고,<br>필요한 순간에는 집중합니다.</h2>
+    </header>
+    <div class="fk-bento">
+      <article class="fk-tile notes up" id="notes">
+        <p class="fk-tile-label" lang="en">TODAY / PERSONAL NOTE</p>
+        <h3 lang="en">Make room for<br>what matters.</h3>
+        <label class="fk-hide" for="fk-note">메모 작성</label>
+        <textarea id="fk-note" rows="4" spellcheck="false" data-note>Keep one clear priority.
+Leave a little space to think.
+Take the next small step.</textarea>
+        <div class="fk-tile-foot"><button class="fk-small-btn" type="button" data-note-save>메모 남기기</button><span role="status" data-note-status>새로고침 전까지 이 시연 안에서만 유지됩니다.</span></div>
+      </article>
+      <article class="fk-tile focus up" id="focus">
+        <img src="assets/glass-blue.webp" width="1672" height="941" alt="" loading="lazy">
+        <p class="fk-tile-label" lang="en">FOCUS SESSION</p>
+        <p class="fk-timer" role="timer" aria-live="off" data-timer>25:00</p>
+        <div class="fk-timer-btns">
+          <button class="fk-small-btn light" type="button" data-timer-toggle>시작</button>
+          <button class="fk-small-btn ghost" type="button" data-timer-reset>처음으로</button>
+        </div>
+        <p class="fk-tile-text">하나의 작업에 머무르는 시간을 따로 만들어보세요.</p>
+      </article>
+      <article class="fk-tile snippets up" id="snippets">
+        <p class="fk-tile-label" lang="en">SNIPPETS / YOUR EVERYDAY WORDS</p>
+        <h3>자주 쓰는 문장을<br>꺼내 쓰세요.</h3>
+        <ul class="fk-snips">
+          <li><button type="button" data-snip="이번 작업의 목적과 일정을 정리해 공유드립니다.">프로젝트 안내</button></li>
+          <li><button type="button" data-snip="다음 회의는 목요일 오후 두 시에 진행하려 합니다.">회의 일정</button></li>
+          <li><button type="button" data-snip="자료를 꼼꼼히 정리해 주셔서 감사합니다.">감사 인사</button></li>
+        </ul>
+        <p class="fk-snip-out" role="status" data-snip-out>문장을 고르면 복사합니다.</p>
+      </article>
+      <article class="fk-tile access up">
+        <p class="fk-tile-label" lang="en">QUICK ACCESS</p>
+        <h3>필요한 파일과 작업을<br>한 번에 찾는 시작점.</h3>
+        <button class="fk-small-btn" type="button" data-launch>검색 열기</button>
+        <span class="fk-big-key" aria-hidden="true">K</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="fk-teams" id="teams" aria-labelledby="teams-title">
+    <div class="fk-teams-copy">
+      <p class="fk-label up" lang="en">04 / Built around your work</p>
+      <h2 id="teams-title" class="fk-h2 up" lang="en">Individual rhythm.<br><em>Shared direction.</em></h2>
+      <p class="fk-teams-lead up">각자의 방식은 그대로, 함께 하는 작업은 같은 방향으로.</p>
+      <button class="fk-btn up" type="button" data-team>팀 이용 안내</button>
+    </div>
+    <div class="fk-workspace up">
+      <p class="fk-tile-label" lang="en">STUDIO WORKSPACE <span>PREVIEW</span></p>
+      <ul>
+        <li><img src="assets/icons/file-text.svg" width="20" height="20" alt=""><b lang="en">Project brief</b><span>공유 문서</span><em class="ok" lang="en">Ready</em></li>
+        <li><img src="assets/icons/calendar-blank.svg" width="20" height="20" alt=""><b lang="en">Weekly planning</b><span>이번 주 일정</span><em lang="en">Today</em></li>
+        <li><img src="assets/icons/note-pencil.svg" width="20" height="20" alt=""><b lang="en">Ideas &amp; notes</b><span>함께 남기는 메모</span><em lang="en">Open</em></li>
+      </ul>
+      <p class="fk-workspace-foot" lang="en">Personal tools. A shared starting point.</p>
+    </div>
+  </section>
+
+  <section class="fk-faq" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title" class="fk-h2 up" lang="en">A few things<br>to know.</h2>
+    <div class="fk-faq-list">
+      <details class="up"><summary>어떤 기능을 체험할 수 있나요?</summary><p>검색과 작업 선택, 짧은 메모 작성, 집중 타이머와 문장 복사를 체험할 수 있습니다. 모두 이 페이지 안에서 동작하는 포트폴리오 시연입니다.</p></details>
+      <details class="up"><summary>단축키로도 사용할 수 있나요?</summary><p>Command K 또는 Control K로 검색 시연을 열 수 있습니다. 방향키로 항목을 선택하고 Enter로 열어보세요. Escape로 닫을 수 있습니다.</p></details>
+      <details class="up"><summary>작성한 내용이나 문의가 전송되나요?</summary><p>메모와 문의는 서버로 전송되지 않습니다. 메모는 이 페이지를 열어둔 동안만 유지되고, 문의 양식은 입력과 완료 화면을 보여주는 시연입니다.</p></details>
+    </div>
+  </section>
+
+  <section class="fk-final" aria-labelledby="final-title">
+    <h2 id="final-title" class="fk-final-title" lang="en">Make your<br>next move.</h2>
+    <div class="fk-final-row">
+      <p>필요한 작업을, 더 가까이.</p>
+      <button class="fk-btn dark" type="button" data-launch><kbd>⌘K</kbd>Try Formkey</button>
+    </div>
+  </section>
 </main>
-<footer><div class="footer-top"><a class="brand" href="#top"><span class="brand-icon"><img src="assets/icons/command.svg" alt=""></span>Formkey</a><div><h3>Product</h3><a href="#features">Features</a><a href="#shortcuts">Shortcuts</a><a href="#extensions">Extensions</a></div><div><h3>Workspace</h3><a href="#workflows">Workflows</a><a href="#teams">Teams</a><button data-team>Contact</button></div><div><h3>Resources</h3><a href="#questions">FAQ</a><button data-launch>Try the preview</button><a href="/work?category=website">Portfolio collection</a></div></div><div class="footer-bottom"><span>© 2026 Formkey. A portfolio concept.</span><button id="motion-toggle" aria-pressed="false"><img src="assets/icons/pause.svg" alt="">Motion on</button></div><p class="disclosure">Formkey는 업무용 생산성 도구를 가정한 브랜드 시안입니다. 이 페이지는 제품 소개와 기능을 보여주는 포트폴리오 시연이며, 실제 앱 설치, 계정 연결, 결제와 문의 전송은 진행하지 않습니다.</p></footer>
-<dialog class="command-dialog" id="command-dialog" aria-labelledby="command-dialog-title"><div class="dialog-header"><span class="brand"><span class="brand-icon"><img src="assets/icons/command.svg" alt=""></span>Formkey</span><button class="icon-button" data-close-command aria-label="검색 시연 닫기"><img src="assets/icons/x.svg" alt=""></button></div><h2 class="sr-only" id="command-dialog-title">Formkey 검색 시연</h2><div class="launcher-search"><img src="assets/icons/magnifying-glass.svg" alt=""><label class="sr-only" for="dialog-search">작업 검색</label><input id="dialog-search" type="search" placeholder="Search apps, notes or commands…" autocomplete="off" spellcheck="false"><kbd>ESC</kbd></div><div class="launcher-body"><div class="command-list" id="dialog-results" role="group" aria-label="검색 결과"></div><div class="command-preview" id="dialog-preview" aria-live="polite"></div></div><div class="launcher-bottom"><span>INTERACTIVE PREVIEW</span><span><kbd>↑</kbd><kbd>↓</kbd> navigate <kbd>↵</kbd> open</span></div></dialog>
-<dialog class="team-dialog" id="team-dialog" aria-labelledby="team-dialog-title"><button class="icon-button team-close" data-close-team aria-label="팀 이용 안내 닫기"><img src="assets/icons/x.svg" alt=""></button><span class="eyebrow">FORMKEY FOR TEAMS</span><h2 id="team-dialog-title">함께 하는 작업의<br>시작점을 정리해보세요.</h2><p>어떤 팀인지, 함께 모으고 싶은 작업은 무엇인지 알려주세요.</p><form id="team-form" method="dialog"><label>팀 이름<input name="team" autocomplete="organization" required placeholder="예: 디자인 스튜디오"></label><label>이메일<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label><label>함께 모으고 싶은 작업<textarea name="work" rows="3" placeholder="일정, 메모, 자주 찾는 파일…"></textarea></label><button class="button" type="submit">입력 시연 완료<img src="assets/icons/arrow-right.svg" alt=""></button><p class="form-note">외부로 전송하지 않는 포트폴리오 시연입니다.</p></form><div id="team-complete" hidden><img src="assets/icons/check.svg" alt=""><h3>시연을 완료했습니다.</h3><p>입력한 내용은 외부로 전송하지 않았습니다.</p><button class="button" data-close-team>닫기</button></div></dialog>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-</body></html>
+
+<footer class="fk-footer">
+  <div class="fk-foot-row" lang="en">
+    <a class="fk-mark" href="#top"><span class="fk-mark-key" aria-hidden="true">⌘</span>Formkey</a>
+    <p>One shortcut. A clearer day.</p>
+    <p>© 2026 Formkey. A portfolio concept.</p>
+  </div>
+  <p class="fk-disclosure">Formkey는 업무용 생산성 도구를 가정한 브랜드 시안입니다. 이 페이지는 제품 소개와 기능을 보여주는 포트폴리오 시연이며, 실제 앱 설치, 계정 연결, 결제와 문의 전송은 진행하지 않습니다.</p>
+</footer>
+
+<dialog class="fk-dialog" id="fk-launcher" aria-label="Formkey 검색 시연">
+  <div class="fk-palette" data-palette="dialog">
+    <label class="fk-search"><span class="fk-hide">작업 검색</span><img src="assets/icons/magnifying-glass.svg" width="20" height="20" alt=""><input type="search" placeholder="작업 검색" autocomplete="off" data-input role="combobox" aria-expanded="true" aria-controls="fk-results-dialog" aria-autocomplete="list"><button type="button" class="fk-esc" data-close lang="en">ESC</button></label>
+    <div class="fk-palette-body">
+      <div class="fk-results" id="fk-results-dialog" role="listbox" aria-label="검색 결과" data-results></div>
+      <div class="fk-preview" data-preview aria-live="polite"></div>
+    </div>
+    <p class="fk-palette-foot" lang="en"><kbd>↑</kbd><kbd>↓</kbd> navigate <kbd>↵</kbd> open <span>INTERACTIVE PREVIEW</span></p>
+  </div>
+</dialog>
+
+<dialog class="fk-dialog fk-team-dialog" id="fk-team" aria-labelledby="fk-team-title">
+  <form data-team-form novalidate>
+    <p class="fk-tile-label" lang="en">FORMKEY FOR TEAMS</p>
+    <h2 id="fk-team-title">함께 하는 작업의<br>시작점을 정리해보세요.</h2>
+    <p class="fk-muted">어떤 팀인지, 함께 모으고 싶은 작업은 무엇인지 알려주세요.</p>
+    <label>팀 이름<input name="team" autocomplete="off" required></label>
+    <label>이메일<input name="email" type="email" autocomplete="off" required></label>
+    <label>함께 모으고 싶은 작업<textarea name="work" rows="3"></textarea></label>
+    <p class="fk-err" role="alert" hidden>팀 이름과 이메일을 확인해 주세요.</p>
+    <div class="fk-team-btns"><button class="fk-btn" type="submit">입력 시연 완료</button><button class="fk-small-btn ghost dark" type="button" data-close>닫기</button></div>
+    <p class="fk-muted small">외부로 전송하지 않는 포트폴리오 시연입니다.</p>
+  </form>
+  <div class="fk-team-done" hidden data-team-done>
+    <img src="assets/icons/check.svg" width="28" height="28" alt="">
+    <h2>시연을 완료했습니다.</h2>
+    <p class="fk-muted">입력한 내용은 외부로 전송하지 않았습니다.</p>
+    <button class="fk-btn" type="button" data-close>닫기</button>
+  </div>
+</dialog>
+</body>
+</html>

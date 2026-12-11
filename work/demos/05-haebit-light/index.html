@@ -1,83 +1,144 @@
 <!doctype html>
 <html lang="ko">
 <head><base href="/work/demos/05-haebit-light/">
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <title>스위치조명 | 기구와 공간의 빛</title>
-  <meta name="description" content="벽에 번지는 빛부터 식탁과 침실의 작은 조명까지. 스위치조명에서 기구의 형태와 공간의 분위기를 살펴보세요. 브랜드 홈페이지 시안입니다.">
-  <link rel="preload" href="assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../professional/typography.css">
-  <link rel="stylesheet" href="flos57.css?v=57.2">
-  <script src="flos57.js?v=57.2" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>스위치조명 | 켜기 전의 형태, 켰을 때의 표정</title>
+<meta name="description" content="기구의 형태와 빛이 닿는 방향을 함께 보는 조명 브랜드 홈페이지 시안입니다.">
+<link rel="stylesheet" href="../professional/typography.css">
+<link rel="stylesheet" href="switch60.css?v=60.0">
+<script src="switch60.js?v=60.0" defer></script>
 </head>
-<body id="top">
-<a class="skip" href="#main">본문 바로가기</a>
-<header class="site-header">
-  <p class="official"><img src="assets/ui57/lightbulb.svg" alt="" width="20" height="20">기구와 빛의 형태</p>
-  <div class="header-row">
-    <a href="#top" class="brand" aria-label="스위치조명 홈">스위치조명</a>
-    <nav aria-label="주 메뉴" class="desktop-nav">
-      <button data-nav="types" aria-expanded="false" aria-controls="nav-dialog">조명 종류</button>
-      <button data-nav="rooms" aria-expanded="false" aria-controls="nav-dialog">공간별 조명</button>
-      <a href="#wall">벽에 번지는 빛</a><a href="#portable">가까이 두는 빛</a><a href="#night">저녁을 위한 빛</a><a href="#making">빛과 형태</a><a href="#consult">상담 안내</a>
-    </nav>
-    <div class="header-tools">
-      <button class="icon-button" data-search aria-label="조명 검색"><img src="assets/ui57/search.svg" alt="" width="22" height="22"></button>
-      <button class="header-consult" data-guide="consult">상담 준비</button>
-      <button class="icon-button mobile-toggle" data-nav="main" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-dialog"><img src="assets/ui57/menu.svg" alt="" width="24" height="24"></button>
-    </div>
-  </div>
+<body>
+<a class="sw-skip" href="#main">본문 바로가기</a>
+
+<header class="sw-header" data-header>
+  <a class="sw-mark" href="#top" aria-label="스위치조명 처음으로"><b>SWITCH</b><span>스위치조명</span></a>
+  <nav class="sw-nav" id="sw-nav" aria-label="주요 메뉴">
+    <a href="#types">조명 종류</a>
+    <a href="#rooms">공간별 조명</a>
+    <a href="#form">빛과 형태</a>
+    <a href="#consult">상담 안내</a>
+  </nav>
+  <button class="sw-cta" type="button" data-open>상담 준비</button>
+  <button class="sw-menu" type="button" aria-expanded="false" aria-controls="sw-nav" data-menu><span></span><span></span><span class="sw-hide">메뉴</span></button>
 </header>
+
 <main id="main">
-  <section class="photo-hero first-hero" id="wall" aria-labelledby="main-title">
-    <picture><source media="(max-width:700px)" srcset="assets/wall-mobile-v57-3.webp"><img src="assets/wall-v57-2.webp" alt="어두운 벽을 밝히는 넓은 유리 벽등과 그 아래 놓인 목재 의자" width="1672" height="941" fetchpriority="high"></picture>
-    <div class="hero-copy"><h1 id="main-title">벽에 번지는 <span class="mobile-only">부드러운 </span>빛</h1><button class="outline-button" data-photo="wall">벽의 빛 살펴보기</button></div>
+  <section class="sw-hero" id="top" data-hero>
+    <figure class="sw-hero-photo">
+      <picture>
+        <source media="(max-width: 700px)" srcset="assets/wall-mobile-v57.webp" width="1086" height="1448">
+        <img src="assets/wall-v57-2.webp" width="1672" height="941" alt="어두운 벽을 밝히는 넓은 유리 벽등과 그 아래 놓인 목재 의자" fetchpriority="high">
+      </picture>
+      <span class="sw-glow" aria-hidden="true"></span>
+    </figure>
+    <div class="sw-hero-copy">
+      <p class="sw-eyebrow">SWITCH LIGHTING <i></i> 기구와 공간의 빛</p>
+      <h1 class="sw-hero-title"><span>벽에 번지는</span><span>부드러운 빛.</span></h1>
+    </div>
+    <div class="sw-switch-wrap">
+      <button class="sw-switch" type="button" role="switch" aria-checked="false" aria-label="첫 화면 조명 켜기" data-switch><span class="knob"></span></button>
+      <p class="sw-switch-text"><b data-switch-state>OFF</b><span>눌러서 켜고 꺼 보세요</span></p>
+    </div>
+    <p class="sw-hero-word" aria-hidden="true">SWITCH</p>
   </section>
-  <section class="category-section" id="categories" aria-labelledby="category-title">
-    <div class="intro"><h2 id="category-title">형태로 고르는 조명</h2><p>테이블, 펜던트, 벽과 바닥. 놓이는 자리마다 빛의 역할이 달라집니다.<br class="desktop-break"> 기구의 형태와 빛이 닿는 방향을 함께 살펴보세요.</p></div>
-    <div class="carousel" role="region" aria-roledescription="캐러셀" aria-label="조명 종류" tabindex="0">
-      <div class="category-track">
-        <article class="category-card"><button data-category="table"><img src="assets/table-v57.webp" alt="목재 테이블 위의 타원형 유리 테이블 램프" width="1024" height="1536" loading="lazy"><span class="card-title" role="heading" aria-level="3">테이블</span><span>조명 살펴보기</span></button></article>
-        <article class="category-card"><button data-category="pendant"><img src="assets/pendant-v57.webp" alt="작은 원형 식탁 위에 걸린 검정 펜던트 조명" width="1024" height="1536" loading="lazy"><span class="card-title" role="heading" aria-level="3">펜던트</span><span>조명 살펴보기</span></button></article>
-        <article class="category-card"><button data-category="wall"><img src="assets/window-sconce.jpg" alt="창의 그림자가 드리운 흰 벽의 작은 벽등 참고 사진" width="1600" height="2400" loading="lazy"><span class="card-title" role="heading" aria-level="3">벽</span><span>조명 살펴보기</span></button></article>
-        <article class="category-card"><button data-category="floor"><img src="assets/floor-lamp.jpg" alt="어두운 방 구석을 비추는 가느다란 플로어 램프 참고 사진" width="1600" height="2400" loading="lazy"><span class="card-title" role="heading" aria-level="3">플로어</span><span>조명 살펴보기</span></button></article>
-        <article class="category-card"><button data-category="small"><img src="assets/bedside-lamp.jpg" alt="협탁 위에서 켜진 작은 주황색 조명 참고 사진" width="1600" height="2400" loading="lazy"><span class="card-title" role="heading" aria-level="3">소형</span><span>조명 살펴보기</span></button></article>
-        <article class="category-card"><button data-category="ceiling"><img src="assets/quiet-pendant.jpg" alt="밝은 실내의 식탁 위에서 내려오는 흰 조명 참고 사진" width="1600" height="2400" loading="lazy"><span class="card-title" role="heading" aria-level="3">천장</span><span>조명 살펴보기</span></button></article>
+
+  <section class="sw-intro" aria-label="스위치조명 소개">
+    <p class="sw-statement up">켜기 전의 <em>형태</em>와<br>켰을 때의 <em>표정</em>을<br>함께 봅니다.</p>
+    <p class="sw-intro-body up">빛은 방을 밝히고, 생활의 분위기를 바꿉니다. 늦은 저녁의 낮은 빛, 읽는 자리로 향하는 빛, 식탁에 모인 사람들을 비추는 빛. 익숙한 공간에 어울리는 조명을 찾아보세요.</p>
+  </section>
+
+  <section class="sw-types" id="types" aria-labelledby="types-title">
+    <header class="sw-head">
+      <p class="sw-eyebrow up">01 <i></i> 형태로 고르는 조명</p>
+      <h2 id="types-title" class="sw-h2 up">놓이는 자리마다<br>빛의 역할이 다릅니다.</h2>
+    </header>
+    <ol class="sw-type-list" data-types>
+      <li data-img="assets/table-v57.webp"><span class="no">01</span><span class="nm">테이블</span><span class="ds">책상과 협탁 위, 가까이 두는 빛</span><img src="assets/table-v57.webp" width="971" height="1619" alt="목재 테이블 위의 타원형 유리 테이블 램프" loading="lazy"></li>
+      <li data-img="assets/pendant-v57.webp"><span class="no">02</span><span class="nm">펜던트</span><span class="ds">식탁 위로 내려오는 빛</span><img src="assets/pendant-v57.webp" width="971" height="1619" alt="작은 원형 식탁 위에 걸린 검정 펜던트 조명" loading="lazy"></li>
+      <li data-img="assets/brass-sconce.jpg"><span class="no">03</span><span class="nm">벽</span><span class="ds">벽면에 번지는 빛</span><img src="assets/brass-sconce.jpg" width="1600" height="2338" alt="벽에 붙은 둥근 유리 벽등 참고 사진" loading="lazy"></li>
+      <li data-img="assets/floor-lamp.jpg"><span class="no">04</span><span class="nm">플로어</span><span class="ds">의자 옆, 방의 구석을 채우는 빛</span><img src="assets/floor-lamp.jpg" width="1600" height="2400" alt="어두운 방 구석을 비추는 가느다란 플로어 램프 참고 사진" loading="lazy"></li>
+      <li data-img="assets/bedside-lamp.jpg"><span class="no">05</span><span class="nm">소형</span><span class="ds">잠들기 전의 작은 빛</span><img src="assets/bedside-lamp.jpg" width="1600" height="2846" alt="협탁 위에서 켜진 작은 주황색 조명 참고 사진" loading="lazy"></li>
+      <li data-img="assets/quiet-pendant.jpg"><span class="no">06</span><span class="nm">천장</span><span class="ds">방 전체를 고르게 밝히는 빛</span><img src="assets/quiet-pendant.jpg" width="1600" height="2396" alt="밝은 실내의 식탁 위에서 내려오는 흰 조명 참고 사진" loading="lazy"></li>
+    </ol>
+    <div class="sw-cursor-img" aria-hidden="true" data-cursor><img alt=""></div>
+  </section>
+
+  <section class="sw-rooms" id="rooms" aria-labelledby="rooms-title" data-rooms>
+    <div class="sw-rooms-pin">
+      <header class="sw-rooms-head">
+        <p class="sw-eyebrow">02 <i></i> 공간별 조명</p>
+        <h2 id="rooms-title" class="sw-h2">당신의 공간에<br>놓아 보세요.</h2>
+        <p class="sw-rooms-lead">한 끼를 나누는 식탁, 잠들기 전의 침실, 책을 읽는 거실. 조명이 놓일 자리와 빛이 머무는 모습을 살펴봅니다.</p>
+        <div class="sw-rooms-bar" aria-hidden="true"><span></span></div>
+      </header>
+      <div class="sw-track" data-track>
+        <figure class="sw-room tall"><img src="assets/portable-v57.webp" width="1672" height="941" alt="정원의 어두운 소파 옆 테이블에서 빛나는 작은 조명들" loading="lazy"><figcaption><b>빛을 가까이,<br>밤을 조금 더 길게.</b><span>작은 빛</span></figcaption></figure>
+        <figure class="sw-room"><img src="assets/dining-light-v20.webp" width="1536" height="1024" alt="목재 식탁 위에 검정 펜던트 조명이 놓인 주거 공간" loading="lazy"><figcaption><b>식탁의 빛</b><span>모인 사람들을 비추는 빛</span></figcaption></figure>
+        <figure class="sw-room"><img src="assets/bedroom-light-v20.webp" width="1536" height="1024" alt="침대 옆 협탁과 녹색 조명이 있는 차분한 침실" loading="lazy"><figcaption><b>침실의 빛</b><span>잠들기 전의 낮은 빛</span></figcaption></figure>
+        <figure class="sw-room"><img src="assets/living-light-v20.webp" width="1536" height="1024" alt="밝은 창과 의자 옆에 플로어 조명이 있는 거실" loading="lazy"><figcaption><b>거실의 빛</b><span>읽는 자리로 향하는 빛</span></figcaption></figure>
+        <figure class="sw-room tall"><img src="assets/night-v57.webp" width="1672" height="941" alt="저녁의 거실에서 의자와 책을 비추는 가느다란 플로어 램프" loading="lazy"><figcaption><b>하루가 끝나는 자리,<br>조금 낮은 빛.</b><span>저녁의 빛</span></figcaption></figure>
       </div>
-      <div class="carousel-control"><button class="icon-button" id="category-prev" aria-label="이전 조명 종류" disabled><img src="assets/ui57/chevron-left.svg" alt="" width="22" height="22"></button><span id="category-count" aria-live="polite">1 – 3 / 6</span><button class="icon-button" id="category-next" aria-label="다음 조명 종류"><img src="assets/ui57/chevron-right.svg" alt="" width="22" height="22"></button></div>
     </div>
   </section>
-  <section class="photo-hero" id="portable" aria-labelledby="portable-title">
-    <img src="assets/portable-v57.webp" alt="정원의 어두운 소파 옆 테이블에서 빛나는 작은 조명들" width="1672" height="941" loading="lazy">
-    <div class="hero-copy"><h2 id="portable-title">빛을 가까이,<br>밤을 조금 더 길게.</h2><button class="outline-button" data-photo="portable">작은 빛 살펴보기</button></div>
-  </section>
-  <section class="statement" aria-label="생활 속의 빛"><div class="intro"><p>빛은 방을 밝히고, 생활의 분위기를 바꿉니다. 늦은 저녁의 낮은 빛, 읽는 자리로 향하는 빛, 식탁에 모인 사람들을 비추는 빛. 켜기 전의 형태와 켰을 때의 표정을 함께 보며, 익숙한 공간에 어울리는 조명을 찾아보세요.</p></div></section>
-  <section class="photo-hero" id="night" aria-labelledby="night-title">
-    <img src="assets/night-v57.webp" alt="저녁의 거실에서 의자와 책을 비추는 가느다란 플로어 램프" width="1672" height="941" loading="lazy">
-    <div class="hero-copy"><h2 id="night-title">하루가 끝나는 자리,<br>조금 낮은 빛.</h2><button class="outline-button" data-photo="night">저녁의 빛 살펴보기</button></div>
-  </section>
-  <section class="rooms-section" id="rooms" aria-labelledby="rooms-title">
-    <div class="intro"><h2 id="rooms-title">당신의 공간에 놓아 보세요.</h2><p>한 끼를 나누는 식탁, 잠들기 전의 침실, 책을 읽는 거실.<br class="desktop-break"> 익숙한 공간에서 조명이 놓일 자리와 빛이 머무는 모습을 살펴봅니다.</p></div>
-    <div class="room-grid">
-      <article><button data-photo="dining"><img src="assets/dining-light-v20.webp" alt="목재 식탁 위에 검정 펜던트 조명이 놓인 주거 공간" width="1536" height="1024" loading="lazy"><span class="card-title" role="heading" aria-level="3">식탁의 빛</span><span>공간 살펴보기</span></button></article>
-      <article><button data-photo="bedroom"><img src="assets/bedroom-light-v20.webp" alt="침대 옆 협탁과 녹색 조명이 있는 차분한 침실" width="1536" height="1024" loading="lazy"><span class="card-title" role="heading" aria-level="3">침실의 빛</span><span>공간 살펴보기</span></button></article>
-      <article><button data-photo="living"><img src="assets/living-light-v20.webp" alt="밝은 창과 의자 옆에 플로어 조명이 있는 거실" width="1536" height="1024" loading="lazy"><span class="card-title" role="heading" aria-level="3">거실의 빛</span><span>공간 살펴보기</span></button></article>
+
+  <section class="sw-form" id="form" aria-labelledby="form-title">
+    <figure class="sw-form-photo"><img src="assets/making-v57.webp" width="1672" height="941" alt="유리 조명 부품의 형태를 살펴보는 작업 장면을 담은 흑백 연출 사진" loading="lazy" data-zoom></figure>
+    <div class="sw-form-copy">
+      <p class="sw-eyebrow up">03 <i></i> 빛과 형태</p>
+      <h2 id="form-title" class="sw-h2 up">빛을 담는 형태를<br>살펴봅니다.</h2>
+      <ul class="sw-pairs">
+        <li class="up"><span>유리</span><i>와</i><span>금속</span></li>
+        <li class="up"><span>곡선</span><i>과</i><span>직선</span></li>
+        <li class="up"><span>낮</span><i>과</i><span>저녁</span></li>
+      </ul>
+      <p class="sw-small up">빛을 담는 재료와 형태에서 선택의 단서를 찾습니다.</p>
     </div>
   </section>
-  <section class="brand-intro" id="about"><div class="intro"><h2>빛과 함께 보는 형태.</h2><p>스위치조명은 기구와 공간을 함께 바라봅니다.<br class="desktop-break"> 유리와 금속, 곡선과 직선. 빛을 담는 재료와 형태에서 선택의 단서를 찾습니다.</p></div></section>
-  <section class="photo-hero making-hero" id="making" aria-labelledby="making-title">
-    <img src="assets/making-v57.webp" alt="유리 조명 부품의 형태를 살펴보는 작업 장면을 담은 흑백 연출 사진" width="1672" height="941" loading="lazy">
-    <div class="hero-copy"><h2 id="making-title">빛을 담는 형태를<br>살펴봅니다.</h2><button class="outline-button" data-photo="making">기구를 보는 기준</button></div>
+
+  <section class="sw-start" aria-labelledby="start-title">
+    <h2 id="start-title" class="sw-eyebrow up">조명을 고르는 다른 시작점</h2>
+    <p class="sw-start-text up"><a href="#types">책상 위의 빛</a>, <a href="#rooms">식탁 위의 빛</a>, <a href="#types">벽을 비추는 빛</a>, <a href="#types">의자 옆의 빛</a>, <a href="#rooms">잠들기 전의 빛</a>, <a href="#rooms">생활 속의 빛</a>.</p>
   </section>
-  <section class="families" aria-labelledby="families-title"><h2 id="families-title">조명을 고르는 다른 시작점.</h2><p class="family-links"><span class="family-item"><button data-category="table">책상 위의 빛</button><span>,</span></span> <span class="family-item"><button data-category="pendant">식탁 위의 빛</button><span>,</span></span> <span class="family-item"><button data-category="wall">벽을 비추는 빛</button><span>,</span></span> <span class="family-item"><button data-category="floor">의자 옆의 빛</button><span>,</span></span> <span class="family-item"><button data-category="small">잠들기 전의 빛</button><span>,</span></span> <span class="family-item"><a href="#rooms">생활 속의 빛</a><span>.</span></span></p><a class="outline-button" href="#categories">모든 조명 종류 보기</a></section>
-  <section class="consult-section" id="consult"><h2>빛이 필요한 자리를 함께 생각해요.</h2><p>공간의 사진과 쓰는 시간, 지금 불편한 점에서 시작합니다.</p><button class="outline-button" data-guide="consult">상담 준비하기</button></section>
+
+  <section class="sw-consult" id="consult" aria-labelledby="consult-title">
+    <div class="sw-consult-copy">
+      <p class="sw-eyebrow up">04 <i></i> 상담 안내</p>
+      <h2 id="consult-title" class="sw-h2 up">빛이 필요한 자리를<br>함께 생각해요.</h2>
+      <p class="sw-consult-lead up">공간의 사진과 쓰는 시간, 지금 불편한 점에서 시작합니다.</p>
+      <button class="sw-btn up" type="button" data-open>상담 준비하기</button>
+    </div>
+    <ul class="sw-checks">
+      <li class="up"><img src="assets/ui57/lightbulb.svg" width="24" height="24" alt=""><b>빛의 방향 확인</b><span>어디를 비추고 싶은지</span></li>
+      <li class="up"><img src="assets/ui57/sun.svg" width="24" height="24" alt=""><b>낮과 저녁 비교</b><span>창으로 드는 빛과 함께</span></li>
+      <li class="up"><img src="assets/ui57/plug.svg" width="24" height="24" alt=""><b>전원과 스위치 위치</b><span>콘센트와 배선의 자리</span></li>
+      <li class="up"><img src="assets/ui57/ruler.svg" width="24" height="24" alt=""><b>설치할 자리 확인</b><span>천장 높이와 벽의 폭</span></li>
+    </ul>
+  </section>
 </main>
-<footer class="site-footer">
-  <div class="footer-benefits"><p><img src="assets/ui57/lightbulb.svg" alt="" width="25" height="25">빛의 방향 확인</p><p><img src="assets/ui57/sun.svg" alt="" width="25" height="25">낮과 저녁 비교</p><p><img src="assets/ui57/plug.svg" alt="" width="25" height="25">전원과 스위치 위치</p><p><img src="assets/ui57/ruler.svg" alt="" width="25" height="25">설치할 자리 확인</p></div>
-  <div class="footer-main"><section class="footer-column"><h2 class="footer-title">조명</h2><div class="footer-links"><button data-category="table">테이블</button><button data-category="pendant">펜던트</button><button data-category="wall">벽</button><button data-category="floor">플로어</button></div></section><section class="footer-column"><h2 class="footer-title">공간</h2><div class="footer-links"><a href="#rooms">공간별 조명</a><a href="#portable">작은 빛</a><a href="#night">저녁의 빛</a><a href="#making">기구의 형태</a></div></section><section class="footer-column"><h2 class="footer-title">안내</h2><div class="footer-links"><a href="#about">스위치조명</a><button data-guide="consult">상담 준비</button><button data-guide="saved">선택 기준</button><a href="../#brands">포트폴리오 목록</a></div></section><a href="#top" class="footer-wordmark" aria-label="스위치조명, 맨 위로">스위치조명</a></div>
-  <div class="footer-bottom"><p>스위치조명은 브랜드 시안입니다. 사진과 기구는 연출 및 참고 예시이며 실제 판매 상품이나 시공 실적을 나타내지 않습니다. 상담은 외부 전송 없는 시연입니다.</p><span>© 2026 SWITCH</span><a href="#top">맨 위로</a></div>
+
+<footer class="sw-footer">
+  <p class="sw-giant" aria-hidden="true">SWITCH</p>
+  <div class="sw-foot-row">
+    <p><b>스위치조명</b><br>테이블, 펜던트, 벽, 플로어<br>공간별 조명, 저녁의 빛</p>
+    <p>스위치조명은 브랜드 시안입니다. 사진과 기구는 연출 및 참고 예시이며 실제 판매 상품이나 시공 실적을 나타내지 않습니다. 상담은 외부 전송 없는 시연입니다.</p>
+    <p>© 2026 SWITCH<br><a href="#top">맨 위로</a></p>
+  </div>
 </footer>
-<dialog id="nav-dialog" class="nav-dialog" aria-labelledby="nav-title"><div class="nav-top"><button class="icon-button nav-back" aria-label="주 메뉴로 돌아가기"><img src="assets/ui57/chevron-left.svg" alt="" width="24" height="24"></button><h2 id="nav-title">메뉴</h2><button class="icon-button close-dialog" aria-label="메뉴 닫기"><img src="assets/ui57/x.svg" alt="" width="24" height="24"></button></div><nav class="nav-content" aria-label="전체 메뉴"></nav></dialog>
-<dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title"><div class="search-top"><h2 id="search-title">조명 검색</h2><button class="icon-button close-dialog" aria-label="검색 닫기"><img src="assets/ui57/x.svg" alt="" width="24" height="24"></button></div><form id="search-form" role="search"><label class="sr-only" for="search-input">조명 종류나 공간 검색</label><input id="search-input" type="search" autocomplete="off" placeholder="조명 종류나 공간을 검색해 보세요"><button class="icon-button" aria-label="검색하기"><img src="assets/ui57/search.svg" alt="" width="24" height="24"></button></form><div id="search-results" aria-live="polite"></div></dialog>
-<dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title"><div class="detail-toolbar"><span>스위치조명</span><button class="icon-button close-dialog" aria-label="안내 닫기"><img src="assets/ui57/x.svg" alt="" width="24" height="24"></button></div><div class="detail-content"><div class="detail-media"><img id="detail-image" src="assets/table-v57.webp" alt="" width="1024" height="1536"></div><div class="detail-copy"><p class="detail-eyebrow">SWITCH LIGHTING</p><h2 id="detail-title">조명 안내</h2><p id="detail-description"></p><ul id="detail-list"></ul><p class="detail-note">시안의 선택 안내입니다. 실제 밝기와 설치 가능 여부는 제품 사양과 현장 조건으로 확인해야 합니다.</p><button class="outline-button" id="detail-consult">상담 준비 보기</button></div></div></dialog>
-</body></html>
+
+<dialog class="sw-dialog" id="sw-dialog" aria-labelledby="sw-dialog-title">
+  <form method="dialog">
+    <img src="assets/table-v57.webp" width="971" height="1619" alt="" loading="lazy">
+    <div>
+      <p class="sw-eyebrow">SWITCH LIGHTING <i></i> 조명 안내</p>
+      <h2 id="sw-dialog-title">공간 사진 한 장과<br>쓰는 시간을 적어 주세요.</h2>
+      <p>빛의 방향, 낮과 저녁의 차이, 전원과 스위치 위치, 설치할 자리를 함께 확인합니다.</p>
+      <p class="sw-small">시안의 선택 안내입니다. 실제 밝기와 설치 가능 여부는 제품 사양과 현장 조건으로 확인해야 합니다. 상담은 접수되지 않습니다.</p>
+      <button class="sw-btn" value="close">닫기</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
