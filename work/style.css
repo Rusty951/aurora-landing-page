@@ -312,3 +312,23 @@ body.work-image-open { overflow:hidden; }
 
 /* Narrative portfolio text follows the journal's editorial reading face. */
 .work-detail-lead > p,.work-detail-caption > p:last-child,.work-direction > div > p { font-family:var(--ko-reading); font-weight:400; }
+/* 브랜드 사례: 목록 맨 위에 한 브랜드를 끝까지 만든 세 사례. */
+.work-cases { padding:0 var(--gutter) 72px; }
+.work-cases-lead { margin:-10px 0 22px; font-size:15px; line-height:1.7; color:var(--muted); word-break:keep-all; }
+.work-cases-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin:0; padding:0; list-style:none; }
+.work-case a { display:block; color:inherit; text-decoration:none; }
+.work-case-image { display:block; aspect-ratio:4/5; border-radius:14px; overflow:hidden; background:#15161c; }
+.work-case-image img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.work-case a:hover .work-case-image img,.work-case a:focus-visible .work-case-image img { transform:scale(1.04); }
+.work-case a:focus-visible { outline:2px solid #e9e2f4; outline-offset:4px; border-radius:14px; }
+.work-case-title { display:flex; align-items:baseline; gap:10px; padding:16px 2px 4px; }
+.work-case-title b { font-size:18px; font-weight:600; letter-spacing:.08em; }
+.work-case-title small { font-size:14px; color:var(--muted); }
+.work-case-title>span { margin-left:auto; }
+.work-case-steps { display:block; padding:0 2px; font-size:14px; line-height:1.6; color:var(--muted); word-break:keep-all; }
+@media (max-width: 900px) {
+ .work-cases { padding-bottom:56px; }
+ .work-cases-grid { grid-template-columns:1fr; gap:32px; }
+ .work-case-image { aspect-ratio:16/10; }
+ .work-case-steps { font-size:15px; }
+}

@@ -173,7 +173,7 @@ const services = [...document.querySelectorAll(".v2-service")];
 
 // 모바일에서 작업과 띠를 보는 동안 하단 문의 버튼이 이미지를 가리지 않게 한다.
 // 떠 있는 문의 버튼은 작업 이미지와 문의 띠를 가리지 않는다. 이 구간들은 끝에 자기 문의 띠가 있다.
-const guarded = [".v2-works", ".v2-sites", ".v2-recent"].map((selector) => document.querySelector(selector)).filter(Boolean);
+const guarded = [".v2-works", ".v2-cases", ".v2-sites", ".v2-recent"].map((selector) => document.querySelector(selector)).filter(Boolean);
 const guardState = new Map();
 const guardObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => guardState.set(entry.target, entry.isIntersecting));
