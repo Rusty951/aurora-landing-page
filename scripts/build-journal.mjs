@@ -23,10 +23,10 @@ function connectPage(html, current) {
   html = html.replace(/\/rebrand\/style\.css\?v=(?:4[6789]|5[012345])/g, '/rebrand/style.css?v=56')
     .replace('/rebrand/fonts.css?v=1', '/rebrand/fonts.css?v=2')
     .replace('/work/style.css?v=24', '/work/style.css?v=25')
-    .replace(/\/journal\/journal\.css\?v=[1-8]/g, '/journal/journal.css?v=9');
+    .replace(/\/journal\/journal\.css\?v=\d+/g, '/journal/journal.css?v=10');
   html = html.replace(/href="\/?#atelier">작업과 선택<\/a>/g, 'href="/journal">브랜드 노트</a>');
   html = html.replace(/<body class="([^"]+)"/, (_, classes) => `<body class="${classes.replace(/\s*journal-connected/g, '')} journal-connected"`);
-  if (!html.includes('href="/journal/journal.css')) html = html.replace('</head>', '<link rel="stylesheet" href="/journal/journal.css?v=9">\n</head>');
+  if (!html.includes('href="/journal/journal.css')) html = html.replace('</head>', '<link rel="stylesheet" href="/journal/journal.css?v=10">\n</head>');
   html = html.replace(/<nav class="journal-mobile-nav".*?<\/nav>/gs, '');
   return html.replace('</header>', mobileNav(current)+'</header>');
 }
@@ -37,7 +37,7 @@ const header = connectPage(shell.match(/<header\b.*?<\/header>/s)[0].replace('hr
 const footer = shell.match(/<footer\b.*?<\/footer>/s)[0].replace(/<aside class="site-notice"[\s\S]*?<\/aside>/, '');
 const sharedHead = shell.match(/<link rel="icon"[\s\S]*?<meta property="og:type"/)[0].replace(/<meta property="og:type"$/, '')
   + shell.match(/<link rel="preconnect"[\s\S]*?<script src="\/work\/work\.js/)[0].replace(/<script src="\/work\/work\.js$/, '')
-  + '<link rel="stylesheet" href="/journal/journal.css?v=9">';
+  + '<link rel="stylesheet" href="/journal/journal.css?v=10">';
 function page(pageTitle, description, main, after='', editorialNote='', route='/journal', image=defaultShareImage) {
   const canonical = 'https://www.aurorasound.kr'+route;
   const social = `<link rel="canonical" href="${canonical}"><meta property="og:type" content="${editorialNote?'article':'website'}"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="오로라의소리"><meta property="og:title" content="${escape(pageTitle)} | 오로라의소리"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="https://www.aurorasound.kr${escape(image)}"><meta name="twitter:card" content="summary_large_image">`;

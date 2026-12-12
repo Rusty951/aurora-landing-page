@@ -1596,3 +1596,20 @@
 .journal-home .journal-card:first-child .journal-card-image:focus-visible img {
   filter: none;
 }
+
+/* 12차 검수 값: 최근 작업 첫 줄 사진과 이름을 첫 화면 안에, 모바일 제목 오른쪽 16px. */
+@media (min-width: 901px) {
+  .v2-recent-head .v2-head-sub {
+    margin-top: 24px;
+    padding-top: 20px;
+  }
+  .v2-recent-head {
+    padding-bottom: 28px;
+  }
+}
+@media (max-width: 900px) {
+  .v2-recent-head .v2-title {
+    font-size: 20.1vw;
+    margin-left: -9px;
+  }
+}
