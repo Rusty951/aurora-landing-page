@@ -408,6 +408,21 @@
       "permanent": true
     },
     {
+      "source": "/youtube",
+      "destination": "/?utm_source=youtube&utm_medium=social&utm_campaign=profile",
+      "permanent": false
+    },
+    {
+      "source": "/brunch",
+      "destination": "/?utm_source=brunch&utm_medium=social&utm_campaign=profile",
+      "permanent": false
+    },
+    {
+      "source": "/facebook",
+      "destination": "/?utm_source=facebook&utm_medium=social&utm_campaign=profile",
+      "permanent": false
+    },
+    {
       "source": "/redesign-v2",
       "destination": "/",
       "permanent": false

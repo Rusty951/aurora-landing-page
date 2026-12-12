@@ -4,7 +4,7 @@
 
 ## 문서와 경로
 
-index.html은 홈과 /interview의 공통 문서다. vercel.json이 광고 경로, /work 목록과 각 상세 및 여덟 데모 경로를 연결한다. 이전 /rebrand 주소는 현재 홈으로 정규화되며 별도 비교 페이지를 제공하지 않는다. 개인정보 처리방침과 이용약관, robots.txt와 sitemap.xml, 공식 소셜 주소 및 인증 값을 보존한다.
+index.html은 홈과 /interview의 공통 문서다. vercel.json이 광고 경로, /work 목록과 각 상세 및 여덟 데모 경로를 연결한다. 이전 /rebrand 주소는 현재 홈으로 정규화되며 별도 비교 페이지를 제공하지 않는다. 채널 프로필에 적는 짧은 주소 /youtube, /brunch, /facebook은 해당 채널의 UTM(utm_medium=social, utm_campaign=profile)을 붙여 홈으로 임시 리디렉션한다. 개인정보 처리방침과 이용약관, robots.txt와 sitemap.xml, 공식 소셜 주소 및 인증 값을 보존한다.
 
 공통 서체 CSS는 문서마다 한 번 불러온다. 홈에는 기본 스타일과 `rebrand/v2.css`, `rebrand/v2.js`를 함께 적용한다. 캐시 번호는 실제 HTML을 기준으로 관리하며 변경한 공개 파일의 모든 참조를 함께 확인한다.
 
