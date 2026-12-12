@@ -212,4 +212,18 @@
       if (eventNames[trackType]) gaTrack(eventNames[trackType], params);
     });
   })();
+
+  /* FAQ 질문을 처음 펼칠 때 질문마다 한 번만 기록한다. toggle은 버블링하지 않아 캡처로 받는다. */
+  (function trackFaqOpen() {
+    var sent = [];
+    document.addEventListener('toggle', function (event) {
+      var detail = event.target;
+      if (!detail || !detail.open || !detail.closest || !detail.closest('.home-faq')) return;
+      var question = detail.querySelector('.home-faq-question');
+      var text = question ? question.textContent.trim().slice(0, 100) : '';
+      if (sent.indexOf(text) !== -1) return;
+      sent.push(text);
+      gaTrack('open_faq', { faq_question: text });
+    }, true);
+  })();
 })();

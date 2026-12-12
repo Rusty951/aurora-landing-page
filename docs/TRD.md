@@ -34,7 +34,7 @@ index.html은 홈과 /interview의 공통 문서다. vercel.json이 광고 경�
 
 GA4와 Meta는 운영 호스트에서만 실행한다. localhost, Tailscale와 Vercel Preview는 수집 대상이 아니다. Meta PageView는 운영 /interview에서 한 번만 전송된다. 카카오 외부 클릭 Contact는 실제 문의 Lead와 구분한다. HTML data-track, CTA ID와 위치 및 primary 속성, UTM과 최초 유입 맥락을 유지한다. 운영 포트폴리오와 브랜드 노트의 목록 및 상세는 공통 analytics.js로 페이지 조회를 측정한다. 샘플 데모는 별도다. 상담 안내 링크와 고정 문의 버튼은 click_contact_guide, 폼 옆 카카오 외부 이동은 click_kakao_openchat, 폼 접수는 submit_inquiry로 기록한다. GA4의 페이지 경로로 클릭 위치를 구분한다.
 
-자연 유입은 GA4 세션 소스/매체와 세션 수동 광고 콘텐츠로 비교한다.
+자연 유입은 GA4 세션 소스/매체와 세션 수동 광고 콘텐츠로 비교한다. 홈 FAQ는 질문을 처음 펼칠 때 `open_faq`를 질문마다 한 번 보내고 `faq_question`에 질문 문장을 담는다. GA4에는 `submit_inquiry`가 주요 이벤트로, `inquiry_type`, `cta_location`, `faq_question`이 이벤트 범위 맞춤 측정기준으로 등록되어 있다(2026-12-13).
 프로필 링크는 스레드 `threads / social`, 인스타그램 `ig / social`로 두고 두 채널 모두 `utm_content=link_in_bio`를 쓴다.
 별도 기획이 없으면 `utm_campaign`을 생략한다. 분석 시 캠페인명이 비었다는 이유로 방문을 제외하지 않는다.
 `codex_audit / qa`는 점검용으로 따로 본다. 내부 링크에 UTM을 다시 붙이지 않는다.
