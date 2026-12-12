@@ -23,10 +23,10 @@ function connectPage(html, current) {
   html = html.replace(/\/rebrand\/style\.css\?v=(?:4[6789]|5[012345])/g, '/rebrand/style.css?v=56')
     .replace('/rebrand/fonts.css?v=1', '/rebrand/fonts.css?v=2')
     .replace('/work/style.css?v=24', '/work/style.css?v=25')
-    .replace(/\/journal\/journal\.css\?v=[1234567]/g, '/journal/journal.css?v=8');
+    .replace(/\/journal\/journal\.css\?v=[1-8]/g, '/journal/journal.css?v=9');
   html = html.replace(/href="\/?#atelier">작업과 선택<\/a>/g, 'href="/journal">브랜드 노트</a>');
   html = html.replace(/<body class="([^"]+)"/, (_, classes) => `<body class="${classes.replace(/\s*journal-connected/g, '')} journal-connected"`);
-  if (!html.includes('href="/journal/journal.css')) html = html.replace('</head>', '<link rel="stylesheet" href="/journal/journal.css?v=8">\n</head>');
+  if (!html.includes('href="/journal/journal.css')) html = html.replace('</head>', '<link rel="stylesheet" href="/journal/journal.css?v=9">\n</head>');
   html = html.replace(/<nav class="journal-mobile-nav".*?<\/nav>/gs, '');
   return html.replace('</header>', mobileNav(current)+'</header>');
 }
@@ -37,15 +37,18 @@ const header = connectPage(shell.match(/<header\b.*?<\/header>/s)[0].replace('hr
 const footer = shell.match(/<footer\b.*?<\/footer>/s)[0].replace(/<aside class="site-notice"[\s\S]*?<\/aside>/, '');
 const sharedHead = shell.match(/<link rel="icon"[\s\S]*?<meta property="og:type"/)[0].replace(/<meta property="og:type"$/, '')
   + shell.match(/<link rel="preconnect"[\s\S]*?<script src="\/work\/work\.js/)[0].replace(/<script src="\/work\/work\.js$/, '')
-  + '<link rel="stylesheet" href="/journal/journal.css?v=8">';
+  + '<link rel="stylesheet" href="/journal/journal.css?v=9">';
 function page(pageTitle, description, main, after='', editorialNote='', route='/journal', image=defaultShareImage) {
   const canonical = 'https://www.aurorasound.kr'+route;
   const social = `<link rel="canonical" href="${canonical}"><meta property="og:type" content="${editorialNote?'article':'website'}"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="오로라의소리"><meta property="og:title" content="${escape(pageTitle)} | 오로라의소리"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="https://www.aurorasound.kr${escape(image)}"><meta name="twitter:card" content="summary_large_image">`;
   const pageFooter = editorialNote ? footer.replace('<div class="work-footer-meta">', `<aside class="journal-editorial-note" aria-label="편집 안내"><p>${escape(editorialNote)}</p></aside><div class="work-footer-meta">`) : footer;
   return `<!doctype html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${escape(pageTitle)} | 오로라의소리</title><meta name="description" content="${escape(description)}"><meta name="robots" content="index, follow">\n${sharedHead}${social}<script src="/analytics.js?v=9" defer></script></head>\n<body class="journal-page journal-connected"><a class="skip" href="#main">본문으로 바로가기</a>${header}<main id="main" tabindex="-1">${main}</main>${after}${pageFooter}</body></html>\n`;
 }
-function card(article, heading='h2') {
-  return `<article class="journal-card"><a class="journal-card-image" href="/journal/${escape(article.slug)}" aria-label="${escape(listTitle(article))}"><img src="${escape(article.hero)}" alt="${escape(article.heroAlt)}" width="1440" height="810" loading="lazy" decoding="async"></a>${meta(article)}<${heading}><a href="/journal/${escape(article.slug)}">${escape(listTitle(article))}</a></${heading}><p>${escape(article.summary)}</p>${link('/journal/'+article.slug,'글 읽기',listTitle(article))}</article>`;
+// The homepage may use its own cover (homeHero) so the three home cards keep one tone; the article keeps its hero.
+function card(article, heading='h2', onHome=false) {
+  const image = onHome && article.homeHero ? article.homeHero : article.hero;
+  const alt = onHome && article.homeHeroAlt ? article.homeHeroAlt : article.heroAlt;
+  return `<article class="journal-card"><a class="journal-card-image" href="/journal/${escape(article.slug)}" aria-label="${escape(listTitle(article))}"><img src="${escape(image)}" alt="${escape(alt)}" width="1440" height="810" loading="lazy" decoding="async"></a>${meta(article)}<${heading}><a href="/journal/${escape(article.slug)}">${escape(listTitle(article))}</a></${heading}><p>${escape(article.summary)}</p>${link('/journal/'+article.slug,'글 읽기',listTitle(article))}</article>`;
 }
 function consult(article) {
   return `<section class="journal-consult" aria-labelledby="journal-consult-title"><div class="journal-consult-inner"><div><span class="journal-kicker">WITH AURORA</span><h2 id="journal-consult-title">${escape(article.service)}</h2></div><div><p>${escape(article.serviceBody)}</p><a class="journal-consult-link" data-track="contact_guide" data-cta-location="journal_consult" href="/#contact">프로젝트 상담 안내 ${arrow}</a></div></div></section>`;
@@ -66,7 +69,7 @@ for (const article of articles) {
   write(`journal/${article.slug}/index.html`,page(title(article),article.summary,main,consult(article)+`<section class="journal-related" aria-labelledby="journal-related-title"><h2 id="journal-related-title">함께 읽으면 좋은 글</h2><div class="journal-grid">${related.map(a=>card(a,'h3')).join('')}</div></section>`, '편집 안내: 이 글에 등장하는 업체는 설명을 위해 오로라가 만든 시안 속 업체입니다. 오로라의 자체 제작 디자인을 참고했으며 실제 고객의 성과 사례를 뜻하지 않습니다.', '/journal/'+article.slug, article.hero));
 }
 const homeKicker = (read('index.html').match(/<p class="journal-kicker">([^<]+)<\/p>/)||[])[1] || '02 / BRAND NOTES';
-const homeBlock = `<section class="journal-home" id="journal" aria-labelledby="journal-home-title"><p class="journal-kicker">${homeKicker}</p><div class="journal-masthead"><h2 id="journal-home-title" lang="en">Brand <em>notes.</em></h2><a class="section-view-button" href="/journal">브랜드 노트 전체 보기</a></div><div class="journal-grid">${articles.map(a=>card(a,'h3')).join('')}</div></section>`;
+const homeBlock = `<section class="journal-home" id="journal" aria-labelledby="journal-home-title"><p class="journal-kicker">${homeKicker}</p><div class="journal-masthead"><h2 id="journal-home-title" lang="en">Brand <em>notes.</em></h2><a class="section-view-button" href="/journal">브랜드 노트 전체 보기</a></div><div class="journal-grid">${articles.map(a=>card(a,'h3',true)).join('')}</div></section>`;
 const homeStart = '<!-- JOURNAL HOME START -->';
 const homeEnd = '<!-- JOURNAL HOME END -->';
 let home = connectPage(read('index.html'),'home');

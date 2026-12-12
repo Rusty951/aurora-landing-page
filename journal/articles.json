@@ -8,6 +8,8 @@
     "created": "2026-10-11",
     "hero": "/work/demos/13-chaon-law/assets/hero-sky-v58.webp",
     "heroAlt": "하늘 아래 건물이 놓인 법률사무소 서안의 콘셉트 이미지",
+    "homeHero": "/work/demos/13-chaon-law/assets/meeting-room-v58.webp",
+    "homeHeroAlt": "창이 넓은 상담실에 긴 테이블이 놓인 법률사무소 서안 시안의 공간 이미지",
     "heroCaption": "법률사무소 서안 홈페이지를 위한 콘셉트 이미지.",
     "lead": "상담을 받으려는 사람에게는 회사의 전문성만큼이나 ‘내 상황을 어디서부터 말해야 하지?’라는 질문이 남습니다. 홈페이지가 그 질문을 다뤄야 하는 이유를 살펴봅니다.",
     "sections": [
@@ -98,6 +100,8 @@
     "created": "2026-10-11",
     "hero": "/work/assets/web-haebit.webp",
     "heroAlt": "스위치조명 홈페이지의 조명과 공간 소개 화면",
+    "homeHero": "/work/demos/05-haebit-light/assets/night-v57.webp",
+    "homeHeroAlt": "어두운 거실에 스탠드 조명이 켜진 스위치조명 시안의 공간 이미지",
     "heroCaption": "스위치조명 홈페이지 디자인의 첫 화면.",
     "lead": "조명이나 공간의 사진을 보고 관심을 가진 사람도 자신의 공간에 적용할 수 있는지는 판단하기 어렵습니다. 사진 다음의 안내를 설계해야 하는 이유입니다.",
     "sections": [

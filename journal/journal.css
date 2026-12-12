@@ -171,3 +171,9 @@
  .journal-masthead .brand-notes-title { font-size:44px; }
  .journal-connected .header .journal-mobile-nav { gap:12px; }
 }
+
+/* 모바일 메뉴 간격: 짧은 「홈」이 44px 칸을 차지해 생기던 빈칸을 없앤다. 누르는 영역은 투명한 덧칸으로 유지한다. */
+@media(max-width:900px) {
+ .journal-connected .journal-mobile-nav a:first-child { position:relative; min-width:0; }
+ .journal-connected .journal-mobile-nav a:first-child::before { content:""; position:absolute; top:0; bottom:0; left:-16px; right:-12px; }
+}

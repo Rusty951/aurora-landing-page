@@ -1574,3 +1574,25 @@
     margin-left: -8px;
   }
 }
+
+/* 다시 보기 1: 작업 세 구간의 제목을 같은 90% 폭으로, 브랜드 노트 첫 표지의 밝기를 옆 두 장에 맞춘다. */
+@media (min-width: 901px) {
+  .v2-recent-head .v2-title {
+    font-size: clamp(96px, 20.05vw, 304px);
+    margin-left: -0.07em;
+  }
+}
+@media (max-width: 900px) {
+  .v2-recent-head .v2-title {
+    font-size: 20.2vw;
+    margin-left: -8px;
+  }
+}
+.journal-home .journal-card:first-child .journal-card-image img {
+  filter: saturate(0.9) brightness(0.58);
+  transition: transform 0.5s, filter 0.5s;
+}
+.journal-home .journal-card:first-child .journal-card-image:hover img,
+.journal-home .journal-card:first-child .journal-card-image:focus-visible img {
+  filter: none;
+}
