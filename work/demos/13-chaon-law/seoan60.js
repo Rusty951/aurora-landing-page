@@ -27,6 +27,13 @@
   }));
 
   // 상담 양식 시연: 화면 안에서만 확인한다.
+  $$('[data-prepare]').forEach(link => link.addEventListener('click', () => {
+    const choice = $$('input[name="area"]').find(input => input.value === link.dataset.prepare);
+    if (!choice) return;
+    choice.checked = true;
+    choice.dispatchEvent(new Event('change', { bubbles:true }));
+    $('#apply-title').focus({ preventScroll:true });
+  }));
   const form = $('[data-form]'), dialog = $('#sa-dialog'), err = $('.sa-error', form), sum = $('[data-summary]', dialog);
   form.addEventListener('submit', e => {
     e.preventDefault();
@@ -46,6 +53,19 @@
     if (dialog.returnValue === 'clear') { form.reset(); $$('[aria-invalid]', form).forEach(el => el.removeAttribute('aria-invalid')); }
     form.querySelector('button[type=submit]').focus();
   });
+
+  $$('[data-file-page]').forEach(button => button.addEventListener('click', () => {
+    const page = Number(button.dataset.filePage);
+    const target = sheets[page];
+    target.focus({ preventScroll:true });
+    if (reduce || getComputedStyle(target).position !== 'absolute') {
+      target.scrollIntoView({ block:'center', behavior:'instant' });
+      return;
+    }
+    const rect = file.getBoundingClientRect();
+    const offset = (rect.height - innerHeight) * ((page + .72) / 4.4);
+    window.scrollTo({top:rect.top + scrollY + offset, behavior:'instant'});
+  }));
 
   const header = $('[data-header]'), file = $('[data-file]'), sheets = $$('[data-sheet]'), steps = $$('[data-fstep]');
   const seal = $('.sa-seal'), grow = $('[data-grow]'), para = $('[data-parallax]');

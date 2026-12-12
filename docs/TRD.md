@@ -10,7 +10,7 @@ index.html은 홈과 /interview의 공통 문서다. vercel.json이 광고 경�
 
 ## 서체와 실크
 
-홈페이지와 /interview의 문서 제목, OG 및 Twitter 제목은 대표가 승인한 "오로라의소리 | 브랜드의 방향을 정하고, 실행까지 함께합니다"로 맞춘다. OG 및 Twitter 이미지는 https://www.aurorasound.kr/assets/aurora-og-20261211.png 하나를 사용한다. PNG 1200×630, MIME 유형과 대체 설명을 HTML head에서 제공한다. 이전 /assets/aurora-og.png 요청은 같은 새 파일로 rewrite해 기존 주소의 접근을 유지한다. 브랜드 노트 목록의 기본 공유 이미지는 홈페이지 OG에서 가져오며 글별 대표 이미지는 유지한다. HTML 변경과 이미지 주소 변경만으로 외부 플랫폼의 기존 캐시 갱신 완료를 주장하지 않으며 실제 작성 화면에서 확인한다.
+홈페이지와 /interview의 문서 제목, OG 및 Twitter 제목은 대표가 승인한 "오로라의소리 | 브랜드의 방향을 정하고, 실행까지 함께합니다"로 맞춘다. OG 및 Twitter 이미지는 https://www.aurorasound.kr/assets/aurora-og-20261212.png 하나를 사용한다. PNG 1200×630, MIME 유형과 대체 설명을 HTML head에서 제공한다. 이전 /assets/aurora-og.png 요청은 같은 새 파일로 rewrite해 기존 주소의 접근을 유지한다. 브랜드 노트 목록의 기본 공유 이미지는 홈페이지 OG에서 가져오며 글별 대표 이미지는 유지한다. HTML 변경과 이미지 주소 변경만으로 외부 플랫폼의 기존 캐시 갱신 완료를 주장하지 않으며 실제 작성 화면에서 확인한다.
 
 공통 --sans와 --serif 및 기존 직접 서체 선언을 보존한다. --ko-heading은 Arita Buri와 Asta Sans 대체 경로다. 선택한 한글 큰 제목과 FAQ 질문에 부리 600, FAQ 본문에 돋움 Medium 400을 적용한다. 공식 원본 WOFF 총 2,858,088바이트를 그대로 배포하며 변환, 서브셋 및 글자 수정은 하지 않는다. 원본과 출처 고지는 rebrand/assets/fonts에 있다. 기존 hero의 y 보정 파일과 unicode-range를 유지한다.
 
@@ -33,6 +33,18 @@ index.html은 홈과 /interview의 공통 문서다. vercel.json이 광고 경�
 ## 분석 경계
 
 GA4와 Meta는 운영 호스트에서만 실행한다. localhost, Tailscale와 Vercel Preview는 수집 대상이 아니다. Meta PageView는 운영 /interview에서 한 번만 전송된다. 카카오 외부 클릭 Contact는 실제 문의 Lead와 구분한다. HTML data-track, CTA ID와 위치 및 primary 속성, UTM과 최초 유입 맥락을 유지한다. 운영 포트폴리오와 브랜드 노트의 목록 및 상세는 공통 analytics.js로 페이지 조회를 측정한다. 샘플 데모는 별도다. 상담 안내 링크와 고정 문의 버튼은 click_contact_guide, 폼 옆 카카오 외부 이동은 click_kakao_openchat, 폼 접수는 submit_inquiry로 기록한다. GA4의 페이지 경로로 클릭 위치를 구분한다.
+
+자연 유입은 GA4 세션 소스/매체와 세션 수동 광고 콘텐츠로 비교한다.
+프로필 링크는 스레드 `threads / social`, 인스타그램 `ig / social`로 두고 두 채널 모두 `utm_content=link_in_bio`를 쓴다.
+별도 기획이 없으면 `utm_campaign`을 생략한다. 분석 시 캠페인명이 비었다는 이유로 방문을 제외하지 않는다.
+`codex_audit / qa`는 점검용으로 따로 본다. 내부 링크에 UTM을 다시 붙이지 않는다.
+
+측정 스크립트는 첫 URL에서 허용한 경로와 매개변수를 읽고 같은 문서에서 한 번만 초기화한다.
+문의 메일의 30일 최초 유입 기록은 GA4의 세션 귀속을 덮어쓰지 않는다.
+`landing_type`은 현재 페이지 유형이며 실제 광고 여부를 판별하는 필드가 아니다.
+`button_id`는 버튼 ID를 우선하며 공통 링크는 위치별 ID로 보완한다.
+폼의 정상 응답만 `submit_inquiry`로 기록하고 검증 실패, 자동 입력과 중복 전송은 제외한다.
+변경 검증은 `node scripts/check-tracking.mjs`에서 외부 전송 없이 실행한다.
 
 ## 포트폴리오와 검사
 

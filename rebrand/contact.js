@@ -1,24 +1,32 @@
-// Shared by the homepage and portfolio; the HTML link remains the destination source.
-// Remember where a visitor first arrived for 30 days so the inquiry email can name it.
+// Keep the first visit for inquiry emails only. Never use it to set a GA4 campaign.
 (() => {
-  try {
+  const remember = () => {
+    const visit = window.auroraAttribution;
+    if (!visit) return;
     const key = 'aurora_first_touch_v1';
-    const stored = JSON.parse(window.localStorage.getItem(key) || 'null');
-    if (stored && Date.now() - Date.parse(stored.first_seen_at) < 30 * 24 * 60 * 60 * 1000) return;
-    const search = new URLSearchParams(window.location.search);
-    let referrer = document.referrer || '';
-    try { if (referrer && new URL(referrer).hostname === window.location.hostname) referrer = ''; } catch { referrer = ''; }
-    window.localStorage.setItem(key, JSON.stringify({
-      first_utm_source: search.get('utm_source') || '',
-      first_utm_medium: search.get('utm_medium') || '',
-      first_utm_campaign: search.get('utm_campaign') || '',
-      first_referrer: referrer,
-      first_landing_path: window.location.pathname,
+    let stored;
+    try {
+      stored = JSON.parse(window.localStorage.getItem(key) || 'null');
+    } catch {
+      // Invalid or unavailable storage must not block the contact controls.
+    }
+    const first = visit.cleanFirstTouch(stored) || {
+      first_utm_source: visit.utm.utm_source || '',
+      first_utm_medium: visit.utm.utm_medium || '',
+      first_utm_campaign: visit.utm.utm_campaign || '',
+      first_referrer: visit.externalReferrer,
+      first_landing_path: visit.path,
       first_seen_at: new Date().toISOString(),
-    }));
-  } catch {
-    /* Storage can be unavailable; the inquiry still works without it. */
-  }
+    };
+    try {
+      const value = JSON.stringify(first);
+      if (value !== JSON.stringify(stored)) window.localStorage.setItem(key, value);
+    } catch {
+      // The form still works when storage is disabled.
+    }
+  };
+  if (window.auroraAttribution) remember();
+  else document.addEventListener?.('DOMContentLoaded', remember, { once: true });
 })();
 (() => {
   const link = document.getElementById('floating-cta-btn');

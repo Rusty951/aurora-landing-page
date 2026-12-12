@@ -19,7 +19,7 @@ const mobileNav = current => `<nav class="journal-mobile-nav" aria-label="모바
 function connectPage(html, current) {
   html = html.replace(/저널/g, '브랜드 노트');
   html = html.replace(/(<a href="\/journal"[^>]*>브랜드 노트<\/a>)(\s*)(<a href="\/work"[^>]*>포트폴리오<\/a>)/g, '$3$2$1');
-  html = html.replace(/\/rebrand\/contact\.js\?v=[567]/g, '/rebrand/contact.js?v=8');
+  html = html.replace(/\/rebrand\/contact\.js\?v=\d+/g, '/rebrand/contact.js?v=11');
   html = html.replace(/\/rebrand\/style\.css\?v=(?:4[6789]|5[012345])/g, '/rebrand/style.css?v=56')
     .replace('/rebrand/fonts.css?v=1', '/rebrand/fonts.css?v=2')
     .replace('/work/style.css?v=24', '/work/style.css?v=25')
@@ -42,7 +42,7 @@ function page(pageTitle, description, main, after='', editorialNote='', route='/
   const canonical = 'https://www.aurorasound.kr'+route;
   const social = `<link rel="canonical" href="${canonical}"><meta property="og:type" content="${editorialNote?'article':'website'}"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="오로라의소리"><meta property="og:title" content="${escape(pageTitle)} | 오로라의소리"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="https://www.aurorasound.kr${escape(image)}"><meta name="twitter:card" content="summary_large_image">`;
   const pageFooter = editorialNote ? footer.replace('<div class="work-footer-meta">', `<aside class="journal-editorial-note" aria-label="편집 안내"><p>${escape(editorialNote)}</p></aside><div class="work-footer-meta">`) : footer;
-  return `<!doctype html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${escape(pageTitle)} | 오로라의소리</title><meta name="description" content="${escape(description)}"><meta name="robots" content="index, follow">\n${sharedHead}${social}<script src="/analytics.js?v=9" defer></script></head>\n<body class="journal-page journal-connected"><a class="skip" href="#main">본문으로 바로가기</a>${header}<main id="main" tabindex="-1">${main}</main>${after}${pageFooter}</body></html>\n`;
+  return `<!doctype html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${escape(pageTitle)} | 오로라의소리</title><meta name="description" content="${escape(description)}"><meta name="robots" content="index, follow">\n${sharedHead}${social}<script src="/analytics.js?v=10" defer></script></head>\n<body class="journal-page journal-connected"><a class="skip" href="#main">본문으로 바로가기</a>${header}<main id="main" tabindex="-1">${main}</main>${after}${pageFooter}</body></html>\n`;
 }
 // The homepage may use its own cover (homeHero) so the three home cards keep one tone; the article keeps its hero.
 function card(article, heading='h2', onHome=false) {

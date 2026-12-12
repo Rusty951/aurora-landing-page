@@ -19,7 +19,7 @@
 
   // 검색 명령
   const commands = [
-    { id: 'search', title: 'Quick Search', sub: 'Files, notes & everyday commands', ko: '검색 파일 찾기 문서', icon: 'magnifying-glass', text: '필요한 작업을 찾아 목록에서 선택해 보세요.', meta: 'Apps / Files / Commands' },
+    { id: 'search', title: 'Quick Search', sub: 'Files, notes & everyday commands', ko: '검색 파일 찾기 문서', icon: 'magnifying-glass', text: '필요한 작업을 찾아 목록에서 선택해 보세요.', meta: 'Apps / Files / Commands', go: 'search' },
     { id: 'notes', title: 'Quick Notes', sub: 'Capture a thought', ko: '메모 노트 작성 생각', icon: 'note-pencil', text: '떠오른 생각을 짧게 남겨보세요. 아래 메모 칸으로 이어집니다.', meta: 'Personal workspace', go: 'notes' },
     { id: 'focus', title: 'Focus Session', sub: 'A little room for deep work', ko: '집중 타이머 시간', icon: 'timer', text: '하나의 작업에 머무르는 시간을 만들어보세요.', meta: '25 minute session', go: 'focus' },
     { id: 'clipboard', title: 'Snippets', sub: 'Your everyday words', ko: '복사 클립보드 문장 텍스트', icon: 'clipboard-text', text: '자주 쓰는 문장을 가까이 두고 꺼내 쓰세요.', meta: 'Sample text / local preview', go: 'snippets' },
@@ -27,11 +27,33 @@
     { id: 'calendar', title: 'Weekly Planning', sub: 'Make space for the week', ko: '일정 달력 주간 계획', icon: 'calendar-blank', text: '이번 주에 집중할 일을 작게 나눠봅니다.', meta: 'Demo schedule / Personal' },
     { id: 'files', title: 'Recent Files', sub: 'Keep it within reach', ko: '최근 파일 자료 찾기', icon: 'folder-open', text: '자주 찾는 작업 자료를 한곳에서 살펴보세요.', meta: '3 example files' },
   ];
+  const samples = {
+    brief: ['봄 컬렉션 촬영', '목적　새 유리잔의 두께와 색을 담기', '장면　아침 식탁의 잔과 창가의 그림자', '다음 작업　배경 천 고르기'],
+    calendar: ['이번 주 작업', '월　촬영 구도 그리기', '수　자연광 테스트', '금　표지 사진 고르기'],
+    files: ['최근 파일', '01　유리잔 연출안.pdf', '02　창가의 그림자.jpg', '03　촬영 목록.txt']
+  };
   const launcher = $('#fk-launcher');
 
   function makePalette(root) {
     const input = $('[data-input]', root), list = $('[data-results]', root), preview = $('[data-preview]', root);
     let shown = commands, sel = 0;
+    function activate(command) {
+      if (!command) return;
+      if (command.go) {
+        if (command.go === 'search' && root.dataset.palette === 'inline') {
+          input.select();
+          return;
+        }
+        openTool(command.go);
+        return;
+      }
+      const lines = samples[command.id];
+      if (!lines) return;
+      preview.innerHTML = '<small>FORMKEY　/　시연 자료</small><h3>' + esc(lines[0]) + '</h3>' +
+        lines.slice(1).map(line => '<p class="fk-line">' + esc(line) + '</p>').join('') +
+        '<button class="fk-small-btn light" type="button" data-back>검색으로 돌아가기</button>';
+      $('[data-back]', preview).focus();
+    }
     const draw = () => {
       const q = input.value.trim().toLowerCase();
       shown = commands.filter(c => `${c.title} ${c.sub} ${c.ko}`.toLowerCase().includes(q));
@@ -45,18 +67,26 @@
     const show = () => {
       const c = shown[sel];
       if (!c) { preview.innerHTML = ''; return; }
-      preview.innerHTML = `<span class="pv-ic"><img src="assets/icons/${c.icon}.svg" alt=""></span><h3 lang="en">${esc(c.title)}</h3><p>${esc(c.text)}</p>${c.go ? `<button type="button" class="fk-small-btn light" data-open-tool="${c.go}">열기</button>` : ''}<p class="meta" lang="en">${esc(c.meta)}</p>`;
+      preview.innerHTML = `<span class="pv-ic"><img src="assets/icons/${c.icon}.svg" alt=""></span><h3 lang="en">${esc(c.title)}</h3><p>${esc(c.text)}</p>${c.go ? `<button type="button" class="fk-small-btn light" data-open-tool="${c.go}">열기</button>` : '<button type="button" class="fk-small-btn light" data-sample>예시 열기</button>'}<p class="meta" lang="en">${esc(c.meta)}</p>`;
       preview.classList.remove('pop'); void preview.offsetWidth; preview.classList.add('pop');
     };
     const move = d => { if (!shown.length) return; sel = (sel + d + shown.length) % shown.length; $$('.fk-opt', list).forEach((o, i) => o.setAttribute('aria-selected', String(i === sel))); input.setAttribute('aria-activedescendant', `${root.dataset.palette}-${shown[sel].id}`); $$('.fk-opt', list)[sel]?.scrollIntoView({ block: 'nearest' }); show(); };
     input.addEventListener('input', () => { sel = 0; draw(); });
     input.addEventListener('keydown', e => {
+      if (e.isComposing || e.keyCode === 229) return;
+      if (e.key === 'Escape' && launcher.open && launcher.contains(input)) {
+        e.preventDefault();
+        launcher.close();
+        return;
+      }
       if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
       if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
-      if (e.key === 'Enter') { e.preventDefault(); const c = shown[sel]; if (c?.go) openTool(c.go); }
+      if (e.key === 'Enter') { e.preventDefault(); activate(shown[sel]); }
     });
-    list.addEventListener('click', e => { const b = e.target.closest('.fk-opt'); if (!b) return; sel = +b.dataset.i; move(0); });
-    preview.addEventListener('click', e => { const b = e.target.closest('[data-open-tool]'); if (b) openTool(b.dataset.openTool); });
+    list.addEventListener('click', e => { const b = e.target.closest('.fk-opt'); if (!b) return; sel = +b.dataset.i; move(0);
+      if (matchMedia('(max-width: 760px)').matches) activate(shown[sel]); });
+    preview.addEventListener('click', e => { if (e.target.closest('[data-back]')) { show(); input.focus(); return; }
+      if (e.target.closest('[data-open-tool],[data-sample]')) activate(shown[sel]); });
     draw();
     return { input, reset() { input.value = ''; sel = 0; draw(); } };
   }
@@ -84,7 +114,7 @@
   // 도구 열기: 해당 칸으로 이동하고 바로 쓸 수 있게 한다.
   function openTool(id) {
     if (launcher.open) { opener = null; launcher.close(); }
-    if (id === 'search') { $('#search').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); setTimeout(() => inline.input.focus({ preventScroll: true }), reduce ? 0 : 600); return; }
+    if (id === 'search') { inline.reset(); $('#search').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); setTimeout(() => inline.input.focus({ preventScroll: true }), reduce ? 0 : 600); return; }
     const el = document.getElementById(id);
     el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
     const target = id === 'notes' ? $('[data-note]') : id === 'focus' ? $('[data-timer-toggle]') : $('[data-snip]');

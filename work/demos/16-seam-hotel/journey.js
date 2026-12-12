@@ -117,6 +117,13 @@
   if (!document.hidden) start();
 
   const dialog = document.querySelector('#room-dialog');
+  dialog.querySelectorAll('[data-photo]').forEach(button => {
+    button.addEventListener('click', () => {
+      const photo = dialog.querySelector('.detail-' + button.dataset.photo);
+      photo.focus({ preventScroll:true });
+      photo.scrollIntoView({ block:'start', behavior: reduced.matches ? 'instant' : 'smooth' });
+    });
+  });
   const observed = [...dialog.querySelectorAll('figure, .detail-interlude')];
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {

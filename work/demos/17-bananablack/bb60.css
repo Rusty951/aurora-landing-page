@@ -240,3 +240,21 @@ body.bb { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.7
   .bb-shutter-frame img, .bb-blade, .bb-row-strip, .bb-row-strip img, .bb-row-name { transition: none; }
   .bb-statement-text .w { color: var(--ink); }
 }
+
+/* 셔터 설명과 재생 제어가 큰 제호에 묻히지 않게 한다. */
+.bb-shutter-cap { align-items: center; padding-top: 6px; min-height: 50px; }
+.bb-shutter-toggle { min-height: 44px; min-width: 44px; color: var(--ink); }
+.bb-shutter-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.bb-hero-foot p { line-height: 1.75; text-wrap: pretty; }
+@media(max-width: 600px) {
+  .bb-hero .bb-word { font-size: 22.8vw; }
+  .bb-hero .bb-hero-line { margin-block: 16px; font-size: clamp(21px,5.9vw,26px); }
+  .bb-hero .bb-shutter-frame { aspect-ratio: 1/1; }
+  .bb-hero .bb-hero-foot { margin-top: 18px; }
+  .bb-shutter-cap { font-variant-numeric: tabular-nums; }
+}
+
+[data-viewer-img] { touch-action:pan-y pinch-zoom; }
+
+#photos,#process,#categories { scroll-margin-top:84px; }
+.bb-viewer [data-viewer-meta] { font-variant-numeric:tabular-nums; }

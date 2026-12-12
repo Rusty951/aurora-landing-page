@@ -10,12 +10,12 @@
       "width": 1440,
       "height": 810
     },
-    "canonical_commit": "d8686f2",
-    "sample_version": "60",
-    "capture_date": "2026-12-11",
-    "desktop_capture_sha256": "6231933dc2a5aeaad6d4004295abadcfa6a2ad74fe096989e31887336f0ffd72",
-    "mobile_capture_sha256": "dc9c09d4a518d21ed2f4132704e9d93b4d3683b7ded6e00f276b07c014a43d25",
-    "capture_note": "v60 redesign. Local deployment-copy screenshots at 1440x810 and 390x844 (2x, downscaled); Banana Black captured with reduced motion so the shutter is open."
+    "canonical_commit": "3f2fff0",
+    "sample_version": "61",
+    "capture_date": "2026-12-12",
+    "desktop_capture_sha256": "b7775e7a972e21b55f454dada1e0889a98c4818090d5060a6c88f5e81eebeb52",
+    "mobile_capture_sha256": "1e53c4e6c0b1cfeb76612579a2fd58afa5f3663ae673c761c1e0d00740eafdc7",
+    "capture_note": "v61 local demo captures at 1440x810 and 390x844, Chromium DPR 1, reduced motion. Desktop cards use 960x540 copies."
   },
   {
     "slug": "website-nocte",
@@ -28,12 +28,12 @@
       "width": 1440,
       "height": 810
     },
-    "canonical_commit": "d8686f2",
-    "sample_version": "60",
-    "capture_date": "2026-12-11",
-    "desktop_capture_sha256": "73b890a688b753e9d75805557f56f2c27151f0f12ecd5431cf5339fc5eaf111e",
-    "mobile_capture_sha256": "0d2f57778702425a214bdd65f799466ff5355334be4db58dc7f277e31d694f8e",
-    "capture_note": "v60 redesign. Local deployment-copy screenshots at 1440x810 and 390x844 (2x, downscaled); Banana Black captured with reduced motion so the shutter is open."
+    "canonical_commit": "3f2fff0",
+    "sample_version": "61",
+    "capture_date": "2026-12-12",
+    "desktop_capture_sha256": "40841e7c8253b7a4ca768803c49cfe5978fb38a22fd0b43f4fdc0dd2ed6de807",
+    "mobile_capture_sha256": "763b4fd3f22fdb874dcbb38540f91192d96adcb43aefc23b28bb09a0feac5679",
+    "capture_note": "v61 local demo captures at 1440x810 and 390x844, Chromium DPR 1, reduced motion. Desktop cards use 960x540 copies."
   },
   {
     "slug": "website-bitgyeol",
@@ -46,12 +46,12 @@
       "width": 1440,
       "height": 810
     },
-    "canonical_commit": "d8686f2",
-    "sample_version": "60",
-    "capture_date": "2026-12-11",
-    "desktop_capture_sha256": "de47c95b12ca412924b753d4a87556d77faca13363a1d54edd14b5e5d2b4dd1b",
-    "mobile_capture_sha256": "7b49081ccc828803d4a28ac93b55cf7226e3158f7eed797868eb233ef7a2ca92",
-    "capture_note": "v60 redesign. Local deployment-copy screenshots at 1440x810 and 390x844 (2x, downscaled); Banana Black captured with reduced motion so the shutter is open."
+    "canonical_commit": "3f2fff0",
+    "sample_version": "61",
+    "capture_date": "2026-12-12",
+    "desktop_capture_sha256": "b9e2045ecefe5759e1e76e3f69be43a3ee6fd1d3dbec0e2a335599399f28de94",
+    "mobile_capture_sha256": "43163fe56d9ea1e14b591a51976b07402104e4fc1e986e398907ce9a09d7b6a7",
+    "capture_note": "v61 local demo captures at 1440x810 and 390x844, Chromium DPR 1, reduced motion. Desktop cards use 960x540 copies."
   },
   {
     "slug": "website-neurin",
@@ -64,12 +64,12 @@
       "width": 1440,
       "height": 810
     },
-    "canonical_commit": "d8686f2",
-    "sample_version": "60",
-    "capture_date": "2026-12-11",
-    "desktop_capture_sha256": "20ffc9699c5399689b5d316d9e75b70cad9afcc670b5a3ff8e4ab90276013835",
-    "mobile_capture_sha256": "d99e9b850e5794162c2a41a3a378197f732fa81e2a5658dd98565a1b94539b6e",
-    "capture_note": "v60 redesign. Local deployment-copy screenshots at 1440x810 and 390x844 (2x, downscaled); Banana Black captured with reduced motion so the shutter is open."
+    "canonical_commit": "3f2fff0",
+    "sample_version": "61",
+    "capture_date": "2026-12-12",
+    "desktop_capture_sha256": "a780b44b27c69b5d36ed258e652dec64e73bcbcaca23ac0593fcce7b95803046",
+    "mobile_capture_sha256": "50b7a111621ff05fc9b62b510fe25cbe3919e66352efaa3873d1790962507f55",
+    "capture_note": "v61 local demo captures at 1440x810 and 390x844, Chromium DPR 1, reduced motion. Desktop cards use 960x540 copies."
   },
   {
     "slug": "website-haebit",
@@ -82,12 +82,12 @@
       "width": 1440,
       "height": 810
     },
-    "canonical_commit": "d8686f2",
-    "sample_version": "60",
-    "capture_date": "2026-12-11",
-    "desktop_capture_sha256": "409a07eb9c9d1186a26d4aa0095bdf9ec02d8997aff258fb360ea70fb83d958a",
-    "mobile_capture_sha256": "8e4e3c341f7a3fc8a0a56e523a82bbe9b8dd9a1ee86c49283350353a62cef3cc",
-    "capture_note": "v60 redesign. Local deployment-copy screenshots at 1440x810 and 390x844 (2x, downscaled); Banana Black captured with reduced motion so the shutter is open."
+    "canonical_commit": "3f2fff0",
+    "sample_version": "61",
+    "capture_date": "2026-12-12",
+    "desktop_capture_sha256": "1b5c06a356cd3dabaf9564a3f8623ee9e16ba1ec41a1d81a3effc812645749ed",
+    "mobile_capture_sha256": "9db2fa5fcff5619345a5ed582490a47494310218f3aba72bdfba401f1fdab422",
+    "capture_note": "v61 local demo captures at 1440x810 and 390x844, Chromium DPR 1, reduced motion. Desktop cards use 960x540 copies."
   },
   {
     "slug": "website-seam",
@@ -100,12 +100,12 @@
       "width": 1440,
       "height": 810
     },
-    "canonical_commit": "d8686f2",
-    "sample_version": "60",
-    "capture_date": "2026-12-11",
-    "desktop_capture_sha256": "df3051da5ea037659a1133ac38d9de7c8502b7f7202b0bd7f2c7685aef5f5e40",
-    "mobile_capture_sha256": "55a975494220aebb19eb0bb0cadb453dc36485e9d6da8671c3a924c494e51f3c",
-    "capture_note": "v60 redesign. Local deployment-copy screenshots at 1440x810 and 390x844 (2x, downscaled); Banana Black captured with reduced motion so the shutter is open."
+    "canonical_commit": "3f2fff0",
+    "sample_version": "61",
+    "capture_date": "2026-12-12",
+    "desktop_capture_sha256": "db711ebea9b6e83b7bc265f55fe4e902dd65d430fcebfb7434780ea3403a0838",
+    "mobile_capture_sha256": "0a689958c7450a99f1fa3dfa87da8084e69b973caa0a6c13e8ce946f45448211",
+    "capture_note": "v61 local demo captures at 1440x810 and 390x844, Chromium DPR 1, reduced motion. Desktop cards use 960x540 copies."
   },
   {
     "slug": "website-chaon",
@@ -118,12 +118,12 @@
       "width": 1440,
       "height": 810
     },
-    "canonical_commit": "d8686f2",
-    "sample_version": "60",
-    "capture_date": "2026-12-11",
-    "desktop_capture_sha256": "5f36d9a3c46a7e90e4fa76deec29e003ad2488c9df7a685cb851d65f0edfeebb",
-    "mobile_capture_sha256": "45a2fd3a5926201a470fdf82e29eb0a2a25732a165a370c8d771c624e945c0d8",
-    "capture_note": "v60 redesign. Local deployment-copy screenshots at 1440x810 and 390x844 (2x, downscaled); Banana Black captured with reduced motion so the shutter is open."
+    "canonical_commit": "3f2fff0",
+    "sample_version": "61",
+    "capture_date": "2026-12-12",
+    "desktop_capture_sha256": "f4cd2d002e24fad897dd9c36ae3e7e8b3249a00fc3a446a1847fb5fd2c72b657",
+    "mobile_capture_sha256": "d07b0a41b342c1c589c6a624cf649f9c2b7631cea1b07f1c790f3efb90c8e8a9",
+    "capture_note": "v61 local demo captures at 1440x810 and 390x844, Chromium DPR 1, reduced motion. Desktop cards use 960x540 copies."
   },
   {
     "slug": "food-moon",
@@ -1012,12 +1012,12 @@
       "width": 1440,
       "height": 810
     },
-    "canonical_commit": "d8686f2",
-    "sample_version": "60",
-    "capture_date": "2026-12-11",
-    "desktop_capture_sha256": "b2e72e63498425cedc45f9d5957c445919ad655d0427f8da01ef3593d9763326",
-    "mobile_capture_sha256": "2d69a36864a34a8d20f123a0adb1db6697ff6ec5e0d6814df86f2e686b165b19",
-    "capture_note": "v60 redesign. Local deployment-copy screenshots at 1440x810 and 390x844 (2x, downscaled); Banana Black captured with reduced motion so the shutter is open."
+    "canonical_commit": "3f2fff0",
+    "sample_version": "61",
+    "capture_date": "2026-12-12",
+    "desktop_capture_sha256": "157e5011806585ac9ff8032e93f5ee7e36ef12de2836b5ca1872be075b924001",
+    "mobile_capture_sha256": "ab85f5a7e0fac21e3811f244378fbc1638a8cfa54fd5016f6a45e4477b88dd4f",
+    "capture_note": "v61 local demo captures at 1440x810 and 390x844, Chromium DPR 1, reduced motion. Desktop cards use 960x540 copies."
   },
   {
     "slug": "feed-veille",

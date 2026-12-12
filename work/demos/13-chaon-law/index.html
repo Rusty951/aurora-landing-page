@@ -7,8 +7,8 @@
 <title>법률사무소 서안 | 첫 상담은 기록에서</title>
 <meta name="description" content="계약과 분쟁의 첫 상담, 준비할 기록과 자료부터 함께 확인하는 법률사무소 홈페이지 시안입니다.">
 <link rel="stylesheet" href="../professional/typography.css">
-<link rel="stylesheet" href="seoan60.css?v=60.0">
-<script src="seoan60.js?v=60.0" defer></script>
+<link rel="stylesheet" href="seoan60.css?v=61.0">
+<script src="seoan60.js?v=61.0" defer></script>
 </head>
 <body>
 <a class="sa-skip" href="#main">본문 바로가기</a>
@@ -35,15 +35,23 @@
         <span class="ln"><span>시작합니다<i>.</i></span></span>
       </h1>
       <div class="sa-hero-foot up">
-        <p>일어난 일과 자료를 함께 살펴봅니다.<br>계약과 분쟁의 첫 상담, 준비할 내용부터 확인하세요.</p>
+        <p>계약서 한 장, 주고받은 문자 한 통.<br>지금 가진 자료에서 시작할 수 있습니다.</p>
         <a class="sa-arrow" href="#file">준비할 내용 보기</a>
       </div>
     </div>
     <figure class="sa-hero-photo">
-      <img src="assets/hero-sky-v58.webp" width="1536" height="1024" alt="맑은 하늘 아래 유리와 금속으로 된 건물" fetchpriority="high">
+      <img src="assets/hero-sky-v58.webp" width="1536" height="1024" alt="" fetchpriority="high">
+      <figcaption class="sa-dossier" aria-hidden="true">
+        <div class="sa-dossier-page">
+          <div class="sa-dossier-head">SEOAN <span>LAW OFFICE　/　01</span></div>
+          <strong>상담 기록</strong>
+          <p>거래와 계약　 /　 작성 예시</p>
+          <ol><li><time>03.04</time>계약서 작성</li><li><time>04.15</time>1차 대금 지급</li><li><time>05.30</time>잔금 기한</li><li><time>06.10</time>연락 기록 정리</li></ol>
+        </div>
+      </figcaption>
     </figure>
     <ol class="sa-tabs up" aria-label="상담 준비 네 가지">
-      <li><span>01</span>기록</li><li><span>02</span>자료</li><li><span>03</span>질문</li><li><span>04</span>다음 단계</li>
+      <li><button type="button" data-file-page="0" aria-controls="record-1"><span>01</span>기록</button></li><li><button type="button" data-file-page="1" aria-controls="record-2"><span>02</span>자료</button></li><li><button type="button" data-file-page="2" aria-controls="record-3"><span>03</span>질문</button></li><li><button type="button" data-file-page="3" aria-controls="record-4"><span>04</span>다음 단계</button></li>
     </ol>
   </section>
 
@@ -51,7 +59,7 @@
     <div class="sa-file-pin">
       <div class="sa-file-copy">
         <p class="sa-label"><span>01</span><span>상담 준비</span></p>
-        <h2 id="file-title" class="sa-h2">네 장이면<br>충분합니다.</h2>
+        <h2 id="file-title" class="sa-h2">첫 상담을 위한<br>네 장의 기록.</h2>
         <ol class="sa-file-steps">
           <li data-fstep="0" class="on"><b>기록</b><span>일어난 일을 날짜순으로</span></li>
           <li data-fstep="1"><b>자료</b><span>계약서와 주고받은 문서</span></li>
@@ -60,10 +68,10 @@
         </ol>
         <p class="sa-small">처음부터 완벽한 설명을 준비할 필요는 없습니다. 기억나는 내용과 자료로 확인할 수 있는 내용을 나누면 질문도 선명해집니다.</p>
       </div>
-      <div class="sa-sheets" aria-hidden="true">
-        <article class="sa-sheet" data-sheet="0">
+      <div class="sa-sheets" role="group" aria-label="첫 상담 준비 예시">
+        <article class="sa-sheet" id="record-1" tabindex="-1" aria-labelledby="record-title-1" data-sheet="0">
           <header><span>01 기록</span><span>예시</span></header>
-          <h3>일어난 일</h3>
+          <h3 id="record-title-1">일어난 일</h3>
           <ul class="sa-timeline">
             <li><time>3월 4일</time>계약서 작성</li>
             <li><time>4월 15일</time>1차 대금 지급</li>
@@ -71,23 +79,23 @@
             <li><time>6월 10일</time>연락 기록 정리</li>
           </ul>
         </article>
-        <article class="sa-sheet" data-sheet="1">
+        <article class="sa-sheet" id="record-2" tabindex="-1" aria-labelledby="record-title-2" data-sheet="1">
           <header><span>02 자료</span><span>예시</span></header>
-          <h3>가지고 있는 문서</h3>
+          <h3 id="record-title-2">가지고 있는 문서</h3>
           <ul class="sa-checklist">
             <li>계약서 사본</li><li>주고받은 메시지</li><li>입금과 거래 내역</li><li>사진과 메모</li>
           </ul>
         </article>
-        <article class="sa-sheet" data-sheet="2">
+        <article class="sa-sheet" id="record-3" tabindex="-1" aria-labelledby="record-title-3" data-sheet="2">
           <header><span>03 질문</span><span>예시</span></header>
-          <h3>확인하고 싶은 것</h3>
+          <h3 id="record-title-3">확인하고 싶은 것</h3>
           <ul class="sa-qlist">
             <li>지금 어떤 자료가 더 필요한지</li><li>상대방에게 무엇을 먼저 확인할지</li><li>기한이 남아 있는 일이 있는지</li>
           </ul>
         </article>
-        <article class="sa-sheet" data-sheet="3">
+        <article class="sa-sheet" id="record-4" tabindex="-1" aria-labelledby="record-title-4" data-sheet="3">
           <header><span>04 다음 단계</span><span>예시</span></header>
-          <h3>상담에서 정할 범위</h3>
+          <h3 id="record-title-4">상담에서 정할 범위</h3>
           <ul class="sa-checklist">
             <li>검토할 자료의 범위</li><li>추가로 준비할 서류</li><li>다음 상담의 방식과 일정</li>
           </ul>
@@ -100,7 +108,7 @@
   <section class="sa-practice" id="practice" aria-labelledby="practice-title">
     <div class="sa-sec-head">
       <p class="sa-label up"><span>02</span><span>업무 분야</span></p>
-      <h2 id="practice-title" class="sa-h2 up">세 가지 일을<br>깊게 봅니다.</h2>
+      <h2 id="practice-title" class="sa-h2 up">분야별<br>상담 준비.</h2>
     </div>
     <div class="sa-areas">
       <article class="sa-area" data-area>
@@ -109,7 +117,7 @@
         </button>
         <div class="sa-area-body" id="area-1" hidden>
           <img src="assets/document-review-v23.webp" width="1536" height="1024" alt="책상에서 계약 문서를 검토하는 사람" loading="lazy">
-          <div><h3>계약 상담 전에 살펴볼 기록과 문서</h3><ul><li>계약서와 부속 합의서</li><li>대금 지급과 입금 기록</li><li>이행 과정에서 주고받은 연락</li></ul></div>
+          <div><h3>계약 상담 전에 살펴볼 기록과 문서</h3><ul><li>계약서와 부속 합의서</li><li>대금 지급과 입금 기록</li><li>이행 과정에서 주고받은 연락</li></ul><a class="sa-prepare" href="#apply" data-prepare="거래와 계약">이 분야로 상담 준비하기 ↓</a></div>
         </div>
       </article>
       <article class="sa-area" data-area>
@@ -118,7 +126,7 @@
         </button>
         <div class="sa-area-body" id="area-2" hidden>
           <img src="assets/architecture.jpg" width="1800" height="1200" alt="비스듬히 올려다본 건물 외벽" loading="lazy">
-          <div><h3>임대차 상담을 위한 날짜와 자료 정리</h3><ul><li>계약 시작일과 종료일</li><li>보증금과 월세 지급 내역</li><li>계약 종료를 알린 날짜와 방법</li></ul></div>
+          <div><h3>임대차 상담을 위한 날짜와 자료 정리</h3><ul><li>계약 시작일과 종료일</li><li>보증금과 월세 지급 내역</li><li>계약 종료를 알린 날짜와 방법</li></ul><a class="sa-prepare" href="#apply" data-prepare="부동산과 임대차">이 분야로 상담 준비하기 ↓</a></div>
         </div>
       </article>
       <article class="sa-area" data-area>
@@ -127,7 +135,7 @@
         </button>
         <div class="sa-area-body" id="area-3" hidden>
           <img src="assets/consultation-v23.webp" width="1536" height="1024" alt="상담 테이블에서 마주 앉아 문서를 보는 두 사람" loading="lazy">
-          <div><h3>가족과 상속에 관해 물어보고 싶은 것</h3><ul><li>가족 관계를 확인할 수 있는 서류</li><li>재산의 종류와 대략적인 목록</li><li>가족과 나눈 이야기의 기록</li></ul></div>
+          <div><h3>가족과 상속에 관해 물어보고 싶은 것</h3><ul><li>가족 관계를 확인할 수 있는 서류</li><li>재산의 종류와 대략적인 목록</li><li>가족과 나눈 이야기의 기록</li></ul><a class="sa-prepare" href="#apply" data-prepare="가족과 상속">이 분야로 상담 준비하기 ↓</a></div>
         </div>
       </article>
     </div>
@@ -157,7 +165,7 @@
   <section class="sa-apply" id="apply" aria-labelledby="apply-title">
     <div class="sa-apply-head">
       <p class="sa-label up"><span>04</span><span>상담 신청</span></p>
-      <h2 id="apply-title" class="sa-h2 up">무엇이든<br>한 줄부터.</h2>
+      <h2 id="apply-title" tabindex="-1" class="sa-h2 up">첫 상담<br>신청서.</h2>
       <p class="sa-small up">포트폴리오 양식 시연입니다. 입력 내용은 전송하거나 저장하지 않습니다.</p>
     </div>
     <form class="sa-form" data-form novalidate>

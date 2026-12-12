@@ -104,11 +104,16 @@
   });
   count.textContent = `전체 ${all.length}컷`;
 
+  $$('a[href="#photos"]').forEach(link => link.addEventListener('click', () => {
+    const allButton = $('button', filters);
+    if (allButton) allButton.click();
+  }));
+
   /* viewer */
   const viewer = $('#bb-viewer');
   const vImg = $('[data-viewer-img]'), vMeta = $('[data-viewer-meta]'), vText = $('[data-viewer-text]');
   let vi = 0, opener = null;
-  const render = () => { const p = all[vi]; vImg.src = p.archive_path; vImg.alt = p.caption; vMeta.textContent = `${String(vi + 1).padStart(2, '0')}A  ${p.title}`; vText.textContent = p.caption; };
+  const render = () => { const p = all[vi]; vImg.src = p.archive_path; vImg.alt = p.caption; vMeta.textContent = `${String(vi + 1).padStart(2, '0')}A  ${p.title}   ${visible.indexOf(vi) + 1} / ${visible.length}`; vText.textContent = p.caption; };
   const step = d => { const k = visible.indexOf(vi); vi = visible[(k + d + visible.length) % visible.length]; render(); };
   frames.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; opener = b; vi = +b.dataset.i; render(); viewer.showModal(); });
   $('[data-viewer-prev]').addEventListener('click', () => step(-1));
@@ -117,6 +122,19 @@
   viewer.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
   viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
   viewer.addEventListener('close', () => opener && opener.focus());
+
+  let swipe;
+  vImg.addEventListener('touchstart', e => {
+    swipe = e.touches.length === 1 && (window.visualViewport?.scale ?? 1) <= 1 ? e.touches[0] : null;
+  }, { passive:true });
+  vImg.addEventListener('touchcancel', () => { swipe = null; });
+  vImg.addEventListener('touchend', e => {
+    if (!swipe) return;
+    const dx = e.changedTouches[0].clientX - swipe.clientX;
+    const dy = e.changedTouches[0].clientY - swipe.clientY;
+    swipe = null;
+    if (Math.abs(dx) > 44 && Math.abs(dx) > 1.5 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
+  }, { passive:true });
 
   /* reveal */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .15 });

@@ -13,7 +13,7 @@ const routes = ['journal/index.html',...articles.map(a=>`journal/${a.slug}/index
 for (const path of routes) {
   const html = read(path);
   assert.equal((html.match(/<h1\b/g)||[]).length,1,path+' one heading');
-  assert.equal((html.match(/src="\/analytics\.js\?v=9"/g) || []).length, 1, "Load GA4 once per page");
+  assert.equal((html.match(/src="\/analytics\.js\?v=10"/g) || []).length, 1, "Load GA4 once per page");
   const route = '/'+path.replace(/\/index\.html$/,'');
   const canonical = 'https://www.aurorasound.kr'+route;
   assert(html.includes('content="index, follow"'),'Approved journal pages allow indexing');
@@ -67,7 +67,15 @@ console.log(`Journal checks passed: ${articles.length} articles and bidirectiona
 
 const homeProjects = [...read('index.html').matchAll(/<article class="v2-panel[^\"]*">([\s\S]*?)<\/article>/g)];
 assert.equal(homeProjects.length,3,'Three selected works');
-for (const [index,slug] of ['dusk','nape','pupil'].entries()) {
+const selectedMedia = {
+  dusk: ['feed/feed-dusk-2', 'feed/feed-dusk-1', 'feed/feed-dusk-3'],
+  nape: ['case/nape-site-desktop', 'case/nape-site-mobile'],
+  pupil: ['case/pupil-hero'],
+};
+for (const [index, slug] of Object.keys(selectedMedia).entries()) {
   assert(homeProjects[index][1].includes(`href="/work/case-${slug}"`),'Selected work opens the brand cases in order');
-  assert(homeProjects[index][1].includes(`/work/assets/case/${slug}-package-`),'Selected work shows the case package');
+  const paths = [...homeProjects[index][1].matchAll(/<img src="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(paths, selectedMedia[slug].map(asset => '/work/assets/' + asset + '.webp'),
+    'Selected work preserves the approved media order for ' + slug);
+  assert(!homeProjects[index][1].includes('패키지'), 'Homepage cases focus on feed, website and concept work');
 }

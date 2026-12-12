@@ -23,3 +23,44 @@ body .story p:not(.eyebrow) { font-size: 15px; }
   body .scene .support { font-size: 14px; }
   body .scene--echo .end-wordmark { display: none; }
 }
+
+/* 영상 위의 활자 주변만 어둡게 하고 가장자리의 잎과 햇빛은 남긴다. */
+body .scene--garden .shade {
+  background: radial-gradient(ellipse 45% 64% at 50% 52%,#14110db8,#19180f4d 78%,transparent),
+    linear-gradient(0deg,#100e09c9,transparent 30%,transparent 69%,#100e09a6);
+}
+body .scene .support { text-shadow: 0 1px 7px #14100ce6; color: #fffaf2; }
+body .header :is(.music-toggle,.about-link),body .chapter-nav a { min-height:44px; display:inline-flex; align-items:center; justify-content:center; }
+body .chapter-nav a { opacity: .94; }
+body .chapter-nav a[aria-current] { color: #ffdfac; }
+body .scene--echo .end-wordmark { max-width: 92vw; font-size: 26vw; }
+@media (max-width:700px) {
+  body .scene--garden .shade { background: linear-gradient(180deg,#17130ca6, #14140d42 25%, #16180f8c 50%, #141109a1 78%, #0d0b06dd); }
+  body .scene .support { font-size: 16px; line-height: 1.7; }
+  body .scene--echo .end-wordmark { font-size: 26vw; }
+}
+
+.story-index { margin:32px 0; border-bottom:1px solid currentColor; }
+.story-index button { display:flex; align-items:center; gap:20px; width:100%; min-height:48px; font-size:15px; color:inherit; border-top:1px solid color-mix(in srgb,currentColor 22%,transparent); }
+.story-index button span { font:italic 18px Georgia,serif; }
+.story-index button::after { content:"↗"; margin-left:auto; }
+.story-index button:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:5px; }
+
+@media(min-width:701px) {
+  body .scene--garden .shade {
+    background:radial-gradient(ellipse 49% 64% at 50% 48%,#100f0a96 0%,#11100891 48%,transparent 95%),
+    linear-gradient(90deg,#16110cb0,#14120f50 30%,#0e151257 78%,#0d121055),
+    linear-gradient(0deg,#100e09de,transparent 31%,transparent 70%,#100e09c9);
+  }
+  body .scene--garden .display { width:fit-content; max-width:100%; margin-inline:auto; }
+}
+body .scene--garden .display,body .scene--bloom .display { text-shadow:0 2px 21px #100e0b54; }
+.story-index button { padding:0; background:transparent; cursor:pointer; }
+
+@media(max-width:360px) {
+  body .scene--garden .shade::after {
+    content:""; position:absolute; inset:19% 0 29%; pointer-events:none;
+    -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
+    mask-image:radial-gradient(ellipse 72% 52%,black 50%,transparent);
+  }
+}

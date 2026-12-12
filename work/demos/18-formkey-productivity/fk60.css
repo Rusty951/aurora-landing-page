@@ -269,3 +269,32 @@ body.ready .fk-hero-title span { opacity: 1; transform: none; }
   .fk-stage-bg img { transform: scale(1.1); }
   .fk-dialog[open], .fk-preview.pop { animation: none; }
 }
+
+/* 낮은 노트북 화면에서도 단축키 그림의 그림자와 제목을 분리한다. */
+@media (min-width:961px) {
+  .fk-hero-title .b { font-size: clamp(72px, min(11.4vw,18vh), 200px); }
+  .fk-hero { min-height: max(100svh, 685px); }
+  .fk-keys { top: clamp(98px,14svh,158px); }
+  .fk-key { width: clamp(128px,min(15vw,22svh),230px); }
+  .fk-key span { font-size: clamp(60px,min(7vw,10svh),108px); }
+}
+@media(max-width: 560px) {
+  .fk-hero { min-height: auto; padding-block: 110px 56px; }
+  .fk-hero-kicker { font-size: 14px; line-height: 1.6; }
+  .fk-hero-title .a { font-size: clamp(21px,6.6vw,28px); margin-bottom: .32em; }
+  .fk-hero-title .b { line-height: .99; }
+  .fk-keys { margin: 44px 0 22px; }
+  .fk-hero-foot { margin-top: 32px; }
+}
+
+.fk-btn.fk-try { display:none; }
+.fk-esc { min-height:44px; min-width:44px; }
+@media (max-width:560px) {
+  .fk-btn.fk-try { display:inline-flex; width:100%; justify-content:space-between; }
+  .fk-hero-foot { gap:16px; }
+}
+
+.fk-preview .fk-line { padding-block:7px; border-top:1px solid #ffffff24; font-size:15px; line-height:1.45; }
+.fk-preview small { font:500 12px/1.5 var(--sans); color:#c4bfb8; }
+.fk-preview .fk-small-btn { min-height:44px; }
+@media(max-width:760px) { .fk-palette-foot { display:none; } }

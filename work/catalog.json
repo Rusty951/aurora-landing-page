@@ -142,38 +142,38 @@
     ]
   },
   {
-    "slug": "feed-slurp",
-    "title": "SLURP",
-    "subtitle": "라면 브랜드 사진",
+    "slug": "feed-stamen",
+    "title": "STAMEN",
+    "subtitle": "꽃집 브랜드 사진",
     "category": "carousel",
-    "label": "RAMEN / INSTAGRAM",
+    "label": "FLORIST / INSTAGRAM",
     "badge": "자체 콘셉트 시안 / AI 제작",
-    "image": "/work/assets/feed/feed-slurp-1.webp",
-    "thumb": "/work/assets/feed/feed-slurp-1-thumb.webp",
+    "image": "/work/assets/feed/feed-stamen-1.webp",
+    "thumb": "/work/assets/feed/feed-stamen-1-thumb.webp",
     "width": 1122,
     "height": 1402,
     "slides": [
       {
-        "image": "/work/assets/feed/feed-slurp-1.webp",
-        "thumb": "/work/assets/feed/feed-slurp-1-thumb.webp",
+        "image": "/work/assets/feed/feed-stamen-1.webp",
+        "thumb": "/work/assets/feed/feed-stamen-1-thumb.webp",
         "caption": "표지",
-        "alt": "SLURP 라면 브랜드 사진, 표지",
+        "alt": "STAMEN 꽃집 브랜드 사진, 표지",
         "width": 1122,
         "height": 1402
       },
       {
-        "image": "/work/assets/feed/feed-slurp-2.webp",
-        "thumb": "/work/assets/feed/feed-slurp-2-thumb.webp",
+        "image": "/work/assets/feed/feed-stamen-2.webp",
+        "thumb": "/work/assets/feed/feed-stamen-2-thumb.webp",
         "caption": "가까이 본 장면",
-        "alt": "SLURP 라면 브랜드 사진, 가까이 본 장면",
+        "alt": "STAMEN 꽃집 브랜드 사진, 가까이 본 장면",
         "width": 1122,
         "height": 1402
       },
       {
-        "image": "/work/assets/feed/feed-slurp-3.webp",
-        "thumb": "/work/assets/feed/feed-slurp-3-thumb.webp",
+        "image": "/work/assets/feed/feed-stamen-3.webp",
+        "thumb": "/work/assets/feed/feed-stamen-3-thumb.webp",
         "caption": "시점을 바꾼 장면",
-        "alt": "SLURP 라면 브랜드 사진, 시점을 바꾼 장면",
+        "alt": "STAMEN 꽃집 브랜드 사진, 시점을 바꾼 장면",
         "width": 1122,
         "height": 1402
       }
@@ -560,38 +560,38 @@
     ]
   },
   {
-    "slug": "feed-stamen",
-    "title": "STAMEN",
-    "subtitle": "꽃집 브랜드 사진",
+    "slug": "feed-slurp",
+    "title": "SLURP",
+    "subtitle": "라면 브랜드 사진",
     "category": "carousel",
-    "label": "FLORIST / INSTAGRAM",
+    "label": "RAMEN / INSTAGRAM",
     "badge": "자체 콘셉트 시안 / AI 제작",
-    "image": "/work/assets/feed/feed-stamen-1.webp",
-    "thumb": "/work/assets/feed/feed-stamen-1-thumb.webp",
+    "image": "/work/assets/feed/feed-slurp-1.webp",
+    "thumb": "/work/assets/feed/feed-slurp-1-thumb.webp",
     "width": 1122,
     "height": 1402,
     "slides": [
       {
-        "image": "/work/assets/feed/feed-stamen-1.webp",
-        "thumb": "/work/assets/feed/feed-stamen-1-thumb.webp",
+        "image": "/work/assets/feed/feed-slurp-1.webp",
+        "thumb": "/work/assets/feed/feed-slurp-1-thumb.webp",
         "caption": "표지",
-        "alt": "STAMEN 꽃집 브랜드 사진, 표지",
+        "alt": "SLURP 라면 브랜드 사진, 표지",
         "width": 1122,
         "height": 1402
       },
       {
-        "image": "/work/assets/feed/feed-stamen-2.webp",
-        "thumb": "/work/assets/feed/feed-stamen-2-thumb.webp",
+        "image": "/work/assets/feed/feed-slurp-2.webp",
+        "thumb": "/work/assets/feed/feed-slurp-2-thumb.webp",
         "caption": "가까이 본 장면",
-        "alt": "STAMEN 꽃집 브랜드 사진, 가까이 본 장면",
+        "alt": "SLURP 라면 브랜드 사진, 가까이 본 장면",
         "width": 1122,
         "height": 1402
       },
       {
-        "image": "/work/assets/feed/feed-stamen-3.webp",
-        "thumb": "/work/assets/feed/feed-stamen-3-thumb.webp",
+        "image": "/work/assets/feed/feed-slurp-3.webp",
+        "thumb": "/work/assets/feed/feed-slurp-3-thumb.webp",
         "caption": "시점을 바꾼 장면",
-        "alt": "STAMEN 꽃집 브랜드 사진, 시점을 바꾼 장면",
+        "alt": "SLURP 라면 브랜드 사진, 시점을 바꾼 장면",
         "width": 1122,
         "height": 1402
       }

@@ -25,7 +25,7 @@ for (const path of ['index.html', 'work/index.html', ...catalog.map(work => `wor
   assert(!links[0].includes('target="_blank"'));
   assert(html.includes('<span>문의하기</span></a>'), `${path}: floating inquiry label`);
   assert.equal((html.match(/src="\/rebrand\/contact\.js\?v=\d+"/g) || []).length, 1);
-  assert(html.includes('src="/rebrand/contact.js?v=10"'), `${path}: contact.js v10`);
+  assert(html.includes('src="/rebrand/contact.js?v=11"'), `${path}: contact.js v11`);
 }
 const home = read('index.html');
 const form = home.match(/<form class="inquiry-form" id="final-cta-group"[\s\S]*?<\/form>/)?.[0];

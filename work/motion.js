@@ -34,7 +34,7 @@
       // Subtract the previous translation so repeated frames do not feed back.
       const center = rect.top - (drift.get(card) || 0) + rect.height / 2;
       const progress = Math.max(-1, Math.min(1, (center - window.innerHeight / 2) / (window.innerHeight * .65)));
-      const distance = card.dataset.websiteColumn === 'right' ? Math.min(56, window.innerWidth * .035) : 14;
+      const distance = card.dataset.websiteColumn === 'right' ? Math.min(26, window.innerWidth * .018) : 8;
       const amount = progress * distance;
       drift.set(card, amount);
       card.style.setProperty('--work-drift', `${amount.toFixed(2)}px`);
@@ -49,10 +49,10 @@
     observer.unobserve(card);
     if (card.contains(document.activeElement)) return;
     const animation = card.animate([
-      {opacity:0.45, transform:desktop.matches ? 'perspective(1000px) translateY(32px) rotateX(5deg) scale(.985)' : 'translateY(12px)'},
+      {opacity:0.72, transform:desktop.matches ? 'perspective(1000px) translateY(20px) rotateX(1.5deg) scale(.995)' : 'translateY(12px)'},
       {opacity:1, transform:desktop.matches ? 'perspective(1000px) translateY(0) rotateX(0) scale(1)' : 'translateY(0)'}
     ], {
-      duration:desktop.matches ? 720 : 480,
+      duration:desktop.matches ? 580 : 420,
       delay:desktop.matches && card.dataset.websiteColumn === 'right' ? 100 : 0,
       easing:'cubic-bezier(.22,1,.36,1)'
     });

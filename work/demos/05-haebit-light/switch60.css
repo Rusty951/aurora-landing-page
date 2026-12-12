@@ -212,3 +212,40 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .sw-track { transform: none !important; overflow-x: auto; }
   .sw-form-photo img { transform: none; }
 }
+
+/* 꺼진 장면에서도 제목과 조작 안내를 읽을 수 있게 둔다. */
+.sw-hero:not(.lit) .sw-hero-title span { opacity: .84; }
+.sw-hero.lit .sw-hero-title span { text-shadow: 0 2px 22px #120a0452; }
+.sw-hero .sw-switch-text { color: #fff5e6; line-height: 1.6; }
+.sw-hero .sw-switch-text span { color: #eadcca; font-size: 13px; }
+.sw-hero .sw-switch:focus-visible { outline: 2px solid #fff5da; outline-offset: 7px; }
+@media(max-width: 560px) {
+  .sw-hero { height: 100svh; }
+  .sw-hero .sw-eyebrow { font-size: 11px; gap: 10px; letter-spacing: .1em; color: #f1e7d5; }
+  .sw-hero .sw-eyebrow i { width: 20px; }
+  .sw-hero-copy { bottom: clamp(194px, 25svh, 240px); }
+  .sw-switch-wrap { bottom: clamp(102px, 13svh, 144px); gap: 16px; }
+  .sw-hero::after { background: linear-gradient(0deg,#0e0904dc 0%,#130f0a70 40%,transparent 67%),linear-gradient(180deg,#110d0866,transparent 20%); }
+}
+
+.sw-type-list li > button { position:absolute; inset:0; width:100%; z-index:1; padding:0; border:0; background:transparent; cursor:zoom-in; }
+.sw-type-list li > button:focus-visible { outline:2px solid #765338; }
+.sw-type-list li .nm::after { content:" ＋"; font:400 18px var(--display); vertical-align:super; color:#845c37; }
+.sw-inspect { position:fixed; padding:0; margin:auto; border:0; width:min(86vw,740px); max-height:92svh; background:#13110e; color:#faf6ef; }
+.sw-inspect::backdrop { background:#0d0b09de; }
+.sw-inspect form { position:absolute; right:14px; top:14px; }
+.sw-inspect button { color:white; background:#100e0bcf; padding:10px 18px; min-height:44px; border-radius:30px; border:1px solid #ffffff50; }
+.sw-inspect img { display:block; width:100%; max-height:68svh; object-fit:contain; }
+.sw-caption { padding:20px 24px; }
+.sw-caption h3,.sw-caption p { margin:0; }
+.sw-caption p { color:#ded4c4; margin-top:6px; font-size:15px; }
+body:has(.sw-inspect[open]) { overflow:hidden; }
+
+.sw-inspect .sw-caption { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; align-items:center; }
+.sw-caption small { display:block; font-size:11px; letter-spacing:.13em; color:#ebb879; margin-bottom:6px; }
+.sw-caption h3 { font-size:23px; }
+.sw-caption nav { display:flex; gap:6px; }
+.sw-caption nav button { display:grid; place-items:center; background:none; width:44px; padding:0; font-size:20px; }
+.sw-caption nav button:is(:focus-visible,:hover) { background:#f3c17d; color:#201912; }
+.sw-inspect img { max-height:calc(92svh - 158px); }
+@media(max-width:560px){ .sw-inspect { width:92vw; } .sw-caption { padding:16px; } .sw-caption p { line-height:1.5; font-size:14px; } }

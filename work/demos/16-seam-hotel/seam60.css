@@ -21,3 +21,54 @@ html body.journey-film .korean-title { font-weight: 400; }
   .end-wordmark { bottom: 22vh; font-size: 34vw; }
 }
 @media (prefers-reduced-motion: reduce) { .end-wordmark { transition: none; } }
+
+/* 입구의 빛을 남기고 왼쪽의 제목과 하단 장면 선택에만 그늘을 더한다. */
+body.journey-film #stage[data-scene="arrival"] .shade {
+  background: linear-gradient(90deg,#0a1614ac, #141f1b45 47%, transparent 78%),
+    linear-gradient(0deg,#101a17df,transparent 29%,transparent 70%,#111b16ac);
+}
+html body.journey-film .scene-copy .hero-line { color: #fffdf5; text-shadow: 0 2px 12px #1018159c; }
+html body.journey-film .chapter-name { font-size: 13px; }
+html body.journey-film .mode-button { min-width: 44px; min-height: 44px; }
+@media (max-width:700px) {
+  body.journey-film #stage[data-scene="arrival"] .shade {
+    background: linear-gradient(180deg,#152121b8 0%,#161e1b80 30%,#11191482 45%,#11191410 64%,#101a17e0 100%);
+  }
+  html body.journey-film .chapter-name { font-size: 12px; }
+  html body.journey-film .scene-copy[data-scene="0"] .hero-line { font-size: clamp(17px,4.9vw,21px); }
+}
+
+#room-dialog .photo-jumps { display:flex; gap:clamp(20px,5vw,58px); margin:0 auto 18px; max-width:1320px; border-block:1px solid #30322640; }
+.photo-jumps button { appearance:none; display:flex; align-items:center; gap:10px; min-height:52px; padding:0; border:0; background:transparent; font:inherit; font-size:15px; color:inherit; cursor:pointer; }
+.photo-jumps i { font:italic 18px 'Bodoni Moda',Georgia,serif; }
+.photo-jumps button:is(:focus-visible,:hover) { text-decoration:underline; text-underline-offset:5px; }
+#room-dialog figure { scroll-margin-top:76px; }
+
+/* Keep the sunlit corridor open beyond the right edge of the lettering. */
+html body.journey-film #stage:has(.scene-copy[data-scene="0"].is-current) .shade {
+  background:linear-gradient(90deg,#0f1b18c4 0%,#111c19af 29%,#15201d8c 42%,transparent 67%),
+    linear-gradient(0deg,#101a17df,transparent 31%,transparent 65%,#101a17a6);
+}
+html body.journey-film #arrival-heading { width:fit-content; max-width:100%; text-shadow:0 2px 16px #18211b44; }
+@media(max-width:700px) {
+  html body.journey-film #stage:has(.scene-copy[data-scene="0"].is-current) .shade {
+    background:linear-gradient(180deg,#152121bf 0%,#141e1ab0 28%,#101914a6 46%,#11191412 65%,#101a17ed 100%);
+  }
+  html body.journey-film .scene-copy[data-scene="0"] .hero-title { font-size:clamp(50px,16.6vw,100px); margin-bottom:16px; }
+}
+
+@media(min-width:701px) {
+  html body.journey-film #stage:has(.scene-copy[data-scene="0"].is-current) .shade::before {
+    content:""; position:absolute; inset:24% 46% 12% 0; pointer-events:none;
+    -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+    mask-image:radial-gradient(ellipse 62% 54% at 44% 52%,black 45%,transparent);
+  }
+}
+
+@media(max-width:360px) {
+  body.journey-film #stage:has(.scene-copy[data-scene="0"].is-current) .shade::before {
+    content:""; position:absolute; inset:14% 0 47%; pointer-events:none;
+    -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
+    mask-image:linear-gradient(transparent,black 21%,black 76%,transparent);
+  }
+}

@@ -419,8 +419,8 @@
   addEventListener('keydown',event=>{
     if (modal.open || event.altKey || event.ctrlKey || event.metaKey || event.target.closest('input,textarea,select,[contenteditable=true]')) return;
     let target;
-    if(event.key==='PageDown') target=Math.min(maxIndex,active+1);
-    if(event.key==='PageUp') target=Math.max(0,active-1);
+    if(event.key==='ArrowRight'||event.key==='PageDown') target=Math.min(maxIndex,active+1);
+    if(event.key==='ArrowLeft'||event.key==='PageUp') target=Math.max(0,active-1);
     if(event.key==='Home') target=0;
     if(event.key==='End') target=maxIndex;
     if(target !== undefined){event.preventDefault();go(target);}
@@ -429,6 +429,12 @@
   document.querySelector('[data-open-story]').addEventListener('click',event=>{
     modalOpener=event.currentTarget; modal.showModal();
     modal.querySelector('.story-body').scrollTop=0; mediaState();
+  });
+  modal.querySelectorAll('[data-scene-jump]').forEach(button => {
+    button.addEventListener('click', () => {
+      modal.close();
+      go(Number(button.dataset.sceneJump));
+    });
   });
   document.querySelector('.story-close').addEventListener('click',()=>modal.close());
   modal.addEventListener('click',event=>{if(event.target===modal){const r=modal.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)modal.close();}});

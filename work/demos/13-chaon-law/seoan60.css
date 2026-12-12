@@ -71,7 +71,7 @@ button { cursor: pointer; }
 body.ready .sa-hero-title .ln > span { transform: none; }
 .sa-hero-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-top: 40px; }
 .sa-hero-foot p { margin: 0; color: var(--muted); font-size: 15px; }
-.sa-hero-photo { grid-row: 1 / 3; grid-column: 2; margin: 0; overflow: hidden; clip-path: inset(100% 0 0 0); transition: clip-path 1.5s var(--ease) .15s; }
+.sa-hero-photo { grid-row: 1 / 3; grid-column: 2; margin: 0; overflow: hidden; clip-path: inset(100% 0 0 0); transition: clip-path 1.05s var(--ease) .08s; }
 body.ready .sa-hero-photo { clip-path: inset(0 0 0 0); }
 .sa-hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; transform: scale(1.15); transition: transform 2.4s var(--ease) .15s; }
 body.ready .sa-hero-photo img { transform: scale(1); }
@@ -87,7 +87,7 @@ body.ready .sa-hero-photo img { transform: scale(1); }
 .sa-file .sa-label { color: #9aa3ad; }
 .sa-file-copy { display: flex; flex-direction: column; }
 .sa-file-steps { list-style: none; margin: auto 0 28px; padding: 0; }
-.sa-file-steps li { display: flex; gap: 20px; align-items: baseline; padding: 14px 0; border-top: 1px solid #ffffff22; opacity: .35; transition: opacity .5s var(--ease); }
+.sa-file-steps li { display: flex; gap: 20px; align-items: baseline; padding: 14px 0; border-top: 1px solid #ffffff22; opacity: .76; transition: opacity .5s var(--ease); }
 .sa-file-steps li.on { opacity: 1; }
 .sa-file-steps b { font-family: var(--display); font-size: clamp(20px, 1.8vw, 28px); font-weight: 700; min-width: 5.2em; }
 .sa-file-steps span { color: #b6bec7; font-size: 15px; }
@@ -262,3 +262,52 @@ body.ready .sa-hero-photo img { transform: scale(1); }
   .sa-visit-photo img, .sa-quote-photo img { transform: none; }
   .sa-area-body { animation: none; }
 }
+
+/* 좁은 화면에서도 업무 분야를 한 줄로 두고 건축의 선을 첫 장에 남긴다. */
+.sa-hero-title { line-height: 1.035; }
+.sa-hero-foot p { text-wrap: pretty; line-height: 1.75; }
+.sa-hero .sa-label { color: #3f4650; }
+.sa-hero-photo img { object-position: 50% 90%; }
+@media (max-width: 960px) {
+  .sa-hero .sa-hero-photo { height: clamp(220px, 61vw, 375px); }
+  .sa-hero-text { padding: 100px var(--gutter) 30px; }
+  .sa-hero .sa-label { font-size: 11px; gap: 9px; letter-spacing: .055em; }
+  .sa-hero .sa-label span + span::before { width: 14px; margin-right: 9px; }
+  .sa-hero-title { margin-top: 10px; }
+  .sa-hero-foot { margin-top: 24px; gap: 18px; }
+}
+
+.sa-prepare { display:inline-flex; min-height:44px; align-items:center; margin-top:18px; font-size:15px; font-weight:600; color:inherit; text-decoration:underline; text-underline-offset:6px; }
+.sa-prepare:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+
+.sa-tabs li { position:relative; }
+.sa-tabs button { color:inherit; text-align:left; font:inherit; width:100%; border:0; padding:0; background:none; cursor:pointer; }
+.sa-tabs button::before { content:""; position:absolute; inset:0; }
+.sa-tabs button::after { content:"↘"; position:absolute; right:16px; bottom:19px; color:var(--seal); font:400 17px/1 sans-serif; }
+.sa-tabs button:is(:hover,:focus-visible) { color:var(--seal); }
+.sa-sheet:focus-visible { outline:2px solid #f6d6b6; outline-offset:5px; }
+
+.sa-file-steps li.on { border-top-color:#f1ccb3; }
+
+/* The same four dates reappear in the consultation guide. */
+.sa-hero-photo { position:relative; isolation:isolate; background:#ced6da; }
+.sa-hero-photo > img { position:absolute; inset:0; }
+.sa-hero-photo::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(#edf0f024 2%,#15273930 35%,#07141ede 100%); }
+.sa-dossier { position:absolute; z-index:2; width:min(68%,49vh); left:50%; top:55%; color:#182029; transform:translate(-50%,-50%) rotate(-6deg); container-type:inline-size; }
+.sa-dossier::before,.sa-dossier::after,.sa-dossier-page { box-shadow:1px 7px 18px #111d2840,0 1px 2px #111d2840; }
+.sa-dossier::before,.sa-dossier::after { position:absolute; content:""; inset:0; background:#e4ddd0; transform:rotate(12deg) translate(3%,2%); }
+.sa-dossier::after { background:#f5f2ea; transform:rotate(6deg); }
+.sa-dossier-page { position:relative; z-index:1; padding:8cqw 9cqw 16cqw; background:linear-gradient(115deg,#fffef9,#f4f2e9 74%,#f9f8f2); }
+.sa-dossier-head { display:flex; justify-content:space-between; align-items:center; font:700 4.4cqw/1.3 var(--display); letter-spacing:.04em; padding-bottom:3cqw; border-bottom:1px solid #202b37; }
+.sa-dossier-head span { font:500 2.6cqw/1.4 var(--sans); letter-spacing:.12em; }
+.sa-dossier strong { display:block; margin:10cqw 0 2cqw; font:800 10cqw/1.2 var(--display); letter-spacing:-.055em; }
+.sa-dossier p { color:var(--seal); font-size:3.5cqw; margin:0 0 9cqw; }
+.sa-dossier ol { padding:0; margin:0; list-style:none; }
+.sa-dossier li { display:flex; align-items:center; gap:7cqw; padding:3.3cqw 0; border-top:1px solid #13203236; font-size:4cqw; }
+.sa-dossier time { font:italic 5.2cqw/1.3 Georgia,serif; min-width:13cqw; }
+@media(max-width:960px){
+  .sa-hero .sa-hero-photo { height:clamp(245px,71vw,378px); }
+  .sa-dossier { width:min(64%,310px); top:18%; transform:translateX(-50%) rotate(-7deg); }
+}
+
+@media(max-width:960px) { .sa-dossier li:nth-child(n+3) { display:none; } .sa-dossier-page { padding-bottom:26cqw; } }

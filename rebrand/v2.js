@@ -88,7 +88,7 @@ const splitObserver = new IntersectionObserver(
         splitObserver.unobserve(entry.target);
       }
     }),
-  { threshold: 0.3 },
+  { threshold: 0.12 },
 );
 document.querySelectorAll("[data-split]").forEach((el) => splitObserver.observe(el));
 
@@ -135,15 +135,24 @@ const marquees = [...document.querySelectorAll(".v2-marquee")].map((el) => {
   const state = { el, track, dir: Number(el.dataset.direction) || 1, x: 0, half: 1, hover: 1, visible: false };
   el.addEventListener("pointerenter", () => (state.hovering = true));
   el.addEventListener("pointerleave", () => (state.hovering = false));
-  el.addEventListener("focusin", () => (state.hovering = true));
-  el.addEventListener("focusout", () => (state.hovering = false));
+  el.addEventListener("focusin", ({ target }) => {
+    state.hovering = true;
+    if (target.matches(":focus-visible")) target.scrollIntoView({ block: "nearest", inline: "nearest" });
+  });
+  el.addEventListener("focusout", ({ relatedTarget }) => {
+    if (el.contains(relatedTarget)) return;
+    state.hovering = el.matches(":hover");
+    if (motionOn()) el.scrollLeft = 0;
+  });
   new IntersectionObserver(([entry]) => (state.visible = entry.isIntersecting)).observe(el);
   return state;
 });
 function measureMarquees() {
   marquees.forEach((m) => {
     const gap = parseFloat(getComputedStyle(m.track).columnGap) || 0;
-    m.half = (m.track.scrollWidth + gap) / 2 || 1;
+    // 움직임을 멈추면 복제본이 숨겨지므로 원래 여섯 장의 폭으로 계산한다.
+    const originals = m.track.querySelectorAll("li:not([aria-hidden])");
+    m.half = (parseFloat(getComputedStyle(originals[0]).width) + gap) * originals.length;
     if (m.dir < 0 && m.x === 0) m.x = -m.half;
   });
 }
@@ -163,7 +172,7 @@ const factsObserver = new IntersectionObserver(
       factsObserver.disconnect();
     }
   },
-  { threshold: 0.35 },
+  { threshold: 0.125 },
 );
 const facts = document.querySelector(".v2-facts");
 if (facts) factsObserver.observe(facts);
@@ -171,9 +180,8 @@ if (facts) factsObserver.observe(facts);
 // 05 함께하는 일: 줄이 그어지고, 모바일에서는 화면 가운데 오면 실크가 글자를 훑는다.
 const services = [...document.querySelectorAll(".v2-service")];
 
-// 모바일에서 작업과 띠를 보는 동안 하단 문의 버튼이 이미지를 가리지 않게 한다.
-// 떠 있는 문의 버튼은 작업 이미지와 문의 띠를 가리지 않는다. 이 구간들은 끝에 자기 문의 띠가 있다.
-const guarded = [".v2-works", ".v2-sites", ".v2-recent"].map((selector) => document.querySelector(selector)).filter(Boolean);
+// 소개 사진과 작업을 보는 동안에는 헤더의 문의 버튼만 남긴다.
+const guarded = [".v2-manifesto-media", ".v2-works", ".v2-sites", ".v2-recent"].map((selector) => document.querySelector(selector)).filter(Boolean);
 const guardState = new Map();
 const guardObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => guardState.set(entry.target, entry.isIntersecting));
@@ -315,11 +323,11 @@ function frame(now) {
     const p = on ? clamp(-r.top / Math.max(1, r.height - vh)) : 1;
     const n = chars.length;
     chars.forEach((ch, i) => {
-      const local = on ? ease(clamp((p * 1.3 - (i / n) * 0.95) * 5)) : 1;
+      const local = on ? ease(clamp((p * 1.4 - (i / n) * 0.86) * 5)) : 1;
       ch.style.setProperty("--p", local.toFixed(3));
       ch.style.setProperty("--drift", `${(p * 140).toFixed(1)}px`);
     });
-    foot?.style.setProperty("--foot", on ? ease(clamp((p - 0.78) / 0.14)).toFixed(3) : "1");
+    foot?.style.setProperty("--foot", on ? ease(clamp((p - 0.54) / 0.27)).toFixed(3) : "1");
     manifesto.style.setProperty("--mp", on ? p.toFixed(3) : "0.5");
   }
 
@@ -343,13 +351,14 @@ function frame(now) {
   const narrow = !wide();
   marquees.forEach((m) => {
     if (!on) return;
+    if (wasPaused && !m.el.matches(":focus-within")) m.el.scrollLeft = 0;
     m.hover = m.hovering ? 0 : m.hover + (1 - m.hover) * (1 - Math.exp(-dt * 5));
     if (!m.visible) return;
-    const speed = Math.min(narrow ? 90 : 120, 28 + Math.abs(velocity) * 0.12) * Math.sign(velocity || 1);
+    const speed = Math.min(narrow ? 52 : 76, 22 + Math.abs(velocity) * 0.045);
     m.x -= m.dir * speed * m.hover * dt;
     if (m.x <= -m.half) m.x += m.half;
     if (m.x > 0) m.x -= m.half;
-    const skew = m.hovering ? 0 : clamp(velocity * -0.003, narrow ? -1 : -2, narrow ? 1 : 2) * m.dir;
+    const skew = m.hovering ? 0 : clamp(velocity * -0.0003, -0.4, 0.4) * m.dir;
     m.track.style.setProperty("--x", `${m.x.toFixed(2)}px`);
     m.track.style.setProperty("--skew", `${skew.toFixed(2)}deg`);
   });

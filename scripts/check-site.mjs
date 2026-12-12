@@ -37,20 +37,32 @@ assert(count(html, /<main\b/gi) === 1, 'index.html must contain exactly one <mai
 assert(count(html, /<h1\b/gi) === 1, 'index.html must contain exactly one <h1>.');
 assert(/<h1 class="hero-title">/.test(html) && html.includes('<span>Beyond</span><span>the <em>ordinary.</em></span>'), 'Restore the original English hero and its type structure');
 assert(!html.includes('class="hero-message"'), 'Do not reintroduce the rejected Korean hero');
-assert(html.includes('<span class="hero-role">브랜드 마케팅 스튜디오</span>') && html.includes('눈길이 머물고,<br />브랜드가 기억되도록.'), 'Keep the large original hero with the updated service introduction');
+assert(html.includes('<span class="hero-role">브랜드 마케팅 스튜디오</span>') && html.includes('한순간의 눈길에서<br />오랜 기억으로'), 'Keep the large original hero with the updated service introduction');
 assert(html.includes('웹사이트, 콘텐츠, 사진 및 영상'), 'Keep the user-approved service order');
 assert(/id="hero-cta-btn" href="#contact">프로젝트 문의/.test(html), 'Primary hero inquiry leads to consultation guidance');
 assert(/class="hero-portfolio" href="\/work"/.test(html), 'Secondary hero link opens the portfolio');
 assert(/\.ad-mode \.hero-portfolio/.test(styles), 'Paid landing keeps its focused inquiry path');
 assert(html.includes('첫 상담은 한 시간 이내로 진행합니다.'), 'Keep the improved lower consultation guidance');
 assert(!html.includes('무료 진단'), 'Do not invent an unconfirmed free diagnosis offer');
-assert(html.includes('함께 일하는 방식') && html.includes('목표와 예산, 일정에 맞춰 작업 범위를 정하고'), 'Describe the collaboration process');
+assert(html.includes('함께 일하는 방식') && html.replace(/<[^>]*>/g, '').includes('목표와 예산, 일정에 맞춰 작업 범위를 정합니다.'), 'Describe the collaboration process');
 assert(!html.includes('대표가 직접') && !html.includes('대표는 초기 상담'), 'Do not reintroduce representative-led sales copy');
 assert(count(html, /<details\b/gi) >= 1, 'FAQ must use native <details>.');
 assert(count(html, /브랜드 사례 \/ 자체 콘셉트 시안/g) === 3, 'Brand cases must keep own-concept labels; detailed provenance is checked on work pages.');
-assert(count(html, /<a class="v2-tile" href="\/work\/feed-[a-z-]+"[^>]*><img src="\/work\/assets\/feed\/feed-[a-z-]+-1-thumb\.webp"/g) === 26, 'Recent work strip shows the twenty-six published feed covers, each linked to its page');
+const intro = html.match(/<section class="v2-manifesto"[\s\S]*?<\/section>/)?.[0] || '';
+const introImages = [...intro.matchAll(/<img src="([^"]+)"/g)].map(([, src]) => src);
+assert(introImages.length === 4 && new Set(introImages).size === 4 && !intro.includes('feed-slurp'), 'The studio introduction uses four distinct photographs without the ramen shot');
+assert(introImages.every(src => fs.existsSync(path.join(projectRoot, src))), 'Studio introduction photos must exist');
+const featuredFeeds = [...html.matchAll(/<a class="v2-tile" href="\/work\/feed-([a-z-]+)"[^>]*><img src="\/work\/assets\/feed\/feed-\1-1-thumb\.webp"/g)];
+assert(count(html, /class="v2-marquee-track"/g) === 1 && count(html, /class="v2-tile"/g) === 6 &&
+  featuredFeeds.map(match => match[1]).join(',') === 'murmur,halm,lees,stamen,wolha,dune',
+  'The selected feed row must match all six covers to their work pages');
 assert(!html.includes('/redesign-v2/') && !html.includes('/rebrand/strip/'), 'Home must not use unpublished strip drafts');
-assert(count(html, /<li class="v2-site v2-site-(?:wide|narrow)(?: v2-site-light)?"><a href="\/work\/demos\/[0-9a-z-]+\/" target="_blank" rel="noopener noreferrer"/g) === 8, 'Websites wall opens all eight samples in new tabs');
+const featuredSites = [...html.matchAll(/<li class="v2-site v2-site-(?:wide|narrow)(?: v2-site-light)?"><a href="\/work\/demos\/([0-9a-z-]+)\/" target="_blank" rel="noopener noreferrer"/g)];
+assert(count(html, /class="v2-site v2-site-/g) === 4 &&
+  featuredSites.map(match => match[1]).join(',') === '18-formkey-productivity,15-nocte,17-bananablack,16-seam-hotel',
+  'The homepage opens the four selected site demos in order');
+assert(html.includes('href="/work?category=website#gallery"') && html.includes('href="/work?category=carousel#gallery"'),
+  'Keep the complete website and Instagram galleries reachable from the homepage');
 
 [
   '브랜드 마케팅 스튜디오, 오로라의소리입니다.',
@@ -86,7 +98,7 @@ assert(!html.includes('콘텐츠 마케팅"'), 'Old V2 Open Graph alt or metadat
 assert(/href=["']\/rebrand\/style\.css\?v=62["']/.test(html), 'Homepage must load the current stylesheet.');
 assert(/prefers-reduced-motion/.test(styles), 'Reduced-motion handling is required.');
 assert(/resonance\.webp/.test(html) && /resonance\.webp/.test(styles), 'Hero must keep a static silk fallback.');
-assert(ogCard.includes('브랜드 마케팅 스튜디오') && ogCard.includes('브랜드가 기억되도록.') && ogCard.includes('/rebrand/assets/resonance.webp'), 'OG render source must match the current silk homepage.');
+assert(ogCard.includes('브랜드 마케팅 스튜디오') && ogCard.includes('한순간의 눈길에서<br />오랜 기억으로') && ogCard.includes('/rebrand/assets/resonance.webp'), 'OG render source must match the current silk homepage.');
 
 ['README.md', 'AGENTS.md', 'CLAUDE.md', 'docs/', 'prd.md', 'dev-server.mjs', 'scripts/', 'design-qa.md'].forEach((privatePath) => {
   assert(vercelIgnore.split(/\r?\n/).includes(privatePath), `Internal path must be excluded from Vercel: ${privatePath}`);
@@ -132,7 +144,7 @@ assert(allKakaoLinks.every((tag) => tag.includes(approvedKakaoUrl)), 'All Kakao 
 assert(/href=["']\/terms\.html["']/.test(html), 'Terms link must be root-relative.');
 assert(/href=["']\/privacy\.html["']/.test(html), 'Privacy link must be root-relative.');
 assert(/type="module" src="\/rebrand\/app\.js\?v=11"/.test(html), 'Production must load the quiet default-music controller.');
-assert(/src=["']\/analytics\.js\?v=9["']/.test(html), 'index.html must load analytics.js?v=9.');
+assert(/src=["']\/analytics\.js\?v=10["']/.test(html), 'index.html must load analytics.js?v=10.');
 
 assert(count(html, /fbq\(['"]track['"],\s*['"]PageView['"]\)/g) === 1, 'Meta PageView must be sent exactly once.');
 assert(!/createElement\(['"]noscript['"]\)/.test(html), 'Do not create a dynamic Meta noscript fallback.');

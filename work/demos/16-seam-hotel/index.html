@@ -13,9 +13,9 @@
   <link rel="preload" href="assets/flow-journey/poster.webp" as="image">
   <link rel="stylesheet" href="style.css?v=4">
   <link rel="stylesheet" href="journey.css?v=6">
-  <link rel="stylesheet" href="seam60.css?v=60.0">
+  <link rel="stylesheet" href="seam60.css?v=61.0">
   <script defer src="app.js?v=7"></script>
-  <script defer src="journey.js?v=4"></script>
+  <script defer src="journey.js?v=61.0"></script>
 </head>
 <body class="flow-film journey-film" data-film="flow-journey">
   <a class="skip-link" href="#journey">호텔 여정으로</a>
@@ -90,9 +90,13 @@
     <div class="detail-wordmark" aria-hidden="true">SEAM</div>
     <button class="close-dialog light-button" type="button" aria-label="객실 상세 닫기"><span>닫기</span><img class="icon" src="assets/icons/x.svg" alt="" aria-hidden="true"></button>
     <div class="detail-intro"><div><p class="eyebrow">A ROOM AT SEAM</p><h2 id="detail-heading" lang="en">A room.<br><em>A horizon.</em></h2></div><div class="detail-description"><p class="detail-korean">방의 끝에서,<br>바다가 시작됩니다.</p><p>밝은 리넨과 따뜻한 목재, 빛이 머무는 석재.<br>열린 문 너머로 테라스와 바다가 이어집니다.</p></div></div>
-    <figure class="detail-room"><img src="assets/flow-journey/room.webp" width="1920" height="1080" alt="오른편의 밝은 리넨 침대와 왼편의 열린 바다 통로가 보이는 객실"><figcaption><span class="figure-number">01</span><span class="figure-label">The room</span><span>리넨과 목재, 오후의 빛</span></figcaption></figure>
+    <nav class="photo-jumps" aria-label="사진 바로가기">
+      <button type="button" data-photo="room"><i>01</i> 객실 ↓</button>
+      <button type="button" data-photo="terrace"><i>02</i> 테라스 ↓</button>
+    </nav>
+    <figure class="detail-room" tabindex="-1"><img src="assets/flow-journey/room.webp" width="1920" height="1080" alt="오른편의 밝은 리넨 침대와 왼편의 열린 바다 통로가 보이는 객실"><figcaption><span class="figure-number">01</span><span class="figure-label">The room</span><span>리넨과 목재, 오후의 빛</span></figcaption></figure>
     <div class="detail-interlude"><p lang="en">From linen<br><em>to the horizon.</em></p><p>문 하나를 지나면,<br>바다가 하루의 풍경이 됩니다.</p></div>
-    <figure class="detail-terrace"><img src="assets/flow-journey/terrace.webp" width="1920" height="1080" alt="밝은 석재 테라스, 낮은 유리 난간과 바다"><figcaption><span class="figure-number">02</span><span class="figure-label">The terrace</span><span>잠시, 바다 쪽으로</span></figcaption></figure>
+    <figure class="detail-terrace" tabindex="-1"><img src="assets/flow-journey/terrace.webp" width="1920" height="1080" alt="밝은 석재 테라스, 낮은 유리 난간과 바다"><figcaption><span class="figure-number">02</span><span class="figure-label">The terrace</span><span>잠시, 바다 쪽으로</span></figcaption></figure>
     <footer class="detail-footer"><div><p class="detail-signature" lang="en">Between land &amp; sea.</p><p>SEAM은 AI 영상으로 공간과 인터랙션을 탐구하는<br>호텔 포트폴리오 시안입니다.</p><p class="music-credit">Music: <a href="https://www.scottbuckley.com.au/library/reverie/" target="_blank" rel="noopener">Reverie by Scott Buckley</a><br>Released under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Web audio re-encoded.</p></div><button class="return-button light-button" type="button"><span>여정으로 돌아가기</span><img class="icon" src="assets/icons/arrow-up-right.svg" alt="" aria-hidden="true"></button></footer>
   </dialog>
 </body>

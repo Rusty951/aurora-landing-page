@@ -52,6 +52,14 @@
     });
   });
 
+  // 목차에서 항목을 선택하면 현재 필터에 가려진 글도 바로 읽을 수 있다.
+  $$('.nt-contents a').forEach(link => link.addEventListener('click', () => {
+    const card = document.querySelector(link.hash);
+    if (card.hidden) $('[data-filter="all"]').click();
+    card.classList.add('in');
+    card.focus({ preventScroll: true });
+  }));
+
   // 기록 분류
   const cards = $$('[data-grid] .nt-card'), count = $('[data-count]');
   $$('[data-filter]').forEach(b => b.addEventListener('click', () => {
@@ -65,6 +73,33 @@
     });
     count.textContent = `기록 ${n}편`;
   }));
+
+  const reader = $('.nt-reader');
+  const pageTitle = $('#reader-title');
+  const nextNote = $('[data-next-note]');
+  let current;
+  function read(card) {
+    current = card;
+    const source = $('img', card);
+    const photo = $('img', reader);
+    photo.src = source.currentSrc || source.src;
+    photo.alt = source.alt;
+    $('[data-folio]').textContent = 'Nº 0' + (cards.indexOf(card) + 1) + '　/　' + $('.cat',card).textContent.split(',')[0];
+    pageTitle.textContent = $('h3',card).textContent;
+    $('[data-essay]').replaceChildren($('template',card).content.cloneNode(true));
+    const more = cards.slice(cards.indexOf(card)+1).find(item => !item.hidden);
+    nextNote.textContent = more ? '다음 기록　' + $('h3',more).textContent + ' →' : '목록으로 돌아가기 ↑';
+    if (!reader.open) reader.showModal();
+    else pageTitle.focus({preventScroll:true});
+    reader.scrollTop = 0;
+  }
+  cards.forEach(card => $('[data-read]',card).addEventListener('click', () => read(card)));
+  nextNote.addEventListener('click', () => {
+    const next = cards.slice(cards.indexOf(current)+1).find(item => !item.hidden);
+    if (next) read(next);
+    else reader.close();
+  });
+  reader.addEventListener('click', e => { if (e.target === reader) reader.close(); });
 
   // 알림 신청 시연
   const nf = $('[data-notify]'), msg = $('[data-notify-msg]');

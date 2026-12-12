@@ -216,7 +216,7 @@ body.work-image-open { overflow:hidden; }
 .work-kinds button { padding:9px 0; min-height:44px; font-size:17px; }
 .work-filters { flex:0 1 auto; margin:0; display:flex; gap:6px; }
 .work-filters button { min-height:44px; }
-#gallery { scroll-margin-top:var(--work-header-height); }
+
 .work-card,.work-sketches>summary { scroll-margin-top:calc(var(--work-header-height) + var(--work-controls-height) + 20px); }
 .work-group-title { display:flex; gap:10px; align-items:center; margin:0 0 22px; font-size:13px; font-weight:400; color:var(--muted); }
 .work-group-title span,#work-sketch-count { font-size:12px; font-variant-numeric:tabular-nums; color:var(--muted); }
@@ -331,4 +331,62 @@ body.work-image-open { overflow:hidden; }
  .work-cases-grid { grid-template-columns:1fr; gap:32px; }
  .work-case-image { aspect-ratio:16/10; }
  .work-case-steps { font-size:15px; }
+}
+
+/* 분류 링크로 들어올 때 고정 메뉴 아래에 선택한 작품 목록을 맞춘다. */
+html:has(body.work-page #gallery) { scroll-padding-top:0; }
+#gallery { scroll-margin-top:var(--work-header-height,110px); }
+.work-page .work-intro { padding-top:calc(var(--work-header-height,110px) + 56px); }
+.work-page .work-intro h1 { font-size:clamp(38px,4.8vw,76px); line-height:1.24; }
+.work-cases .work-cases-lead { font-size:16px; line-height:1.75; color:#c6bfce; }
+.work-card .work-image { border-radius:10px; }
+.work-page .work-detail-intro { padding-block:144px 36px; }
+.work-detail-intro .work-back { margin:0 0 20px; min-height:44px; }
+.work-detail-intro h1 { margin:16px 0; font-size:clamp(48px,6.5vw,104px); line-height:1.1; text-wrap:balance; }
+.work-detail-intro.work-series-intro h1 { margin:0 0 14px; font-size:clamp(42px,5.4vw,84px); }
+.work-detail-lead .work-badge { border:0; padding:0; font-size:13px; color:#c2b9ce; opacity:1; }
+.work-detail-intro .work-detail-lead { gap:14px; }
+.work-detail-intro .work-detail-lead>p { font-size:clamp(17px,1.45vw,23px); line-height:1.65; }
+.work-detail-body .work-sample-actions { padding:0 0 30px; }
+.work-sample-actions>a { border-radius:48px; min-height:48px; }
+.work-webscreens img,.work-detail-image img { border-radius:9px; }
+.work-detail-body .work-triptych { grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,1.5vw,24px); }
+.work-detail-body .work-triptych .work-detail-image { margin:0; }
+.work-detail-body .work-triptych figcaption { font-size:13px; line-height:1.65; letter-spacing:0; }
+.work-story { margin-top:36px; border-top:1px solid var(--line); padding-top:38px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4vw; }
+.work-story .work-series-description { font:400 17px/1.85 var(--ko-reading); color:#c6bfce; padding:0; word-break:keep-all; overflow-wrap:anywhere; }
+.work-story .work-series-description:first-child { font-size:clamp(20px,1.75vw,26px); color:var(--white); line-height:1.6; }
+.work-detail-body .work-direction:not(:first-child) { margin-top:46px; border-top:1px solid var(--line); grid-template-columns:1fr 2fr; padding:44px 0 8px; }
+.work-detail-body .work-direction>div>p { font-size:17px; line-height:1.85; max-width:38em; }
+.work-page .work-disclosure { font-size:14px; }
+.work-page .work-project-nav { border-top:1px solid var(--line); }
+.work-page .work-cta { background:linear-gradient(120deg,#1a1825,#0b0c11 75%); }
+.work-page .work-cta-link { border-bottom:1px solid #bcb0ce80; }
+@media(max-width:760px) {
+ .work-page .work-intro { padding-block:146px 26px; }
+ .work-page .work-detail-intro { padding-block:130px 24px; }
+ .work-detail-intro .work-back { margin-bottom:12px; }
+ .work-detail-intro h1,.work-detail-intro.work-series-intro h1 { margin:6px 0 10px; font-size:clamp(33px,9.8vw,54px); line-height:1.2; overflow-wrap:anywhere; }
+ .work-detail-intro .work-intro-top { margin-bottom:14px; }
+ .work-detail-intro .work-detail-lead { gap:7px; flex-direction:column; align-items:start; }
+ .work-detail-lead .work-badge { font-size:12px; white-space:normal; line-height:1.6; }
+ .work-detail-body .work-triptych { grid-template-columns:1fr; gap:18px; }
+ .work-story,.work-detail-body .work-direction:not(:first-child) { grid-template-columns:1fr; margin-top:22px; gap:18px; padding-top:26px; }
+ .work-story .work-series-description,.work-detail-body .work-direction>div>p { font-size:16px; }
+ .work-detail-body .work-sample-actions { gap:12px; padding-bottom:24px; }
+ .work-sample-actions>p { font-size:13px; line-height:1.7; }
+ .work-page .work-controls { padding-bottom:12px; }
+}
+@media(prefers-reduced-motion:reduce){
+ .work-page .work-case a .work-case-image img,.work-page .work-image img { transition:none; transform:none; }
+}
+
+/* Keep artwork unobstructed and give each image set its own caption. */
+:is(#work-curated,#work-sketches) .work-view { display:none; }
+.work-name { display:flex; align-items:baseline; justify-content:space-between; gap:6px; margin-top:14px; font-size:clamp(16px,1.3vw,21px); font-weight:500; line-height:1.35; letter-spacing:-.025em; word-break:keep-all; }
+.work-name small { flex:none; font-size:13px; color:#cdc6d9; }
+#work-grid .work-name+.work-badge { margin-top:4px; font-size:12px; line-height:1.55; color:#bbb4c9; white-space:normal; }
+@media(max-width:720px) {
+ :is(#work-curated,#work-sketches)>.work-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 12px; }
+ .work-name { margin-top:10px; }
 }

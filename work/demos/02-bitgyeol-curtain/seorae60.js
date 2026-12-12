@@ -50,7 +50,19 @@
     { t: '오후 6시', n: '길게 눕는 저녁 빛', warm: .55, dark: .12 },
     { t: '밤 10시', n: '조명만 남은 밤', warm: .35, dark: .58 },
   ];
+  const fabrics = {
+    sheer: { tint:1, shade:0, note:'쉬어 너머로 번지는 빛' },
+    linen: { tint:1.14, shade:.14, note:'린넨 결 사이로 스미는 빛' },
+    black: { tint:.35, shade:.42, note:'암막을 친 방' },
+    layer: { tint:.8, shade:.27, note:'두 겹 사이로 잦아든 빛' }
+  };
   let mode = 'sheer', timeIndex = -1;
+  const hour = $('[data-hour]');
+  let manualAt = null;
+  hour.addEventListener('input', () => {
+    manualAt = scrollY;
+    applyLight(hour.valueAsNumber / (times.length - 1), true);
+  });
   const timeEl = $('[data-time]'), noteEl = $('[data-time-note]');
   $$('[data-mode]').forEach(b => b.addEventListener('click', () => {
     mode = b.dataset.mode;
@@ -75,7 +87,10 @@
     const vh = innerHeight, y = scrollY;
     header.classList.toggle('solid', y > 40);
     float?.classList.toggle('show', y > vh * 1.2);
-    if (reduce) { if (force) applyLight(0); return; }
+    if (reduce) {
+      if (force || timeIndex < 0) applyLight(hour.valueAsNumber / (times.length - 1), true);
+      return;
+    }
 
     // 사진 틀이 화면 가득 열린다.
     if (stage && frame) {
@@ -95,7 +110,9 @@
 
     if (light) {
       const r = light.getBoundingClientRect();
-      applyLight(clamp(-r.top / (r.height - vh)), force);
+      if (manualAt !== null && Math.abs(scrollY - manualAt) > 36) manualAt = null;
+      const p = innerWidth > 960 && innerHeight >= 680 && manualAt === null ? clamp(-r.top / Math.max(1, r.height - vh)) : hour.valueAsNumber / (times.length - 1);
+      applyLight(p, force);
     }
 
     speeds.forEach(f => {
@@ -114,14 +131,18 @@
     let warm = a.warm + (b.warm - a.warm) * f;
     let dark = a.dark + (b.dark - a.dark) * f;
     // 암막은 창으로 드는 빛을 대부분 막는다.
-    if (mode === 'black') { warm *= .35; dark = Math.min(.86, dark + .52); }
+    const fabric = fabrics[mode];
+    warm *= fabric.tint;
+    dark = Math.min(.79, dark * (1 - fabric.shade) + fabric.shade);
     light.style.setProperty('--warm', warm.toFixed(3));
     light.style.setProperty('--dark', dark.toFixed(3));
     const idx = Math.round(pos);
     if (idx !== timeIndex || force) {
       timeIndex = idx;
+      hour.value = String(idx);
+      hour.setAttribute('aria-valuetext', times[idx].t);
       timeEl.textContent = times[idx].t;
-      noteEl.textContent = mode === 'black' ? `${times[idx].n}, 암막으로 막은 방` : times[idx].n;
+      noteEl.textContent = times[idx].n + " / " + fabric.note;
     }
   }
 

@@ -38,6 +38,42 @@
   dialog.addEventListener('close', () => opener?.focus());
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
 
+  const inspect = $('.sw-inspect');
+  const types = $$('[data-types] li');
+  let fixtureIndex = 0;
+  function showFixture(li) {
+    fixtureIndex = types.indexOf(li);
+    $('[data-fixture-count]').textContent = 'LIGHT　0' + (fixtureIndex + 1) + ' / 0' + types.length;
+    const image = $('img', inspect);
+    image.src = li.dataset.img;
+    image.alt = $('img', li).alt;
+    $('h3', inspect).textContent = $('.nm', li).textContent;
+    $('p', inspect).textContent = $('.ds', li).textContent;
+    if (!inspect.open) inspect.showModal();
+  }
+  function turnFixture(direction) {
+    showFixture(types[(fixtureIndex + direction + types.length) % types.length]);
+  }
+  $('[data-prev-light]').addEventListener('click', () => turnFixture(-1));
+  $('[data-next-light]').addEventListener('click', () => turnFixture(1));
+  inspect.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') turnFixture(-1);
+    if (event.key === 'ArrowRight') turnFixture(1);
+  });
+  types.forEach(li => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', $('.nm', li).textContent + ' 조명 사진 확대');
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.addEventListener('click', () => showFixture(li));
+    li.append(button);
+  });
+  $$('[data-fixture]').forEach(link => link.addEventListener('click', e => {
+    e.preventDefault();
+    showFixture(types[Number(link.dataset.fixture)]);
+  }));
+  inspect.addEventListener('click', e => { if (e.target === inspect) inspect.close(); });
+
   // 조명 이름 위에서 사진이 마우스를 따라온다.
   const cursor = $('[data-cursor]'), cImg = $('img', cursor);
   if (!reduce) {

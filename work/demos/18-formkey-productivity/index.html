@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Formkey | One shortcut away</title>
 <meta name="description" content="검색부터 실행까지, 흩어진 작업을 한곳에 모으는 데스크톱 런처 브랜드 시안입니다.">
-<link rel="stylesheet" href="fk60.css?v=60.0">
-<script src="fk60.js?v=60.0" defer></script>
+<link rel="stylesheet" href="fk60.css?v=61.0">
+<script src="fk60.js?v=61.0" defer></script>
 </head>
 <body>
 <a class="fk-skip" href="#main">본문 바로가기</a>
@@ -36,6 +36,7 @@
     </div>
     <div class="fk-hero-foot up">
       <p>검색부터 실행까지,<br>흩어진 작업을 한곳에.</p>
+      <button type="button" class="fk-btn dark fk-try" data-launch>작업 검색 열기 <span aria-hidden="true">↗</span></button>
       <p class="fk-hint">키를 누르거나 <kbd>⌘</kbd> <kbd>K</kbd> 또는 <kbd>Ctrl</kbd> <kbd>K</kbd>를 눌러 보세요.</p>
     </div>
   </section>
@@ -44,7 +45,7 @@
     <div class="fk-stage-bg" aria-hidden="true"><img src="assets/hero-red.webp" width="1672" height="941" alt="" loading="lazy"></div>
     <header class="fk-stage-head">
       <p class="fk-label up" lang="en">01 / Less switching. More doing.</p>
-      <h2 id="search-title" class="fk-h2 up">검색창 하나에서,<br>필요한 작업으로.</h2>
+      <h2 id="search-title" class="fk-h2 up">메모부터 타이머까지,<br>검색 한 번으로.</h2>
     </header>
     <div class="fk-window up" data-palette="inline">
       <div class="fk-window-bar"><span></span><span></span><span></span><b lang="en">Formkey</b><small lang="en">Personal workspace</small></div>
@@ -164,7 +165,7 @@ Take the next small step.</textarea>
 
 <dialog class="fk-dialog" id="fk-launcher" aria-label="Formkey 검색 시연">
   <div class="fk-palette" data-palette="dialog">
-    <label class="fk-search"><span class="fk-hide">작업 검색</span><img src="assets/icons/magnifying-glass.svg" width="20" height="20" alt=""><input type="search" placeholder="작업 검색" autocomplete="off" data-input role="combobox" aria-expanded="true" aria-controls="fk-results-dialog" aria-autocomplete="list"><button type="button" class="fk-esc" data-close lang="en">ESC</button></label>
+    <label class="fk-search"><span class="fk-hide">작업 검색</span><img src="assets/icons/magnifying-glass.svg" width="20" height="20" alt=""><input type="search" placeholder="작업 검색" autocomplete="off" data-input role="combobox" aria-expanded="true" aria-controls="fk-results-dialog" aria-autocomplete="list"><button type="button" class="fk-esc" data-close aria-label="검색창 닫기">ESC</button></label>
     <div class="fk-palette-body">
       <div class="fk-results" id="fk-results-dialog" role="listbox" aria-label="검색 결과" data-results></div>
       <div class="fk-preview" data-preview aria-live="polite"></div>
