@@ -36,7 +36,7 @@ for (const path of routes) {
     if (url.hash) assert(readFileSync(target,'utf8').includes(`id="${url.hash.slice(1)}"`),path+' anchor exists: '+m[1]);
   }
   assert(html.includes('class="journal-mobile-nav"'),'Mobile journal navigation');
-  assert(html.includes('href="/#contact"'),'Existing consultation destination');
+  assert(html.includes('href="/contact"'),'Existing consultation destination');
 }
 for (const article of articles) {
   assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(article.slug),'Safe static route');

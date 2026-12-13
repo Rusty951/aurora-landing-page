@@ -11,6 +11,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
       "source": "/work",
       "destination": "/work/index.html"
     },
@@ -406,6 +410,11 @@
       "source": "/work/daybreak",
       "destination": "/work?category=images",
       "permanent": true
+    },
+    {
+      "source": "/youtube/contact",
+      "destination": "/contact?utm_source=youtube&utm_medium=social&utm_campaign=profile",
+      "permanent": false
     },
     {
       "source": "/youtube",

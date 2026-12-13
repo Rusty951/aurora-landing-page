@@ -78,3 +78,46 @@
   }
   update();
 })();
+// 문의 구간으로 보낼 때 도착 위치를 맞춘다. PC는 구간 머리말, 모바일은 폼 바로 위 안내 줄이 메뉴 아래에 온다.
+// 주소에 #contact를 달고 들어온 방문도 같은 자리에 닿게 한다.
+(() => {
+  const section = document.getElementById?.('contact');
+  if (!section || typeof window.scrollTo !== 'function') return;
+  const header = document.querySelector('.header');
+  const gap = 32;
+  const top = () => {
+    const mobile = window.innerWidth <= 700;
+    const guidance = mobile && section.querySelector('.contact-guidance');
+    // 머리말은 등장 효과로 잠시 밀려 있으므로 PC는 구간의 안쪽 여백이 끝나는 곳을 기준으로 잡는다.
+    const anchorTop = guidance
+      ? guidance.getBoundingClientRect().top
+      : section.getBoundingClientRect().top + (parseFloat(window.getComputedStyle(section).paddingTop) || 0);
+    const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+    return Math.max(0, window.scrollY + anchorTop - headerBottom - gap);
+  };
+  const go = behavior => window.scrollTo({ top: top(), behavior });
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href="#contact"]');
+    if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (window.location.hash !== '#contact') window.history.pushState(null, '', '#contact');
+    const smooth = window.getComputedStyle(document.documentElement).scrollBehavior === 'smooth';
+    go(smooth ? 'smooth' : 'instant');
+    if (!section.hasAttribute('tabindex')) section.setAttribute('tabindex', '-1');
+    section.focus({ preventScroll: true });
+  });
+
+  if (window.location.hash !== '#contact') return;
+  // 늦게 들어오는 글꼴과 이미지가 길이를 바꾸므로 방문자가 움직이기 전까지 몇 번 다시 맞춘다.
+  let settled = false;
+  const stop = () => { settled = true; };
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(type => window.addEventListener(type, stop, { once: true, passive: true }));
+  const arrive = () => { if (!settled) go('instant'); };
+  arrive();
+  window.addEventListener('load', () => {
+    arrive();
+    window.setTimeout(arrive, 400);
+    window.setTimeout(() => { arrive(); stop(); }, 1200);
+  }, { once: true });
+})();

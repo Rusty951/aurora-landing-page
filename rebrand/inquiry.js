@@ -1,4 +1,4 @@
-// Homepage inquiry form: validates, sends to /api/inquiry and reports the outcome in place.
+// Inquiry form on the homepage and /contact: validates, sends to /api/inquiry and reports the outcome in place.
 (() => {
   const form = document.getElementById('final-cta-group');
   if (!form || form.tagName !== 'FORM') return;
@@ -143,7 +143,7 @@
       if (!data.website.trim() && typeof window.gaTrack === 'function') {
         const type = ['브랜딩 디자인', '마케팅 운영', '기타 문의'].includes(data.inquiryType) ? data.inquiryType : '';
         try {
-          window.gaTrack('submit_inquiry', { button_id: submit.id, cta_location: 'final', inquiry_type: type });
+          window.gaTrack('submit_inquiry', { button_id: submit.id, cta_location: /^\/contact\/?$/.test(window.location.pathname) ? 'contact_page' : 'final', inquiry_type: type });
         } catch {
           // 측정이 차단돼도 이미 접수된 문의를 실패로 표시하지 않는다.
         }

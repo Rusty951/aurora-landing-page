@@ -51,7 +51,7 @@ function card(article, heading='h2', onHome=false) {
   return `<article class="journal-card"><a class="journal-card-image" href="/journal/${escape(article.slug)}" aria-label="${escape(listTitle(article))}"><img src="${escape(image)}" alt="${escape(alt)}" width="1440" height="810" loading="lazy" decoding="async"></a>${meta(article)}<${heading}><a href="/journal/${escape(article.slug)}">${escape(listTitle(article))}</a></${heading}><p>${escape(article.summary)}</p>${link('/journal/'+article.slug,'글 읽기',listTitle(article))}</article>`;
 }
 function consult(article) {
-  return `<section class="journal-consult" aria-labelledby="journal-consult-title"><div class="journal-consult-inner"><div><span class="journal-kicker">WITH AURORA</span><h2 id="journal-consult-title">${escape(article.service)}</h2></div><div><p>${escape(article.serviceBody)}</p><a class="journal-consult-link" data-track="contact_guide" data-cta-location="journal_consult" href="/#contact">프로젝트 상담 안내 ${arrow}</a></div></div></section>`;
+  return `<section class="journal-consult" aria-labelledby="journal-consult-title"><div class="journal-consult-inner"><div><span class="journal-kicker">WITH AURORA</span><h2 id="journal-consult-title">${escape(article.service)}</h2></div><div><p>${escape(article.serviceBody)}</p><a class="journal-consult-link" data-track="contact_guide" data-cta-location="journal_consult" href="/contact">프로젝트 상담 안내 ${arrow}</a></div></div></section>`;
 }
 const first = articles[0];
 mkdirSync(resolve(root,'journal'),{recursive:true});

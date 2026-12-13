@@ -28,7 +28,7 @@ index.html은 홈과 /interview의 공통 문서다. vercel.json이 광고 경�
 
 ## 문의 폼
 
-`api/inquiry.mjs`는 Vercel Node 함수이며 홈페이지 문의 폼의 JSON을 받아 Resend REST API로 메일을 보낸다. 운영 환경 변수는 `RESEND_API_KEY`, `INQUIRY_TO_EMAIL`(쉼표로 여러 곳), `INQUIRY_FROM_EMAIL`이다. 값이 없으면 저장하지 않고 500과 카카오톡 및 이메일 안내를 돌려준다. 로컬 `npm run dev`는 키가 없으면 `INQUIRY_DRY_RUN=1`로 메일 내용을 터미널에만 출력한다. 필수 칸 검사, 보이지 않는 자동 입력 칸, IP당 1분 5회 제한과 HTML escape를 적용한다. 메일 첫 줄들에 이번 방문 경로와 처음 들어온 경로를 사람이 읽는 말로 적는다. 처음 경로는 `rebrand/contact.js`가 모든 홈과 포트폴리오 문서에서 브라우저에 30일 기억하는 `aurora_first_touch_v1` 값이다. `rebrand/inquiry.js`는 서버 성공 뒤에만 GA4 `submit_inquiry`를 보낸다. 클라이언트 Meta Lead는 기존 계약대로 보내지 않는다.
+`api/inquiry.mjs`는 Vercel Node 함수이며 홈페이지 문의 폼의 JSON을 받아 Resend REST API로 메일을 보낸다. 운영 환경 변수는 `RESEND_API_KEY`, `INQUIRY_TO_EMAIL`(쉼표로 여러 곳), `INQUIRY_FROM_EMAIL`이다. 값이 없으면 저장하지 않고 500과 카카오톡 및 이메일 안내를 돌려준다. 로컬 `npm run dev`는 키가 없으면 `INQUIRY_DRY_RUN=1`로 메일 내용을 터미널에만 출력한다. 필수 칸 검사, 보이지 않는 자동 입력 칸, IP당 1분 5회 제한과 HTML escape를 적용한다. 메일 첫 줄들에 이번 방문 경로와 처음 들어온 경로를 사람이 읽는 말로 적는다. 처음 경로는 `rebrand/contact.js`가 모든 홈과 포트폴리오 문서에서 브라우저에 30일 기억하는 `aurora_first_touch_v1` 값이다. `rebrand/inquiry.js`는 서버 성공 뒤에만 GA4 `submit_inquiry`를 보낸다. 클라이언트 Meta Lead는 기존 계약대로 보내지 않는다. 문의 페이지 `/contact`는 `npm run contact:build`가 홈의 문의 구간(`index.html`의 `#contact`)에서 만들며 폼은 홈에서만 고친다. 하위 페이지의 문의 버튼은 `/contact`로, 홈 안의 버튼은 `#contact`로 간다. `rebrand/contact.js`가 홈의 도착 위치를 PC는 구간 머리, 모바일(700px 이하)은 폼 위 안내 줄에 맞춘다. `submit_inquiry`의 `cta_location`은 홈 `final`, 문의 페이지 `contact_page`다. `/youtube/contact`는 유입 표시를 붙여 `/contact`로 넘긴다.
 
 ## 분석 경계
 

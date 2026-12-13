@@ -15,7 +15,7 @@
   // 공개 경로와 캠페인 값만 사용한다. 메일, 전화번호, 임의 URL과 자유 입력은 제외한다.
   const phone = /(?:^|\D)(?:(?:\+?82[ .-]?)?0?1[016789]|0[2-6]\d?)[ .-]?\d{3,4}[ .-]?\d{4}(?:$|\D)/;
   const cleanPath = path => typeof path === 'string' && !phone.test(path)
-    && /^\/(?:index\.html|interview\/?|(?:work|journal)(?:\/[a-z0-9-]+)?\/?|(?:privacy|terms)(?:\.html)?)?$/.test(path) ? path : '';
+    && /^\/(?:index\.html|interview\/?|contact\/?|(?:work|journal)(?:\/[a-z0-9-]+)?\/?|(?:privacy|terms)(?:\.html)?)?$/.test(path) ? path : '';
   const cleanCampaign = value => typeof value === 'string' && !phone.test(value)
     && /^[\p{L}\p{M}\p{N} ._~()+,-]{1,100}$/u.test(value) ? value.trim() : '';
 
@@ -94,6 +94,7 @@
   else if (/^\/interview\/?$/.test(path)) landingType = 'paid_interview';
   else if (/^\/work(?:\/|$)/.test(path)) landingType = 'portfolio';
   else if (/^\/journal(?:\/|$)/.test(path)) landingType = 'journal';
+  else if (/^\/contact\/?$/.test(path)) landingType = 'contact';
 
   const trackingParams = params => ({ landing_type: landingType, landing_path: path, ...utm, ...params });
   function gaTrack(eventName, params) {

@@ -1776,3 +1776,6 @@
   .v2-sites-grid.reveal-ready > li, [data-split] .sc { transition:none; }
 }
 .motion-paused .v2-sites-grid.reveal-ready > li:not(.in) { transform:none; }
+/* 문의 페이지(/contact): 홈의 문의 구간을 그대로 쓰고, 고정 메뉴 아래 여백과 화면 높이만 맞춘다. */
+.v2.contact-page .contact.contact-compact { min-height:calc(100svh - 168px); padding-top:176px; border-top:0; }
+@media (max-width:700px) { .v2.contact-page .contact.contact-compact { padding-top:150px; } }

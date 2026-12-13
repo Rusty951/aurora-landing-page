@@ -19,7 +19,7 @@ for (const path of ['index.html', 'work/index.html', ...catalog.map(work => `wor
   assert.equal((html.match(/id="footer-email-link"/g) || []).length, 1);
   const links = html.match(/<a\b[^>]*id="floating-cta-btn"[^>]*>/g) || [];
   assert.equal(links.length, 1, `${path}: exactly one floating inquiry link`);
-  assert(links[0].includes(path === 'index.html' ? 'href="#contact"' : 'href="/#contact"'), `${path}: floating inquiry opens the form`);
+  assert(links[0].includes(path === 'index.html' ? 'href="#contact"' : 'href="/contact"'), `${path}: floating inquiry opens the form`);
   assert(links[0].includes('data-track="contact_guide"'));
   assert(links[0].includes('data-cta-location="floating"'));
   assert(!links[0].includes('target="_blank"'));
@@ -27,6 +27,13 @@ for (const path of ['index.html', 'work/index.html', ...catalog.map(work => `wor
   assert.equal((html.match(/src="\/rebrand\/contact\.js\?v=\d+"/g) || []).length, 1);
   assert(html.includes('src="/rebrand/contact.js?v=11"'), `${path}: contact.js v11`);
 }
+// 문의 페이지는 홈의 문의 구간에서 만든다. 두 폼이 어긋나면 여기서 멈춘다.
+const { buildContactPage } = await import('./build-contact.mjs');
+const contactPage = read('contact/index.html');
+assert.equal(contactPage, buildContactPage(), 'contact/index.html is stale: run npm run contact:build');
+assert.equal((contactPage.match(/id="final-cta-group"/g) || []).length, 1, 'Contact page has one inquiry form');
+assert(contactPage.includes('src="/rebrand/inquiry.js?v=') && contactPage.includes('<link rel="canonical" href="https://www.aurorasound.kr/contact">'));
+assert(!contactPage.includes('data-track="contact_guide"') && !contactPage.includes('id="floating-cta-btn"'), 'Contact page does not send visitors to itself');
 const home = read('index.html');
 const form = home.match(/<form class="inquiry-form" id="final-cta-group"[\s\S]*?<\/form>/)?.[0];
 assert(form?.includes('id="final-cta-btn" type="submit"'), 'Form submit is the final CTA');
